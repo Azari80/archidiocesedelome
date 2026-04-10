@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import heroBg from "@/assets/hero-cathedral.jpg";
 
 const HeroSection = () => {
@@ -33,12 +34,12 @@ const HeroSection = () => {
         </p>
         
         <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-up-delay-2">
-          <button className="px-8 py-3.5 rounded-lg gold-gradient text-navy-dark font-semibold text-sm tracking-wide hover:opacity-90 transition-opacity shadow-lg">
+          <Link to="/annonce" className="px-8 py-3.5 rounded-lg gold-gradient text-navy-dark font-semibold text-sm tracking-wide hover:opacity-90 transition-opacity shadow-lg text-center">
             Lire l'annonce officielle
-          </button>
-          <button className="px-8 py-3.5 rounded-lg border border-gold-light/40 text-primary-foreground font-medium text-sm tracking-wide hover:bg-gold/10 transition-colors backdrop-blur-sm">
+          </Link>
+          <Link to="/annonce" className="px-8 py-3.5 rounded-lg border border-gold-light/40 text-primary-foreground font-medium text-sm tracking-wide hover:bg-gold/10 transition-colors backdrop-blur-sm text-center">
             Découvrir l'Archevêque
-          </button>
+          </Link>
         </div>
       </div>
 
