@@ -2,11 +2,11 @@ import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import AnnouncementSection from "@/components/AnnouncementSection";
 import WelcomeSection from "@/components/WelcomeSection";
-import ChurchTodaySection from "@/components/ChurchTodaySection";
-import LiveSection from "@/components/LiveSection";
-import AgendaSection from "@/components/AgendaSection";
-import ParallaxSection from "@/components/ParallaxSection";
 import NewsSection from "@/components/NewsSection";
+import ChurchTodaySection from "@/components/ChurchTodaySection";
+import AgendaSection from "@/components/AgendaSection";
+import LiveSection from "@/components/LiveSection";
+import ParallaxSection from "@/components/ParallaxSection";
 import QuickAccessSection from "@/components/QuickAccessSection";
 import Footer from "@/components/Footer";
 
@@ -17,11 +17,11 @@ const Index = () => {
       <HeroSection />
       <AnnouncementSection />
       <WelcomeSection />
-      <ChurchTodaySection />
-      <LiveSection />
-      <AgendaSection />
-      <ParallaxSection />
       <NewsSection />
+      <ChurchTodaySection />
+      <AgendaSection />
+      <LiveSection />
+      <ParallaxSection />
       <QuickAccessSection />
       <Footer />
     </div>

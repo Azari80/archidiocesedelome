@@ -7,6 +7,12 @@ import galleryCathedral from "@/assets/gallery-cathedral.jpg";
 import galleryInterior from "@/assets/gallery-interior.jpg";
 import galleryCathedralPalm from "@/assets/gallery-cathedral-palm.jpg";
 import parallaxBg from "@/assets/parallax-spiritual.jpg";
+import bishopBarrigah from "@/assets/bishop-barrigah.jpg";
+import bishopDzakpah from "@/assets/bishop-dzakpah.png";
+import bishopKpodzro from "@/assets/bishop-kpodzro.png";
+import bishopDosseh from "@/assets/bishop-dosseh.png";
+import bishopCessou from "@/assets/bishop-cessou.png";
+import bishopStrebler from "@/assets/bishop-strebler.png";
 
 const timelineItems = [
   { year: "1958", text: "Naissance le 7 octobre 1958" },
@@ -23,6 +29,45 @@ const galleryImages = [
   { src: galleryCathedralPalm, alt: "Clochers de la Cathédrale", caption: "Les clochers de Lomé" },
 ];
 
+const bishops = [
+  {
+    name: "Mgr Nicodème Barrigah-Bénissan",
+    years: "2019 – 2024",
+    desc: "Administrateur apostolique, il a assuré la continuité pastorale de l'Archidiocèse durant une période de transition.",
+    img: bishopBarrigah,
+  },
+  {
+    name: "Mgr Denis Amuzu-Dzakpah",
+    years: "2007 – 2019",
+    desc: "Archevêque engagé dans la modernisation pastorale et le dialogue interreligieux au Togo.",
+    img: bishopDzakpah,
+  },
+  {
+    name: "Mgr Philippe Fanoko Kpodzro",
+    years: "1992 – 2007",
+    desc: "Figure majeure de l'Église togolaise, médiateur de la Conférence nationale souveraine et promoteur de la paix.",
+    img: bishopKpodzro,
+  },
+  {
+    name: "Mgr Robert Casimir Dosseh-Anyron",
+    years: "1962 – 1992",
+    desc: "Premier Archevêque togolais de Lomé, il a incarné l'africanisation de l'Église locale et participé au Concile Vatican II.",
+    img: bishopDosseh,
+  },
+  {
+    name: "Mgr Jean-Marie Cessou",
+    years: "1955 – 1962",
+    desc: "Premier Archevêque de Lomé lors de l'érection du diocèse en archidiocèse métropolitain.",
+    img: bishopCessou,
+  },
+  {
+    name: "Mgr Joseph Strebler",
+    years: "1945 – 1955",
+    desc: "Vicaire apostolique qui a préparé la transition vers l'archidiocèse et développé les structures ecclésiales.",
+    img: bishopStrebler,
+  },
+];
+
 const ArchbishopPage = () => {
   return (
     <div className="min-h-screen bg-background">
@@ -32,7 +77,6 @@ const ArchbishopPage = () => {
         <div className="absolute top-0 left-0 right-0 h-1 gold-gradient opacity-80" />
         <div className="max-w-6xl mx-auto px-4 py-16 md:py-24">
           <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16">
-            {/* Portrait */}
             <div className="relative w-64 md:w-80 flex-shrink-0">
               <div className="absolute -inset-3 rounded-2xl gold-gradient opacity-20 blur-sm" />
               <img
@@ -41,8 +85,6 @@ const ArchbishopPage = () => {
                 className="relative w-full rounded-2xl shadow-xl object-cover aspect-[3/4]"
               />
             </div>
-
-            {/* Text */}
             <div className="text-center md:text-left flex-1">
               <div className="inline-flex items-center gap-2 mb-4 px-3 py-1.5 rounded-full border border-gold-light/30 bg-gold/10">
                 <Cross className="w-3.5 h-3.5 text-gold-dark" />
@@ -50,32 +92,28 @@ const ArchbishopPage = () => {
                   Archevêque de Lomé
                 </span>
               </div>
-
               <h1 className="text-2xl md:text-4xl lg:text-5xl font-serif font-bold text-foreground leading-tight mb-4">
                 Son Excellence{" "}
                 <span className="gold-text">Mgr Isaac Jogues Kodjo Agbéménya Gaglo</span>
               </h1>
-
               <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-6">
                 Archevêque métropolitain de Lomé depuis le 10 avril 2026, nommé par le Saint-Siège.
               </p>
-
               <img src={coatOfArms} alt="Armoiries" className="w-20 h-auto mx-auto md:mx-0 opacity-80" />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Parcours */}
-      <section className="py-16 md:py-24 px-4">
+      {/* Parcours - rapproché */}
+      <section className="py-8 md:py-12 px-4">
         <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-12">
-            <div className="w-16 h-0.5 gold-gradient mx-auto mb-6" />
+          <div className="text-center mb-8">
+            <div className="w-16 h-0.5 gold-gradient mx-auto mb-4" />
             <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">
               Parcours pastoral
             </h2>
           </div>
-
           <div className="space-y-6 text-foreground/85 leading-relaxed text-base md:text-lg font-light">
             <p>
               Mgr Isaac Jogues Kodjo Agbéménya Gaglo a consacré sa vie au service de l'Église et
@@ -97,16 +135,13 @@ const ArchbishopPage = () => {
         </div>
       </section>
 
-      {/* Timeline Biography */}
+      {/* Timeline */}
       <section className="py-16 md:py-24 px-4 bg-ivory">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-12">
             <div className="w-16 h-0.5 gold-gradient mx-auto mb-6" />
-            <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">
-              Dates clés
-            </h2>
+            <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground">Dates clés</h2>
           </div>
-
           <div className="relative">
             <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-gold-light/40 -translate-x-1/2" />
             <div className="space-y-8">
@@ -145,17 +180,46 @@ const ArchbishopPage = () => {
         </div>
       </section>
 
+      {/* Évêques émérites - AVANT galerie */}
+      <section className="py-16 md:py-24 px-4 bg-ivory">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-12">
+            <div className="w-16 h-0.5 gold-gradient mx-auto mb-6" />
+            <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground mb-3">
+              Archevêques émérites
+            </h2>
+            <p className="text-muted-foreground text-sm">Ceux qui ont guidé l'Église à Lomé avant Mgr Gaglo</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {bishops.map((bishop, i) => (
+              <div key={i} className="p-6 rounded-xl bg-card border border-border card-hover text-center">
+                <div className="w-32 h-32 mx-auto mb-5 rounded-full overflow-hidden border-2 border-gold-light/30 shadow-lg">
+                  <img
+                    src={bishop.img}
+                    alt={bishop.name}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <h3 className="font-serif font-bold text-foreground text-base mb-1">{bishop.name}</h3>
+                <div className="inline-block px-3 py-1 rounded-full bg-gold/10 text-gold-dark text-xs font-bold mb-3">
+                  {bishop.years}
+                </div>
+                <p className="text-muted-foreground text-xs leading-relaxed">{bishop.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Gallery */}
       <section className="py-16 md:py-24 px-4">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <div className="w-16 h-0.5 gold-gradient mx-auto mb-6" />
-            <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground mb-3">
-              Galerie
-            </h2>
+            <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground mb-3">Galerie</h2>
             <p className="text-muted-foreground">Moments de mission et de communion</p>
           </div>
-
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {galleryImages.map((img, index) => (
               <div key={index} className="group relative overflow-hidden rounded-xl aspect-square">
@@ -168,65 +232,6 @@ const ArchbishopPage = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
                   <span className="text-primary-foreground text-sm font-medium">{img.caption}</span>
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Évêques émérites */}
-      <section className="py-16 md:py-24 px-4 bg-ivory">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-12">
-            <div className="w-16 h-0.5 gold-gradient mx-auto mb-6" />
-            <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground mb-3">
-              Archevêques émérites
-            </h2>
-            <p className="text-muted-foreground text-sm">Ceux qui ont guidé l'Église à Lomé avant Mgr Gaglo</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              {
-                name: "Mgr Nicodème Barrigah-Bénissan",
-                years: "2019 – 2024",
-                desc: "Administrateur apostolique, il a assuré la continuité pastorale de l'Archidiocèse durant une période de transition.",
-              },
-              {
-                name: "Mgr Denis Amuzu-Dzakpah",
-                years: "2007 – 2019",
-                desc: "Archevêque engagé dans la modernisation pastorale et le dialogue interreligieux au Togo.",
-              },
-              {
-                name: "Mgr Philippe Fanoko Kpodzro",
-                years: "1992 – 2007",
-                desc: "Figure majeure de l'Église togolaise, médiateur de la Conférence nationale souveraine et promoteur de la paix.",
-              },
-              {
-                name: "Mgr Robert Casimir Dosseh-Anyron",
-                years: "1962 – 1992",
-                desc: "Premier Archevêque togolais de Lomé, il a incarné l'africanisation de l'Église locale et participé au Concile Vatican II.",
-              },
-              {
-                name: "Mgr Jean-Marie Cessou",
-                years: "1955 – 1962",
-                desc: "Premier Archevêque de Lomé lors de l'érection du diocèse en archidiocèse métropolitain.",
-              },
-              {
-                name: "Mgr Joseph Strebler",
-                years: "1945 – 1955",
-                desc: "Vicaire apostolique qui a préparé la transition vers l'archidiocèse et développé les structures ecclésiales.",
-              },
-            ].map((bishop, i) => (
-              <div key={i} className="p-6 rounded-xl bg-card border border-border card-hover text-center">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-navy-dark/10 flex items-center justify-center">
-                  <Cross className="w-6 h-6 text-gold-dark" />
-                </div>
-                <h3 className="font-serif font-bold text-foreground text-base mb-1">{bishop.name}</h3>
-                <div className="inline-block px-3 py-1 rounded-full bg-gold/10 text-gold-dark text-xs font-bold mb-3">
-                  {bishop.years}
-                </div>
-                <p className="text-muted-foreground text-xs leading-relaxed">{bishop.desc}</p>
               </div>
             ))}
           </div>
@@ -259,7 +264,6 @@ const ArchbishopPage = () => {
         </div>
       </section>
 
-      {/* Footer */}
       <footer className="bg-navy-dark text-primary-foreground py-8 px-4">
         <div className="max-w-6xl mx-auto text-center space-y-2">
           <p className="text-primary-foreground/60 text-sm">Site officiel de l'Archidiocèse de Lomé</p>
