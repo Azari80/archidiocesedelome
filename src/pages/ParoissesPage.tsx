@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Search, MapPin, Clock, Church } from "lucide-react";
 import { Link } from "react-router-dom";
+import Navbar from "@/components/Navbar";
 
 interface Paroisse {
   name: string;
@@ -104,6 +105,7 @@ const ParoissesPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Navbar />
       {/* Hero */}
       <section className="bg-navy-dark pt-20 pb-12 px-4">
         <div className="max-w-5xl mx-auto text-center">

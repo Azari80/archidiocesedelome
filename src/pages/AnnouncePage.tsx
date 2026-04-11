@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Navbar from "@/components/Navbar";
 import { ArrowLeft, Calendar, Cross, Share2, Copy, Check } from "lucide-react";
 import { useState } from "react";
 import archbishopImg from "@/assets/archbishop-portrait.jpg";
@@ -68,8 +69,9 @@ const ShareButtons = () => {
 const AnnouncePage = () => {
   return (
     <div className="min-h-screen bg-background">
+      <Navbar />
       {/* Hero */}
-      <section className="relative min-h-[75vh] flex items-end overflow-hidden">
+      <section className="relative min-h-[75vh] flex items-end overflow-hidden pt-14 md:pt-16">
         <img
           src={archbishopImg}
           alt="Mgr Isaac Jogues Kodjo Agbéménya Gaglo"

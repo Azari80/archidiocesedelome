@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, Cross, Mail, Newspaper } from "lucide-react";
+import Navbar from "@/components/Navbar";
 import archbishopImg from "@/assets/archbishop-portrait.jpg";
 import coatOfArms from "@/assets/coat-of-arms.jpg";
 import galleryCathedral from "@/assets/gallery-cathedral.jpg";
@@ -25,8 +26,9 @@ const galleryImages = [
 const ArchbishopPage = () => {
   return (
     <div className="min-h-screen bg-background">
+      <Navbar />
       {/* Hero */}
-      <section className="relative bg-ivory">
+      <section className="relative bg-ivory pt-14 md:pt-16">
         <div className="absolute top-0 left-0 right-0 h-1 gold-gradient opacity-80" />
         <div className="max-w-6xl mx-auto px-4 py-16 md:py-24">
           <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16">
@@ -166,6 +168,65 @@ const ArchbishopPage = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
                   <span className="text-primary-foreground text-sm font-medium">{img.caption}</span>
                 </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Évêques émérites */}
+      <section className="py-16 md:py-24 px-4 bg-ivory">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-12">
+            <div className="w-16 h-0.5 gold-gradient mx-auto mb-6" />
+            <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground mb-3">
+              Archevêques émérites
+            </h2>
+            <p className="text-muted-foreground text-sm">Ceux qui ont guidé l'Église à Lomé avant Mgr Gaglo</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                name: "Mgr Nicodème Barrigah-Bénissan",
+                years: "2019 – 2024",
+                desc: "Administrateur apostolique, il a assuré la continuité pastorale de l'Archidiocèse durant une période de transition.",
+              },
+              {
+                name: "Mgr Denis Amuzu-Dzakpah",
+                years: "2007 – 2019",
+                desc: "Archevêque engagé dans la modernisation pastorale et le dialogue interreligieux au Togo.",
+              },
+              {
+                name: "Mgr Philippe Fanoko Kpodzro",
+                years: "1992 – 2007",
+                desc: "Figure majeure de l'Église togolaise, médiateur de la Conférence nationale souveraine et promoteur de la paix.",
+              },
+              {
+                name: "Mgr Robert Casimir Dosseh-Anyron",
+                years: "1962 – 1992",
+                desc: "Premier Archevêque togolais de Lomé, il a incarné l'africanisation de l'Église locale et participé au Concile Vatican II.",
+              },
+              {
+                name: "Mgr Jean-Marie Cessou",
+                years: "1955 – 1962",
+                desc: "Premier Archevêque de Lomé lors de l'érection du diocèse en archidiocèse métropolitain.",
+              },
+              {
+                name: "Mgr Joseph Strebler",
+                years: "1945 – 1955",
+                desc: "Vicaire apostolique qui a préparé la transition vers l'archidiocèse et développé les structures ecclésiales.",
+              },
+            ].map((bishop, i) => (
+              <div key={i} className="p-6 rounded-xl bg-card border border-border card-hover text-center">
+                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-navy-dark/10 flex items-center justify-center">
+                  <Cross className="w-6 h-6 text-gold-dark" />
+                </div>
+                <h3 className="font-serif font-bold text-foreground text-base mb-1">{bishop.name}</h3>
+                <div className="inline-block px-3 py-1 rounded-full bg-gold/10 text-gold-dark text-xs font-bold mb-3">
+                  {bishop.years}
+                </div>
+                <p className="text-muted-foreground text-xs leading-relaxed">{bishop.desc}</p>
               </div>
             ))}
           </div>
