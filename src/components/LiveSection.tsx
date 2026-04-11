@@ -20,7 +20,7 @@ const LiveSection = () => {
         <div className="relative rounded-xl overflow-hidden shadow-2xl border border-gold-light/10">
           <div className="aspect-video">
             <iframe
-              src="https://www.youtube.com/embed/tEx7iZ0eK7k"
+              src="https://www.youtube.com/embed/2E_v3-w4dE8"
               title="Célébration en direct — Archidiocèse de Lomé"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
@@ -32,7 +32,7 @@ const LiveSection = () => {
 
         <div className="text-center mt-8">
           <a
-            href="https://www.youtube.com/live/tEx7iZ0eK7k"
+            href="https://www.youtube.com/live/2E_v3-w4dE8?si=ONkxJeOkdUQV61Pc"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-red-600 text-white text-sm font-medium hover:bg-red-700 transition-colors"
