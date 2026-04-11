@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Search, MapPin, Clock, Church } from "lucide-react";
 import { Link } from "react-router-dom";
+import Navbar from "@/components/Navbar";
 
 interface Paroisse {
   name: string;
