@@ -3,9 +3,10 @@ import HeroSection from "@/components/HeroSection";
 import AnnouncementSection from "@/components/AnnouncementSection";
 import WelcomeSection from "@/components/WelcomeSection";
 import ChurchTodaySection from "@/components/ChurchTodaySection";
+import LiveSection from "@/components/LiveSection";
+import ParallaxSection from "@/components/ParallaxSection";
 import NewsSection from "@/components/NewsSection";
 import QuickAccessSection from "@/components/QuickAccessSection";
-import ParallaxSection from "@/components/ParallaxSection";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -16,6 +17,7 @@ const Index = () => {
       <AnnouncementSection />
       <WelcomeSection />
       <ChurchTodaySection />
+      <LiveSection />
       <ParallaxSection />
       <NewsSection />
       <QuickAccessSection />
