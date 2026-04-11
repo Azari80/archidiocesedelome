@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
 import AnnouncePage from "./pages/AnnouncePage.tsx";
 import ArchbishopPage from "./pages/ArchbishopPage.tsx";
+import ParoissesPage from "./pages/ParoissesPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
