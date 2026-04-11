@@ -20,7 +20,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/nomination-archeveque-lome-2026" element={<AnnouncePage />} />
-          <Route path="/archeveque-de-lome" element={<ArchbishopPage />} />
+          <Route path="/paroisses" element={<ParoissesPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
