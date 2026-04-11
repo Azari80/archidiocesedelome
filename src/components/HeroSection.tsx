@@ -37,7 +37,7 @@ const HeroSection = () => {
           <Link to="/nomination-archeveque-lome-2026" className="px-8 py-3.5 rounded-lg gold-gradient text-navy-dark font-semibold text-sm tracking-wide hover:opacity-90 transition-opacity shadow-lg text-center">
             Lire l'annonce officielle
           </Link>
-          <Link to="/nomination-archeveque-lome-2026" className="px-8 py-3.5 rounded-lg border border-gold-light/40 text-primary-foreground font-medium text-sm tracking-wide hover:bg-gold/10 transition-colors backdrop-blur-sm text-center">
+          <Link to="/archeveque-de-lome" className="px-8 py-3.5 rounded-lg border border-gold-light/40 text-primary-foreground font-medium text-sm tracking-wide hover:bg-gold/10 transition-colors backdrop-blur-sm text-center">
             Découvrir l'Archevêque
           </Link>
         </div>
