@@ -8,7 +8,7 @@ const menuItems = [
   { label: "Archevêque", href: "/archeveque-de-lome" },
   { label: "Actualités", href: "/#actualites" },
   { label: "Agenda", href: "/#agenda" },
-  { label: "Paroisses", href: "/#acces-rapides" },
+  { label: "Paroisses", href: "/paroisses" },
   { label: "Médias", href: "/#medias" },
   { label: "Contact", href: "/#contact" },
 ];
