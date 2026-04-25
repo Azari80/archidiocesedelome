@@ -1,0 +1,129 @@
+import { Link, useParams } from "react-router-dom";
+import { ArrowLeft, Calendar } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { getArticleBySlug, articles } from "@/data/articles";
+import NotFound from "./NotFound";
+
+const ArticlePage = () => {
+  const { slug } = useParams<{ slug: string }>();
+  const article = slug ? getArticleBySlug(slug) : undefined;
+
+  if (!article) return <NotFound />;
+
+  const others = articles.filter((a) => a.slug !== article.slug).slice(0, 3);
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Navbar />
+
+      {/* Hero */}
+      <section className="relative pt-14 md:pt-16">
+        <div className="relative h-[60vh] min-h-[420px] overflow-hidden">
+          <img
+            src={article.image}
+            alt={article.title}
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-navy-dark via-navy-dark/50 to-navy-dark/30" />
+          <div className="absolute inset-0 flex items-end">
+            <div className="max-w-4xl mx-auto px-4 sm:px-8 pb-10 md:pb-16 w-full">
+              <Link
+                to="/#actualites"
+                className="inline-flex items-center gap-2 text-gold-light hover:text-gold text-sm mb-5"
+              >
+                <ArrowLeft className="w-4 h-4" /> Retour aux actualités
+              </Link>
+              <span className="inline-block mb-4 px-3 py-1 rounded-full border border-gold-light/40 bg-gold/10 text-gold-light text-xs font-semibold tracking-[0.2em] uppercase">
+                {article.badge}
+              </span>
+              <h1 className="text-3xl md:text-5xl font-serif font-bold text-primary-foreground leading-tight">
+                {article.title}
+              </h1>
+              <div className="mt-4 flex items-center gap-2 text-primary-foreground/70 text-sm">
+                <Calendar className="w-4 h-4" /> {article.date}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Body */}
+      <section className="py-12 md:py-16 px-4 bg-ivory">
+        <div className="max-w-3xl mx-auto">
+          {article.body.map((p, i) => (
+            <p
+              key={i}
+              className="text-base md:text-lg text-foreground/85 leading-relaxed mb-5 font-light"
+            >
+              {p}
+            </p>
+          ))}
+        </div>
+      </section>
+
+      {/* Galerie */}
+      {article.gallery && article.gallery.length > 0 && (
+        <section className="pb-16 md:pb-24 px-4 bg-ivory">
+          <div className="max-w-5xl mx-auto">
+            <h2 className="text-xl md:text-2xl font-serif font-bold text-foreground mb-6 text-center">
+              Galerie
+            </h2>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+              {article.gallery.map((src, i) => (
+                <div
+                  key={i}
+                  className="aspect-[4/3] overflow-hidden rounded-xl border border-border shadow-sm"
+                >
+                  <img
+                    src={src}
+                    alt={`${article.title} — image ${i + 1}`}
+                    loading="lazy"
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Autres actualités */}
+      <section className="py-16 px-4 bg-background">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-xl md:text-2xl font-serif font-bold text-foreground mb-8 text-center">
+            À découvrir aussi
+          </h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {others.map((o) => (
+              <Link
+                key={o.slug}
+                to={`/actualites/${o.slug}`}
+                className="rounded-xl bg-card border border-border overflow-hidden card-hover group block"
+              >
+                <div className="h-40 overflow-hidden">
+                  <img
+                    src={o.image}
+                    alt={o.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+                <div className="p-5">
+                  <span className="text-xs text-gold-dark font-medium">{o.category}</span>
+                  <h3 className="font-serif font-semibold text-foreground mt-1 group-hover:text-gold-dark transition-colors">
+                    {o.title}
+                  </h3>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default ArticlePage;

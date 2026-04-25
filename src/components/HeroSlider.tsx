@@ -1,58 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import slidePrise from "@/assets/slide-prise-possession.png";
-import slideNomination from "@/assets/slide-nomination.png";
-import slideChrismale from "@/assets/slide-messe-chrismale.png";
-import slideCathedral from "@/assets/hero-cathedral.jpg";
+import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
+import { articles } from "@/data/articles";
 
-type Slide = {
-  image: string;
-  badge?: string;
-  title: string;
-  meta?: string;
-  text: string;
-  cta: string;
-  href: string;
-  countdownTo?: string;
-};
-
-const slides: Slide[] = [
-  {
-    image: slidePrise,
-    badge: "Événement majeur",
-    title: "Prise de possession canonique de Mgr Isaac Jogues Kodjo Agbéménya Gaglo",
-    meta: "30 mai 2026 — 9h · Cathédrale Sacré-Cœur de Lomé",
-    text: "Dans une profonde action de grâce et une grande espérance, l'Église-Famille de Dieu à Lomé se prépare à accueillir son nouveau Pasteur. La célébration solennelle marquera l'entrée officielle de Mgr Isaac Jogues Kodjo Agbéménya Gaglo dans sa mission au service du Peuple de Dieu.",
-    cta: "Voir les détails",
-    href: "/nomination-archeveque-lome-2026",
-    countdownTo: "2026-05-30T09:00:00+00:00",
-  },
-  {
-    image: slideNomination,
-    badge: "Annonce officielle",
-    title: "Nomination de l'Archevêque de Lomé",
-    text: "Le Saint-Siège, par l'intermédiaire du Nonce Apostolique au Togo, a annoncé la nomination de Mgr Isaac Jogues Kodjo Agbéménya Gaglo comme Archevêque de Lomé, appelé à guider le Peuple de Dieu dans la foi, l'espérance et la charité.",
-    cta: "Lire l'annonce",
-    href: "/nomination-archeveque-lome-2026",
-  },
-  {
-    image: slideChrismale,
-    badge: "Liturgie",
-    title: "Messe chrismale — 31 mars 2026",
-    text: "Dans une profonde communion sacerdotale, plus de quatre cents prêtres se sont rassemblés autour de leur pasteur. Présidée par Mgr Isaac Jogues Gaglo, en présence de Mgr Denis Komivi Amouzou-Dzakpah, archevêque émérite, cette célébration a manifesté l'unité et la vitalité spirituelle de l'Église à Lomé.",
-    cta: "Voir les photos",
-    href: "/#actualites",
-  },
-  {
-    image: slideCathedral,
-    badge: "Archidiocèse",
-    title: "Bienvenue dans l'Archidiocèse de Lomé",
-    text: "Au cœur de la vie spirituelle du peuple togolais, l'Archidiocèse de Lomé est un lieu de foi vivante, de communion et de mission. La Cathédrale Sacré-Cœur de Jésus en est le signe visible et le centre spirituel.",
-    cta: "Découvrir",
-    href: "/archeveque-de-lome",
-  },
-];
+const slides = articles.map((a) => ({
+  image: a.image,
+  badge: a.badge,
+  title: a.title,
+  meta: a.meta,
+  cta: a.cta,
+  href: `/actualites/${a.slug}`,
+  countdownTo: a.countdownTo,
+}));
 
 const useCountdown = (target?: string) => {
   const [now, setNow] = useState(() => Date.now());
@@ -106,7 +65,7 @@ const HeroSlider = () => {
       {/* Gold top line */}
       <div className="absolute top-0 left-0 right-0 h-1 gold-gradient opacity-80 z-30" />
 
-      {/* Slides */}
+      {/* Slides — photos en exergue */}
       {slides.map((slide, i) => {
         const active = i === index;
         return (
@@ -125,32 +84,30 @@ const HeroSlider = () => {
               }`}
               loading={i === 0 ? "eager" : "lazy"}
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-navy-dark/80 via-navy-dark/55 to-navy-dark/90" />
-            <div className="absolute inset-0 bg-gradient-to-r from-navy-dark/80 via-transparent to-transparent" />
+            {/* Overlay plus léger pour mettre l'image en valeur */}
+            <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/85 via-navy-dark/25 to-navy-dark/40" />
 
-            <div className="relative z-10 h-full flex items-center px-4 sm:px-8">
+            {/* Contenu condensé en bas */}
+            <div className="relative z-10 h-full flex items-end pb-20 md:pb-24 px-4 sm:px-8">
               <div className="max-w-3xl mx-auto md:mx-0 md:ml-[8%] text-center md:text-left">
                 {slide.badge && (
-                  <div className={`inline-block mb-5 px-4 py-1.5 rounded-full border border-gold-light/40 bg-gold/10 backdrop-blur-sm ${active ? "animate-fade-up" : ""}`}>
+                  <div className={`inline-block mb-4 px-4 py-1.5 rounded-full border border-gold-light/40 bg-gold/10 backdrop-blur-sm ${active ? "animate-fade-up" : ""}`}>
                     <span className="text-gold-light text-xs font-semibold tracking-[0.2em] uppercase">
                       {slide.badge}
                     </span>
                   </div>
                 )}
-                <h1 className={`text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-primary-foreground leading-tight mb-5 ${active ? "animate-fade-up-delay" : ""}`}>
+                <h1 className={`text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-primary-foreground leading-tight mb-3 ${active ? "animate-fade-up-delay" : ""}`}>
                   {slide.title}
                 </h1>
                 {slide.meta && (
-                  <p className={`text-gold-light text-sm md:text-base font-medium tracking-wide mb-4 ${active ? "animate-fade-up-delay" : ""}`}>
+                  <p className={`text-gold-light text-sm md:text-base font-medium tracking-wide mb-5 ${active ? "animate-fade-up-delay" : ""}`}>
                     {slide.meta}
                   </p>
                 )}
-                <p className={`text-primary-foreground/80 text-sm md:text-lg leading-relaxed mb-8 max-w-2xl mx-auto md:mx-0 ${active ? "animate-fade-up-delay-2" : ""}`}>
-                  {slide.text}
-                </p>
 
                 {slide.countdownTo && countdown && active && (
-                  <div className="flex justify-center md:justify-start gap-3 sm:gap-4 mb-8 animate-fade-up-delay-2">
+                  <div className="flex justify-center md:justify-start gap-3 sm:gap-4 mb-6 animate-fade-up-delay-2">
                     {[
                       { label: "Jours", value: countdown.days },
                       { label: "Heures", value: countdown.hours },
@@ -158,12 +115,12 @@ const HeroSlider = () => {
                     ].map((u) => (
                       <div
                         key={u.label}
-                        className="min-w-[70px] sm:min-w-[88px] px-3 py-2 sm:px-4 sm:py-3 rounded-xl border border-gold-light/30 bg-navy-dark/60 backdrop-blur-md text-center"
+                        className="min-w-[64px] sm:min-w-[80px] px-3 py-2 rounded-xl border border-gold-light/30 bg-navy-dark/60 backdrop-blur-md text-center"
                       >
-                        <div className="text-xl sm:text-3xl font-serif font-bold gold-text leading-none">
+                        <div className="text-xl sm:text-2xl font-serif font-bold gold-text leading-none">
                           {String(u.value).padStart(2, "0")}
                         </div>
-                        <div className="text-[10px] sm:text-xs text-primary-foreground/60 mt-1 tracking-wider uppercase">
+                        <div className="text-[10px] sm:text-xs text-primary-foreground/70 mt-1 tracking-wider uppercase">
                           {u.label}
                         </div>
                       </div>
@@ -174,9 +131,10 @@ const HeroSlider = () => {
                 <div className={`flex flex-col sm:flex-row gap-3 justify-center md:justify-start ${active ? "animate-fade-up-delay-2" : ""}`}>
                   <Link
                     to={slide.href}
-                    className="px-7 py-3.5 rounded-lg gold-gradient text-navy-dark font-semibold text-sm tracking-wide hover:opacity-90 transition-opacity shadow-lg text-center"
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg gold-gradient text-navy-dark font-semibold text-sm tracking-wide hover:opacity-90 transition-opacity shadow-lg"
                   >
-                    {slide.cta}
+                    Lire l'actualité
+                    <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
               </div>
@@ -214,9 +172,6 @@ const HeroSlider = () => {
           />
         ))}
       </div>
-
-      {/* Bottom fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-background to-transparent z-10 pointer-events-none" />
     </section>
   );
 };
