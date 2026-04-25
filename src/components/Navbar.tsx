@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Cross } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import armoiries from "@/assets/armoiries-gaglo.jpg";
 
 const menuItems = [
   { label: "Accueil", href: "/" },
@@ -21,8 +22,12 @@ const Navbar = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-navy-dark/90 backdrop-blur-md border-b border-gold-light/10">
       <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-14 md:h-16">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
-          <Cross className="w-5 h-5 text-gold-light" />
+        <Link to="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
+          <img
+            src={armoiries}
+            alt="Armoiries de Mgr Isaac Jogues Gaglo"
+            className="w-8 h-8 md:w-9 md:h-9 object-contain rounded-sm"
+          />
           <span className="text-primary-foreground font-serif font-bold text-sm md:text-base tracking-wide">
             Archidiocèse de Lomé
           </span>
