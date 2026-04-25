@@ -15,6 +15,11 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <HeroSlider />
+      <ParallaxSection
+        quote="Là où deux ou trois sont rassemblés en mon nom, je suis au milieu d'eux."
+        reference="— Matthieu 18, 20"
+        height="sm"
+      />
       <LiveSection />
       <AnnouncementSection />
       <WelcomeSection />

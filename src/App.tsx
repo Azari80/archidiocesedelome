@@ -8,6 +8,7 @@ import Index from "./pages/Index.tsx";
 import AnnouncePage from "./pages/AnnouncePage.tsx";
 import ArchbishopPage from "./pages/ArchbishopPage.tsx";
 import ParoissesPage from "./pages/ParoissesPage.tsx";
+import ArticlePage from "./pages/ArticlePage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -32,6 +33,7 @@ const App = () => (
           <Route path="/nomination-archeveque-lome-2026" element={<AnnouncePage />} />
           <Route path="/archeveque-de-lome" element={<ArchbishopPage />} />
           <Route path="/paroisses" element={<ParoissesPage />} />
+          <Route path="/actualites/:slug" element={<ArticlePage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
