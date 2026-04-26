@@ -20,6 +20,12 @@ export type Article = {
   cta: string;
   gallery?: string[];
   body: string[];
+  /** When true, the slider does not render text overlay (badge/title/meta) — used when the image already contains the text. */
+  hideSlideOverlay?: boolean;
+  /** CSS object-position for the hero slide image (e.g. "top", "center", "50% 20%"). */
+  slideObjectPosition?: string;
+  /** object-fit override for the slide ("cover" by default). Use "contain" to show the entire poster image. */
+  slideObjectFit?: "cover" | "contain";
 };
 
 export const articles: Article[] = [
