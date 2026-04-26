@@ -1,54 +1,107 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import armoiries from "@/assets/armoiries-gaglo.jpg";
 
-const menuItems = [
+type SubItem = { label: string; href: string };
+type MenuItem = { label: string; href: string; children?: SubItem[] };
+
+const menuItems: MenuItem[] = [
   { label: "Accueil", href: "/" },
-  { label: "L'Archidiocèse", href: "/#archidiocese" },
-  { label: "Archevêque", href: "/archeveque-de-lome" },
-  { label: "Actualités", href: "/#actualites" },
+  {
+    label: "Archidiocèse",
+    href: "/archidiocese/histoire",
+    children: [
+      { label: "Histoire", href: "/archidiocese/histoire" },
+      { label: "Organisation", href: "/archidiocese/organisation" },
+      { label: "Archevêque", href: "/archeveque-de-lome" },
+      { label: "Nominations", href: "/archidiocese/nominations" },
+    ],
+  },
   { label: "Agenda", href: "/#agenda" },
+  { label: "Actualités", href: "/#actualites" },
   { label: "Paroisses", href: "/paroisses" },
   { label: "Médias", href: "/#medias" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const [openSub, setOpenSub] = useState<string | null>(null);
   const location = useLocation();
 
+  const isActive = (href: string) => {
+    const path = href.split("#")[0];
+    if (href === "/") return location.pathname === "/";
+    if (path === "/") return false;
+    return location.pathname === path || location.pathname.startsWith(path);
+  };
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-navy-dark/90 backdrop-blur-md border-b border-gold-light/10">
-      <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-14 md:h-16">
-        {/* Logo */}
-        <Link to="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-ivory/95 backdrop-blur-md border-b border-gold-light/30 shadow-sm">
+      <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-16 md:h-20">
+        {/* Logo — agrandi */}
+        <Link to="/" className="flex items-center gap-3 group" onClick={() => setOpen(false)}>
           <img
             src={armoiries}
             alt="Armoiries de Mgr Isaac Jogues Gaglo"
-            className="w-8 h-8 md:w-9 md:h-9 object-contain rounded-sm"
+            className="w-12 h-12 md:w-14 md:h-14 object-contain rounded-sm transition-transform group-hover:scale-105"
           />
-          <span className="text-primary-foreground font-serif font-bold text-sm md:text-base tracking-wide">
-            Archidiocèse de Lomé
+          <span className="text-navy-dark font-serif font-bold text-sm md:text-base tracking-wide leading-tight">
+            Archidiocèse<br className="md:hidden" />
+            <span className="md:ml-1">de Lomé</span>
           </span>
         </Link>
 
         {/* Desktop menu */}
         <ul className="hidden lg:flex items-center gap-1">
           {menuItems.map((item) => {
-            const active = location.pathname === item.href || (item.href !== "/" && location.pathname.startsWith(item.href.split("#")[0]) && item.href.split("#")[0] !== "/");
+            const active = isActive(item.href) || item.children?.some((c) => isActive(c.href));
+            const hasChildren = !!item.children?.length;
             return (
-              <li key={item.label}>
+              <li
+                key={item.label}
+                className="relative group"
+                onMouseEnter={() => hasChildren && setOpenSub(item.label)}
+                onMouseLeave={() => hasChildren && setOpenSub(null)}
+              >
                 <Link
                   to={item.href}
-                  className={`px-3 py-2 rounded-md text-xs font-medium tracking-wide uppercase transition-colors ${
+                  className={`relative inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold tracking-[0.12em] uppercase transition-colors ${
                     active
-                      ? "text-gold-light bg-gold/10"
-                      : "text-primary-foreground/70 hover:text-gold-light hover:bg-gold/5"
+                      ? "text-gold-dark"
+                      : "text-navy-dark/80 hover:text-gold-dark"
                   }`}
                 >
                   {item.label}
+                  {hasChildren && <ChevronDown className="w-3 h-3 opacity-70" />}
+                  <span
+                    className={`absolute left-3 right-3 -bottom-0.5 h-px transition-all duration-300 ${
+                      active ? "gold-gradient opacity-100" : "bg-gold-dark opacity-0 group-hover:opacity-100"
+                    }`}
+                  />
                 </Link>
+
+                {hasChildren && openSub === item.label && (
+                  <div className="absolute left-0 top-full pt-2 min-w-[220px] z-40 animate-fade-in">
+                    <div className="rounded-xl bg-ivory border border-gold-light/30 shadow-xl overflow-hidden py-2">
+                      {item.children!.map((child) => (
+                        <Link
+                          key={child.label}
+                          to={child.href}
+                          onClick={() => setOpenSub(null)}
+                          className={`block px-4 py-2.5 text-sm font-medium transition-colors ${
+                            isActive(child.href)
+                              ? "text-gold-dark bg-gold/10"
+                              : "text-navy-dark/85 hover:text-gold-dark hover:bg-gold/5"
+                          }`}
+                        >
+                          {child.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </li>
             );
           })}
@@ -57,7 +110,7 @@ const Navbar = () => {
         {/* Mobile toggle */}
         <button
           onClick={() => setOpen(!open)}
-          className="lg:hidden text-primary-foreground/80 hover:text-gold-light transition-colors"
+          className="lg:hidden text-navy-dark/80 hover:text-gold-dark transition-colors"
           aria-label="Menu"
         >
           {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -66,17 +119,32 @@ const Navbar = () => {
 
       {/* Mobile menu */}
       {open && (
-        <div className="lg:hidden bg-navy-dark/95 backdrop-blur-md border-t border-gold-light/10 animate-fade-in">
+        <div className="lg:hidden bg-ivory border-t border-gold-light/30 animate-fade-in max-h-[calc(100vh-4rem)] overflow-y-auto">
           <ul className="px-4 py-4 space-y-1">
             {menuItems.map((item) => (
               <li key={item.label}>
                 <Link
                   to={item.href}
                   onClick={() => setOpen(false)}
-                  className="block px-4 py-3 rounded-lg text-sm font-medium text-primary-foreground/80 hover:text-gold-light hover:bg-gold/5 transition-colors"
+                  className="block px-4 py-3 rounded-lg text-sm font-semibold uppercase tracking-wider text-navy-dark/85 hover:text-gold-dark hover:bg-gold/5 transition-colors"
                 >
                   {item.label}
                 </Link>
+                {item.children && (
+                  <ul className="ml-4 mt-1 mb-2 border-l-2 border-gold-light/30 pl-3 space-y-1">
+                    {item.children.map((child) => (
+                      <li key={child.label}>
+                        <Link
+                          to={child.href}
+                          onClick={() => setOpen(false)}
+                          className="block px-3 py-2 rounded text-xs font-medium text-navy-dark/70 hover:text-gold-dark hover:bg-gold/5 transition-colors"
+                        >
+                          {child.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
