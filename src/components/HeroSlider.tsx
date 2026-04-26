@@ -11,6 +11,9 @@ const slides = articles.map((a) => ({
   cta: a.cta,
   href: `/actualites/${a.slug}`,
   countdownTo: a.countdownTo,
+  hideOverlay: a.hideSlideOverlay,
+  objectPosition: a.slideObjectPosition,
+  objectFit: a.slideObjectFit ?? "cover",
 }));
 
 const useCountdown = (target?: string) => {
@@ -68,6 +71,7 @@ const HeroSlider = () => {
       {/* Slides — photos en exergue */}
       {slides.map((slide, i) => {
         const active = i === index;
+        const isContain = slide.objectFit === "contain";
         return (
           <div
             key={i}
@@ -76,31 +80,52 @@ const HeroSlider = () => {
             }`}
             aria-hidden={!active}
           >
+            {/* Background blurred fill (only useful when image is "contain" — keeps the design premium without cropping the poster) */}
+            {isContain && (
+              <div
+                className="absolute inset-0 bg-center bg-cover scale-110 blur-2xl opacity-60"
+                style={{ backgroundImage: `url(${slide.image})` }}
+                aria-hidden
+              />
+            )}
+
             <img
               src={slide.image}
               alt={slide.title}
-              className={`absolute inset-0 w-full h-full object-cover transition-transform duration-[9000ms] ease-out ${
-                active ? "scale-110" : "scale-100"
+              style={{
+                objectFit: isContain ? "contain" : "cover",
+                objectPosition: slide.objectPosition ?? "center",
+              }}
+              className={`absolute inset-0 w-full h-full transition-transform duration-[9000ms] ease-out ${
+                active && !isContain ? "scale-110" : "scale-100"
               }`}
               loading={i === 0 ? "eager" : "lazy"}
             />
-            {/* Overlay plus léger pour mettre l'image en valeur */}
-            <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/85 via-navy-dark/25 to-navy-dark/40" />
+            {/* Overlay — léger quand l'image porte déjà le texte, plus marqué sinon */}
+            <div
+              className={`absolute inset-0 ${
+                slide.hideOverlay
+                  ? "bg-gradient-to-t from-navy-dark/55 via-navy-dark/0 to-navy-dark/10"
+                  : "bg-gradient-to-t from-navy-dark/85 via-navy-dark/25 to-navy-dark/40"
+              }`}
+            />
 
             {/* Contenu condensé en bas */}
             <div className="relative z-10 h-full flex items-end pb-20 md:pb-24 px-4 sm:px-8">
               <div className="max-w-3xl mx-auto md:mx-0 md:ml-[8%] text-center md:text-left">
-                {slide.badge && (
+                {!slide.hideOverlay && slide.badge && (
                   <div className={`inline-block mb-4 px-4 py-1.5 rounded-full border border-gold-light/40 bg-gold/10 backdrop-blur-sm ${active ? "animate-fade-up" : ""}`}>
                     <span className="text-gold-light text-xs font-semibold tracking-[0.2em] uppercase">
                       {slide.badge}
                     </span>
                   </div>
                 )}
-                <h1 className={`text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-primary-foreground leading-tight mb-3 ${active ? "animate-fade-up-delay" : ""}`}>
-                  {slide.title}
-                </h1>
-                {slide.meta && (
+                {!slide.hideOverlay && (
+                  <h1 className={`text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-primary-foreground leading-tight mb-3 ${active ? "animate-fade-up-delay" : ""}`}>
+                    {slide.title}
+                  </h1>
+                )}
+                {!slide.hideOverlay && slide.meta && (
                   <p className={`text-gold-light text-sm md:text-base font-medium tracking-wide mb-5 ${active ? "animate-fade-up-delay" : ""}`}>
                     {slide.meta}
                   </p>

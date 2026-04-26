@@ -20,6 +20,12 @@ export type Article = {
   cta: string;
   gallery?: string[];
   body: string[];
+  /** When true, the slider does not render text overlay (badge/title/meta) — used when the image already contains the text. */
+  hideSlideOverlay?: boolean;
+  /** CSS object-position for the hero slide image (e.g. "top", "center", "50% 20%"). */
+  slideObjectPosition?: string;
+  /** object-fit override for the slide ("cover" by default). Use "contain" to show the entire poster image. */
+  slideObjectFit?: "cover" | "contain";
 };
 
 export const articles: Article[] = [
@@ -35,6 +41,8 @@ export const articles: Article[] = [
     meta: "30 mai 2026 — 9h · Cathédrale Sacré-Cœur de Lomé",
     countdownTo: "2026-05-30T09:00:00+00:00",
     cta: "Voir les détails",
+    hideSlideOverlay: true,
+    slideObjectFit: "contain",
     gallery: [galleryCathedral, galleryMass, galleryInterior],
     body: [
       "Dans une profonde action de grâce et une grande espérance, l'Église-Famille de Dieu à Lomé se prépare à accueillir son nouveau Pasteur.",
@@ -52,6 +60,7 @@ export const articles: Article[] = [
       "Le Saint-Siège a annoncé la nomination de Mgr Isaac Jogues Gaglo comme nouvel Archevêque de Lomé.",
     date: "10 avril 2026",
     cta: "Lire l'annonce",
+    slideObjectPosition: "center 18%",
     gallery: [slideNomination, galleryCathedral],
     body: [
       "Le Saint-Siège, par l'intermédiaire du Nonce Apostolique au Togo, a annoncé la nomination de Mgr Isaac Jogues Kodjo Agbéménya Gaglo comme Archevêque de Lomé.",
