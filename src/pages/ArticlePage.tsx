@@ -18,7 +18,7 @@ const ArticlePage = () => {
       <Navbar />
 
       {/* Hero */}
-      <section className="relative pt-14 md:pt-16">
+      <section className="relative pt-16 md:pt-20">
         <div className="relative h-[60vh] min-h-[420px] overflow-hidden">
           <img
             src={article.image}

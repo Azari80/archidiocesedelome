@@ -3,7 +3,7 @@ import heroBg from "@/assets/hero-cathedral.jpg";
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-14 md:pt-16">
+    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-16 md:pt-20">
       <img
         src={heroBg}
         alt="Cathédrale de Lomé"
