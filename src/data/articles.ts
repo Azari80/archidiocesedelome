@@ -1,5 +1,5 @@
 import slidePrise from "@/assets/slide-prise-possession.png";
-import slideNomination from "@/assets/slide-nomination.png";
+import slideNomination from "@/assets/mgr-gaglo-portrait.png";
 import slideChrismale from "@/assets/slide-messe-chrismale.png";
 import slideCathedral from "@/assets/hero-cathedral.jpg";
 import galleryMass from "@/assets/gallery-mass.jpg";
@@ -60,7 +60,7 @@ export const articles: Article[] = [
       "Le Saint-Siège a annoncé la nomination de Mgr Isaac Jogues Gaglo comme nouvel Archevêque de Lomé.",
     date: "10 avril 2026",
     cta: "Lire l'annonce",
-    slideObjectPosition: "center top",
+    slideObjectPosition: "center 25%",
     gallery: [slideNomination, galleryCathedral],
     body: [
       "Le Saint-Siège, par l'intermédiaire du Nonce Apostolique au Togo, a annoncé la nomination de Mgr Isaac Jogues Kodjo Agbéménya Gaglo comme Archevêque de Lomé.",
