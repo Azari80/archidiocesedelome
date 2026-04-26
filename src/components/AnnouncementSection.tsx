@@ -1,4 +1,5 @@
-import { Calendar, ExternalLink } from "lucide-react";
+import { Calendar, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const AnnouncementSection = () => {
   return (
@@ -7,7 +8,7 @@ const AnnouncementSection = () => {
         <div className="relative rounded-2xl border border-gold-light/30 bg-card p-8 md:p-12 shadow-lg overflow-hidden">
           {/* Gold accent line */}
           <div className="absolute top-0 left-0 right-0 h-1 gold-gradient" />
-          
+
           <div className="flex flex-wrap items-center gap-3 mb-6">
             <span className="px-3 py-1 rounded-full gold-gradient text-navy-dark text-xs font-bold uppercase tracking-wider">
               Officiel
@@ -29,10 +30,13 @@ const AnnouncementSection = () => {
             Administrateur apostolique de l'Archidiocèse de Lomé.
           </p>
 
-          <button className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-navy text-primary-foreground font-medium text-sm hover:bg-navy-dark transition-colors">
+          <Link
+            to="/actualites/nomination-archeveque-lome"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-navy text-primary-foreground font-medium text-sm hover:bg-navy-dark transition-colors"
+          >
             Lire la suite
-            <ExternalLink className="w-4 h-4" />
-          </button>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </div>
     </section>
