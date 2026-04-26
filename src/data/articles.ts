@@ -60,7 +60,7 @@ export const articles: Article[] = [
       "Le Saint-Siège a annoncé la nomination de Mgr Isaac Jogues Gaglo comme nouvel Archevêque de Lomé.",
     date: "10 avril 2026",
     cta: "Lire l'annonce",
-    slideObjectPosition: "center 18%",
+    slideObjectPosition: "center top",
     gallery: [slideNomination, galleryCathedral],
     body: [
       "Le Saint-Siège, par l'intermédiaire du Nonce Apostolique au Togo, a annoncé la nomination de Mgr Isaac Jogues Kodjo Agbéménya Gaglo comme Archevêque de Lomé.",
