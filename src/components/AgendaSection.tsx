@@ -2,43 +2,43 @@ import { CalendarDays, CalendarPlus, Clock, MapPin } from "lucide-react";
 
 const events = [
   {
-    date: "20",
-    month: "Avr",
+    date: "31",
+    month: "Mar",
     title: "Messe chrismale",
     desc: "Cathédrale du Sacré-Cœur de Lomé",
     time: "10h00",
-    type: "Messe",
+    type: "Liturgie",
+    fullDate: "31 mars 2026",
+    description:
+      "Célébration de la Messe chrismale avec le presbyterium diocésain, les consacrés et les fidèles de l'Archidiocèse.",
   },
   {
-    date: "27",
-    month: "Avr",
-    title: "Confirmations — Doyenné Nord",
-    desc: "Paroisse Saint-Joseph de Bè",
-    time: "09h30",
-    type: "Confirmation",
-  },
-  {
-    date: "04",
+    date: "30",
     month: "Mai",
-    title: "Ordinations diaconales",
+    title: "Prise de possession canonique du siège métropolitain",
     desc: "Cathédrale du Sacré-Cœur de Lomé",
-    time: "10h00",
-    type: "Ordination",
+    time: "9h00",
+    type: "Événement majeur",
+    fullDate: "30 mai 2026",
+    description:
+      "Prise de possession canonique de Son Excellence Mgr Isaac Jogues Kodjo Agbéménya Gaglo comme Archevêque métropolitain de Lomé.",
   },
   {
-    date: "18",
-    month: "Mai",
-    title: "Rassemblement diocésain de la jeunesse",
-    desc: "Parc des Sports de Lomé",
-    time: "08h00",
+    date: "30",
+    month: "Juil",
+    title: "Journées Nationales de la Jeunesse",
+    desc: "Archidiocèse de Lomé",
+    time: "Du 30 juillet au 2 août 2026",
     type: "Rassemblement",
+    fullDate: "30 juillet — 2 août 2026",
+    description:
+      "Rassemblement national des jeunes autour du thème : « Prenez courage. Moi, j'ai vaincu le monde » (Jn 16, 33).",
   },
 ];
 
 const typeColors: Record<string, string> = {
-  Messe: "bg-gold/10 text-gold-dark",
-  Confirmation: "bg-accent/10 text-accent-foreground",
-  Ordination: "bg-gold/10 text-gold-dark",
+  Liturgie: "bg-gold/10 text-gold-dark",
+  "Événement majeur": "bg-gold/20 text-gold-dark",
   Rassemblement: "bg-gold/10 text-gold-dark",
 };
 
