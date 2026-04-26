@@ -19,13 +19,14 @@ const ArticlePage = () => {
 
       {/* Hero */}
       <section className="relative pt-16 md:pt-20">
-        <div className="relative h-[60vh] min-h-[420px] overflow-hidden">
+        <div className="relative h-[60vh] min-h-[420px] overflow-hidden bg-navy-dark">
           <img
             src={article.image}
             alt={article.title}
+            style={{ objectPosition: article.slideObjectPosition ?? "center top" }}
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy-dark via-navy-dark/50 to-navy-dark/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-navy-dark via-navy-dark/40 to-navy-dark/10" />
           <div className="absolute inset-0 flex items-end">
             <div className="max-w-4xl mx-auto px-4 sm:px-8 pb-10 md:pb-16 w-full">
               <Link
