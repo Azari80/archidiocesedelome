@@ -42,11 +42,20 @@ const typeColors: Record<string, string> = {
   Rassemblement: "bg-gold/10 text-gold-dark",
 };
 
+const monthMap: Record<string, number> = { Jan: 0, Fév: 1, Mar: 2, Avr: 3, Mai: 4, Juin: 5, Juil: 6, Août: 7, Sep: 8, Oct: 9, Nov: 10, Déc: 11 };
+
 const AgendaSection = () => {
   const addToCalendar = (event: typeof events[0]) => {
-    const start = new Date(2026, event.month === "Avr" ? 3 : 4, parseInt(event.date), parseInt(event.time)).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-    const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(event.title)}&location=${encodeURIComponent(event.desc)}&dates=${start}/${start}`;
-    window.open(url, "_blank");
+    const m = monthMap[event.month] ?? 0;
+    const hourMatch = event.time.match(/(\d{1,2})h(\d{0,2})/);
+    const hour = hourMatch ? parseInt(hourMatch[1]) : 9;
+    const minute = hourMatch && hourMatch[2] ? parseInt(hourMatch[2]) : 0;
+    const start = new Date(Date.UTC(2026, m, parseInt(event.date), hour, minute))
+      .toISOString()
+      .replace(/[-:]/g, "")
+      .split(".")[0] + "Z";
+    const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(event.title)}&details=${encodeURIComponent(event.description)}&location=${encodeURIComponent(event.desc)}&dates=${start}/${start}`;
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -75,14 +84,18 @@ const AgendaSection = () => {
 
               {/* Content */}
               <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 mb-1">
+                <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                   <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${typeColors[ev.type] || "bg-muted text-muted-foreground"}`}>
                     {ev.type}
                   </span>
+                  <span className="text-[11px] text-muted-foreground font-medium">{ev.fullDate}</span>
                 </div>
-                <h3 className="font-serif font-semibold text-foreground text-sm leading-snug mb-1 truncate">
+                <h3 className="font-serif font-semibold text-foreground text-sm leading-snug mb-1.5">
                   {ev.title}
                 </h3>
+                <p className="text-xs text-muted-foreground/90 leading-relaxed mb-2 line-clamp-2">
+                  {ev.description}
+                </p>
                 <div className="flex flex-wrap items-center gap-3 text-muted-foreground text-xs">
                   <span className="flex items-center gap-1">
                     <MapPin className="w-3 h-3" /> {ev.desc}
@@ -96,8 +109,9 @@ const AgendaSection = () => {
               {/* Add to calendar */}
               <button
                 onClick={() => addToCalendar(ev)}
-                className="flex-shrink-0 self-center p-2 rounded-lg hover:bg-gold/10 transition-colors"
+                className="flex-shrink-0 self-start p-2 rounded-lg hover:bg-gold/10 transition-colors"
                 title="Ajouter à mon agenda"
+                aria-label="Ajouter à mon agenda"
               >
                 <CalendarPlus className="w-5 h-5 text-gold-dark" />
               </button>
