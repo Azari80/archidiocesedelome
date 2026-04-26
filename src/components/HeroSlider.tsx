@@ -11,6 +11,9 @@ const slides = articles.map((a) => ({
   cta: a.cta,
   href: `/actualites/${a.slug}`,
   countdownTo: a.countdownTo,
+  hideOverlay: a.hideSlideOverlay,
+  objectPosition: a.slideObjectPosition,
+  objectFit: a.slideObjectFit ?? "cover",
 }));
 
 const useCountdown = (target?: string) => {
