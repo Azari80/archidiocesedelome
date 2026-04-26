@@ -1,5 +1,5 @@
 import slidePrise from "@/assets/slide-prise-possession.png";
-import slideNomination from "@/assets/slide-nomination.png";
+import slideNomination from "@/assets/mgr-gaglo-portrait.png";
 import slideChrismale from "@/assets/slide-messe-chrismale.png";
 import slideCathedral from "@/assets/hero-cathedral.jpg";
 import galleryMass from "@/assets/gallery-mass.jpg";
