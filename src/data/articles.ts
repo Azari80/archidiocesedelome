@@ -41,6 +41,8 @@ export const articles: Article[] = [
     meta: "30 mai 2026 — 9h · Cathédrale Sacré-Cœur de Lomé",
     countdownTo: "2026-05-30T09:00:00+00:00",
     cta: "Voir les détails",
+    hideSlideOverlay: true,
+    slideObjectFit: "contain",
     gallery: [galleryCathedral, galleryMass, galleryInterior],
     body: [
       "Dans une profonde action de grâce et une grande espérance, l'Église-Famille de Dieu à Lomé se prépare à accueillir son nouveau Pasteur.",
