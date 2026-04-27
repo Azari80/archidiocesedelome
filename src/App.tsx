@@ -12,6 +12,7 @@ import ArticlePage from "./pages/ArticlePage.tsx";
 import HistoirePage from "./pages/HistoirePage.tsx";
 import OrganisationPage from "./pages/OrganisationPage.tsx";
 import NominationsPage from "./pages/NominationsPage.tsx";
+import ServicesDiocesainsPage from "./pages/ServicesDiocesainsPage.tsx";
 import ContactPage from "./pages/ContactPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
@@ -51,6 +52,7 @@ const App = () => (
           <Route path="/archidiocese/histoire" element={<HistoirePage />} />
           <Route path="/archidiocese/organisation" element={<OrganisationPage />} />
           <Route path="/archidiocese/nominations" element={<NominationsPage />} />
+          <Route path="/archidiocese/services" element={<ServicesDiocesainsPage />} />
           <Route path="/paroisses" element={<ParoissesPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/actualites/:slug" element={<ArticlePage />} />
