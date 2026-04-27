@@ -23,6 +23,10 @@ const ArticlePage = () => {
           <img
             src={article.image}
             alt={article.title}
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            sizes="100vw"
             style={{ objectPosition: article.slideObjectPosition ?? "center top" }}
             className="absolute inset-0 w-full h-full object-cover"
           />
