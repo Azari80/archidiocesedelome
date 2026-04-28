@@ -14,7 +14,14 @@ const Footer = () => {
           <p>© 2026 Archidiocèse de Lomé. Tous droits réservés.</p>
           <p>
             Conçu avec soin par{" "}
-            <span className="gold-text font-semibold">WEBGENY</span>
+            <a
+              href="https://www.web-geny.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="gold-text font-semibold hover:underline"
+            >
+              WEBGENY
+            </a>
           </p>
         </div>
       </div>
