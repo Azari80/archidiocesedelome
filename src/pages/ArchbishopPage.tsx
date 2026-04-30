@@ -73,7 +73,7 @@ const ArchbishopPage = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       {/* Hero */}
-      <section className="relative bg-ivory pt-16 md:pt-20">
+      <section className="relative bg-ivory pt-20 md:pt-24 lg:pt-28">
         <div className="absolute top-0 left-0 right-0 h-1 gold-gradient opacity-80" />
         <div className="max-w-6xl mx-auto px-4 py-16 md:py-24">
           <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16">
