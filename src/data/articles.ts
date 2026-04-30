@@ -103,6 +103,25 @@ export const articles: Article[] = [
       "Découvrez la richesse de notre diocèse, ses paroisses, ses œuvres et la vie quotidienne d'une Église en mission.",
     ],
   },
+  {
+    slug: "portrait-officiel-archeveque",
+    image: slideOfficiel,
+    badge: "Portrait officiel",
+    category: "Archevêque",
+    title: "Son Excellence Mgr Isaac Jogues Kodjo Agbéménya Gaglo",
+    excerpt: "Archevêque de Lomé — Portrait officiel.",
+    date: "Avril 2026",
+    meta: "Archevêque de Lomé",
+    cta: "Découvrir l'archevêque",
+    slideObjectFit: "contain",
+    hideSlideOverlay: false,
+    slideObjectPosition: "center top",
+    gallery: [slideOfficiel, galleryCathedral],
+    body: [
+      "Portrait officiel de Son Excellence Mgr Isaac Jogues Kodjo Agbéménya Gaglo, Archevêque métropolitain de Lomé.",
+      "« In finem dilexit eos » — Il les aima jusqu'au bout (Jn 13, 1).",
+    ],
+  },
 ];
 
 export const getArticleBySlug = (slug: string) =>
