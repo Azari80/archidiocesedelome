@@ -20,7 +20,7 @@ const useCountdown = (target?: string) => {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     if (!target) return;
-    const id = setInterval(() => setNow(Date.now()), 60_000);
+    const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
   }, [target]);
   if (!target) return null;
@@ -28,7 +28,8 @@ const useCountdown = (target?: string) => {
   const days = Math.floor(diff / 86_400_000);
   const hours = Math.floor((diff % 86_400_000) / 3_600_000);
   const minutes = Math.floor((diff % 3_600_000) / 60_000);
-  return { days, hours, minutes };
+  const seconds = Math.floor((diff % 60_000) / 1000);
+  return { days, hours, minutes, seconds };
 };
 
 const HeroSlider = () => {
@@ -132,20 +133,21 @@ const HeroSlider = () => {
                 )}
 
                 {slide.countdownTo && countdown && active && (
-                  <div className="flex justify-center md:justify-start gap-3 sm:gap-4 mb-6 animate-fade-up-delay-2">
+                  <div className="flex justify-center md:justify-start gap-2 sm:gap-3 md:gap-4 mb-6 animate-fade-up-delay-2">
                     {[
                       { label: "Jours", value: countdown.days },
                       { label: "Heures", value: countdown.hours },
-                      { label: "Minutes", value: countdown.minutes },
+                      { label: "Min", value: countdown.minutes },
+                      { label: "Sec", value: countdown.seconds },
                     ].map((u) => (
                       <div
                         key={u.label}
-                        className="min-w-[64px] sm:min-w-[80px] px-3 py-2 rounded-xl border border-gold-light/30 bg-navy-dark/60 backdrop-blur-md text-center"
+                        className="min-w-[56px] sm:min-w-[70px] md:min-w-[80px] px-2 sm:px-3 py-2 rounded-xl border border-gold-light/30 bg-navy-dark/60 backdrop-blur-md text-center transition-transform"
                       >
-                        <div className="text-xl sm:text-2xl font-serif font-bold gold-text leading-none">
+                        <div className="text-lg sm:text-2xl md:text-3xl font-serif font-bold gold-text leading-none tabular-nums">
                           {String(u.value).padStart(2, "0")}
                         </div>
-                        <div className="text-[10px] sm:text-xs text-primary-foreground/70 mt-1 tracking-wider uppercase">
+                        <div className="text-[9px] sm:text-[10px] md:text-xs text-primary-foreground/70 mt-1 tracking-wider uppercase">
                           {u.label}
                         </div>
                       </div>
