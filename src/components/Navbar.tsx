@@ -43,15 +43,15 @@ const Navbar = () => {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-ivory/95 backdrop-blur-md border-b border-gold-light/30 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-16 md:h-20">
-        {/* Logo — agrandi */}
-        <Link to="/" className="flex items-center gap-3 group" onClick={() => setOpen(false)}>
+      <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-20 md:h-24 lg:h-28">
+        {/* Logo — agrandi (desktop, tablette & mobile) */}
+        <Link to="/" className="flex items-center gap-3 md:gap-4 group" onClick={() => setOpen(false)}>
           <img
             src={armoiries}
             alt="Armoiries de Mgr Isaac Jogues Gaglo"
-            className="w-12 h-12 md:w-14 md:h-14 object-contain rounded-sm transition-transform group-hover:scale-105"
+            className="w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain rounded-sm transition-transform group-hover:scale-105"
           />
-          <span className="text-navy-dark font-serif font-bold text-sm md:text-base tracking-wide leading-tight">
+          <span className="text-navy-dark font-serif font-bold text-base md:text-lg lg:text-xl tracking-wide leading-tight">
             Archidiocèse<br className="md:hidden" />
             <span className="md:ml-1">de Lomé</span>
           </span>

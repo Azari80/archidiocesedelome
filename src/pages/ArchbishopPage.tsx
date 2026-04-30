@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, Cross, Mail, Newspaper } from "lucide-react";
 import Navbar from "@/components/Navbar";
-import archbishopImg from "@/assets/archbishop-portrait.jpg";
+import archbishopImg from "@/assets/gaglo-officiel.png";
 import coatOfArms from "@/assets/coat-of-arms.jpg";
 import galleryCathedral from "@/assets/gallery-cathedral.jpg";
 import galleryInterior from "@/assets/gallery-interior.jpg";
@@ -73,7 +73,7 @@ const ArchbishopPage = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       {/* Hero */}
-      <section className="relative bg-ivory pt-16 md:pt-20">
+      <section className="relative bg-ivory pt-20 md:pt-24 lg:pt-28">
         <div className="absolute top-0 left-0 right-0 h-1 gold-gradient opacity-80" />
         <div className="max-w-6xl mx-auto px-4 py-16 md:py-24">
           <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16">
@@ -82,7 +82,10 @@ const ArchbishopPage = () => {
               <img
                 src={archbishopImg}
                 alt="Son Excellence Mgr Isaac Jogues Kodjo Agbéménya Gaglo"
+                style={{ objectPosition: "center top" }}
                 className="relative w-full rounded-2xl shadow-xl object-cover aspect-[3/4]"
+                loading="eager"
+                decoding="async"
               />
             </div>
             <div className="text-center md:text-left flex-1">
