@@ -14,6 +14,18 @@ import OrganisationPage from "./pages/OrganisationPage.tsx";
 import NominationsPage from "./pages/NominationsPage.tsx";
 import ServicesDiocesainsPage from "./pages/ServicesDiocesainsPage.tsx";
 import ContactPage from "./pages/ContactPage.tsx";
+import OeuvresPage from "./pages/OeuvresPage.tsx";
+import CuriePage from "./pages/organisation/CuriePage.tsx";
+import ConseilPresbyteralPage from "./pages/organisation/ConseilPresbyteralPage.tsx";
+import OfficeLiturgiePage from "./pages/organisation/OfficeLiturgiePage.tsx";
+import CdaePage from "./pages/organisation/CdaePage.tsx";
+import ServicesAdministratifsPage from "./pages/services/ServicesAdministratifsPage.tsx";
+import CommunicationsPage from "./pages/services/CommunicationsPage.tsx";
+import DroitPage from "./pages/services/DroitPage.tsx";
+import CatechesePage from "./pages/services/CatechesePage.tsx";
+import PastoralesPage from "./pages/services/PastoralesPage.tsx";
+import SantePage from "./pages/services/SantePage.tsx";
+import CaritasPage from "./pages/services/CaritasPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -22,7 +34,6 @@ const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
   useEffect(() => {
     if (hash) {
-      // Smooth scroll to anchor after route render
       setTimeout(() => {
         const el = document.querySelector(hash);
         if (el) {
@@ -49,11 +60,35 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/nomination-archeveque-lome-2026" element={<AnnouncePage />} />
           <Route path="/archeveque-de-lome" element={<ArchbishopPage />} />
+
+          {/* Archidiocèse */}
           <Route path="/archidiocese/histoire" element={<HistoirePage />} />
           <Route path="/archidiocese/organisation" element={<OrganisationPage />} />
           <Route path="/archidiocese/nominations" element={<NominationsPage />} />
           <Route path="/archidiocese/services" element={<ServicesDiocesainsPage />} />
+
+          {/* Organisation — sous-pages */}
+          <Route path="/organisation/curie" element={<CuriePage />} />
+          <Route path="/organisation/conseil-presbyteral" element={<ConseilPresbyteralPage />} />
+          <Route path="/organisation/office-liturgie" element={<OfficeLiturgiePage />} />
+          <Route path="/organisation/cdae" element={<CdaePage />} />
+
+          {/* Services diocésains — sous-pages */}
+          <Route path="/services/administratifs" element={<ServicesAdministratifsPage />} />
+          <Route path="/services/communications" element={<CommunicationsPage />} />
+          <Route path="/services/droit" element={<DroitPage />} />
+          <Route path="/services/catechese" element={<CatechesePage />} />
+          <Route path="/services/pastorales" element={<PastoralesPage />} />
+          <Route path="/services/sante" element={<SantePage />} />
+          <Route path="/services/caritas" element={<CaritasPage />} />
+
+          {/* Œuvres */}
+          <Route path="/oeuvres-aumoneries-institutions" element={<OeuvresPage />} />
+
+          {/* Paroisses */}
           <Route path="/paroisses" element={<ParoissesPage />} />
+          <Route path="/paroisses/:slug" element={<ParoissesPage />} />
+
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/actualites/:slug" element={<ArticlePage />} />
           <Route path="*" element={<NotFound />} />
