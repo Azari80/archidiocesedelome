@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, ChevronRight } from "lucide-react";
 import armoiries from "@/assets/armoiries-gaglo.jpg";
 
-type SubItem = { label: string; href: string };
+type SubItem = { label: string; href: string; children?: SubItem[] };
 type MenuItem = { label: string; href: string; children?: SubItem[] };
 
 const menuItems: MenuItem[] = [
@@ -13,12 +13,31 @@ const menuItems: MenuItem[] = [
     href: "/archidiocese/histoire",
     children: [
       { label: "Histoire", href: "/archidiocese/histoire" },
-      { label: "Organisation", href: "/archidiocese/organisation" },
       { label: "Archevêque", href: "/archeveque-de-lome" },
-      { label: "Services diocésains", href: "/archidiocese/services" },
-      { label: "Services administratifs", href: "/archidiocese/services#administratifs" },
-      { label: "Service des communications", href: "/archidiocese/services#communications" },
-      { label: "Service du droit", href: "/archidiocese/services#droit" },
+      {
+        label: "Organisation",
+        href: "/archidiocese/organisation",
+        children: [
+          { label: "Curie diocésaine", href: "/organisation/curie" },
+          { label: "Conseil presbytéral", href: "/organisation/conseil-presbyteral" },
+          { label: "Office de la Liturgie", href: "/organisation/office-liturgie" },
+          { label: "Conseil pour les Affaires Économiques (CDAE)", href: "/organisation/cdae" },
+        ],
+      },
+      {
+        label: "Services diocésains",
+        href: "/archidiocese/services",
+        children: [
+          { label: "Services administratifs", href: "/services/administratifs" },
+          { label: "Communications", href: "/services/communications" },
+          { label: "Service du droit", href: "/services/droit" },
+          { label: "Catéchèse", href: "/services/catechese" },
+          { label: "Pastorales", href: "/services/pastorales" },
+          { label: "Santé", href: "/services/sante" },
+          { label: "Caritas / Développement", href: "/services/caritas" },
+        ],
+      },
+      { label: "Œuvres, Aumôneries & Institutions", href: "/oeuvres-aumoneries-institutions" },
       { label: "Nominations", href: "/archidiocese/nominations" },
     ],
   },
@@ -32,6 +51,7 @@ const menuItems: MenuItem[] = [
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [openSub, setOpenSub] = useState<string | null>(null);
+  const [openNested, setOpenNested] = useState<string | null>(null);
   const location = useLocation();
 
   const isActive = (href: string) => {
@@ -44,7 +64,7 @@ const Navbar = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-ivory/95 backdrop-blur-md border-b border-gold-light/30 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-20 md:h-24 lg:h-28">
-        {/* Logo — agrandi (desktop, tablette & mobile) */}
+        {/* Logo */}
         <Link to="/" className="flex items-center gap-3 md:gap-4 group" onClick={() => setOpen(false)}>
           <img
             src={armoiries}
@@ -67,14 +87,17 @@ const Navbar = () => {
                 key={item.label}
                 className="relative group"
                 onMouseEnter={() => hasChildren && setOpenSub(item.label)}
-                onMouseLeave={() => hasChildren && setOpenSub(null)}
+                onMouseLeave={() => {
+                  if (hasChildren) {
+                    setOpenSub(null);
+                    setOpenNested(null);
+                  }
+                }}
               >
                 <Link
                   to={item.href}
                   className={`relative inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold tracking-[0.12em] uppercase transition-colors ${
-                    active
-                      ? "text-gold-dark"
-                      : "text-navy-dark/80 hover:text-gold-dark"
+                    active ? "text-gold-dark" : "text-navy-dark/80 hover:text-gold-dark"
                   }`}
                 >
                   {item.label}
@@ -87,22 +110,58 @@ const Navbar = () => {
                 </Link>
 
                 {hasChildren && openSub === item.label && (
-                  <div className="absolute left-0 top-full pt-2 min-w-[220px] z-40 animate-fade-in">
+                  <div className="absolute left-0 top-full pt-2 min-w-[260px] z-40 animate-fade-in">
                     <div className="rounded-xl bg-ivory border border-gold-light/30 shadow-xl overflow-hidden py-2">
-                      {item.children!.map((child) => (
-                        <Link
-                          key={child.label}
-                          to={child.href}
-                          onClick={() => setOpenSub(null)}
-                          className={`block px-4 py-2.5 text-sm font-medium transition-colors ${
-                            isActive(child.href)
-                              ? "text-gold-dark bg-gold/10"
-                              : "text-navy-dark/85 hover:text-gold-dark hover:bg-gold/5"
-                          }`}
-                        >
-                          {child.label}
-                        </Link>
-                      ))}
+                      {item.children!.map((child) => {
+                        const hasNested = !!child.children?.length;
+                        return (
+                          <div
+                            key={child.label}
+                            className="relative"
+                            onMouseEnter={() => hasNested && setOpenNested(child.label)}
+                            onMouseLeave={() => hasNested && setOpenNested(null)}
+                          >
+                            <Link
+                              to={child.href}
+                              onClick={() => {
+                                setOpenSub(null);
+                                setOpenNested(null);
+                              }}
+                              className={`flex items-center justify-between px-4 py-2.5 text-sm font-medium transition-colors ${
+                                isActive(child.href)
+                                  ? "text-gold-dark bg-gold/10"
+                                  : "text-navy-dark/85 hover:text-gold-dark hover:bg-gold/5"
+                              }`}
+                            >
+                              <span>{child.label}</span>
+                              {hasNested && <ChevronRight className="w-3.5 h-3.5 opacity-60" />}
+                            </Link>
+                            {hasNested && openNested === child.label && (
+                              <div className="absolute left-full top-0 pl-1 min-w-[260px] z-50">
+                                <div className="rounded-xl bg-ivory border border-gold-light/30 shadow-xl overflow-hidden py-2">
+                                  {child.children!.map((sub) => (
+                                    <Link
+                                      key={sub.label}
+                                      to={sub.href}
+                                      onClick={() => {
+                                        setOpenSub(null);
+                                        setOpenNested(null);
+                                      }}
+                                      className={`block px-4 py-2.5 text-sm transition-colors ${
+                                        isActive(sub.href)
+                                          ? "text-gold-dark bg-gold/10"
+                                          : "text-navy-dark/85 hover:text-gold-dark hover:bg-gold/5"
+                                      }`}
+                                    >
+                                      {sub.label}
+                                    </Link>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
                 )}
@@ -141,10 +200,25 @@ const Navbar = () => {
                         <Link
                           to={child.href}
                           onClick={() => setOpen(false)}
-                          className="block px-3 py-2 rounded text-xs font-medium text-navy-dark/70 hover:text-gold-dark hover:bg-gold/5 transition-colors"
+                          className="block px-3 py-2 rounded text-xs font-medium text-navy-dark/80 hover:text-gold-dark hover:bg-gold/5 transition-colors"
                         >
                           {child.label}
                         </Link>
+                        {child.children && (
+                          <ul className="ml-3 mt-1 mb-1 border-l border-gold-light/20 pl-3 space-y-0.5">
+                            {child.children.map((sub) => (
+                              <li key={sub.label}>
+                                <Link
+                                  to={sub.href}
+                                  onClick={() => setOpen(false)}
+                                  className="block px-2 py-1.5 rounded text-xs text-navy-dark/65 hover:text-gold-dark hover:bg-gold/5 transition-colors"
+                                >
+                                  {sub.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </li>
                     ))}
                   </ul>
