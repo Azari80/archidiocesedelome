@@ -1,13 +1,18 @@
 import { useState } from "react";
 import { Play, Youtube } from "lucide-react";
 import coverOverlay from "@/assets/slide-prise-possession.png";
+import { useCurrentLive } from "@/hooks/useLiveStream";
 
 const CHANNEL_URL = "https://www.youtube.com/@cathedraledelomeofficiel5865";
-const LIVE_URL = "https://www.youtube.com/live/2E_v3-w4dE8?si=ONkxJeOkdUQV61Pc";
-const EMBED_URL = "https://www.youtube.com/embed/2E_v3-w4dE8?autoplay=1";
 
 const LiveSection = () => {
   const [playing, setPlaying] = useState(false);
+  const { live } = useCurrentLive();
+  const embedUrl = live.youtubeVideoId
+    ? `https://www.youtube.com/embed/${live.youtubeVideoId}?autoplay=1`
+    : live.youtubeUrl;
+  const liveUrl = live.youtubeUrl;
+  const thumbnail = live.thumbnailUrl || coverOverlay;
 
   return (
     <section
