@@ -42,7 +42,7 @@ const LiveSection = () => {
           <div className="aspect-video relative bg-navy-dark">
             {playing ? (
               <iframe
-                src={EMBED_URL}
+                src={embedUrl}
                 title="Célébration en direct — Archidiocèse de Lomé"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
@@ -55,7 +55,7 @@ const LiveSection = () => {
                 aria-label="Lancer la lecture en direct"
               >
                 <img
-                  src={coverOverlay}
+                  src={thumbnail}
                   alt="Couverture chaîne YouTube — Cathédrale de Lomé"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover/play:scale-105"
                   loading="lazy"
@@ -77,7 +77,7 @@ const LiveSection = () => {
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
           <a
-            href={LIVE_URL}
+            href={liveUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-red-600 text-white text-sm font-semibold hover:bg-red-700 transition-colors shadow-lg"
