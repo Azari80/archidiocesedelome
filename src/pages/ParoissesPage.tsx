@@ -2,139 +2,69 @@ import { useMemo, useState } from "react";
 import { Search, MapPin, Clock, Church, Phone, Mail, Globe, Facebook, MessageCircle, X, ChevronRight, User } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-
-type Paroisse = {
-  id: string;
-  name: string;
-  doyenne: string;
-  cure?: string;
-  vicaires?: string[];
-  adresse?: string;
-  telephone?: string;
-  email?: string;
-  site?: string;
-  facebook?: string;
-  whatsapp?: string;
-  mapsQuery?: string;
-  messes?: { jour: string; heures: string[] }[];
-};
+import { useParoissesData, useParoisseDetail, type ParoisseRow } from "@/hooks/useParoisses";
 
 const slug = (s: string) =>
   s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
-const defaultMesses = [
-  { jour: "Dimanche", heures: ["07h00", "09h30", "18h00"] },
-  { jour: "Lundi – Samedi", heures: ["06h30"] },
-];
-
-const rawDoyennes: Record<string, { name: string }[]> = {
-  "Lomé-Centre": [
-    { name: "Cathédrale Sacré-Cœur de Jésus" },
-    { name: "Amoutivé — Saint Augustin" },
-    { name: "Bassadji — Saint Pierre Apôtre" },
-    { name: "Nyékonakpoè — Immaculée Conception" },
-    { name: "Hanoukopé — Saint Antoine de Padoue" },
-    { name: "Kodjoviakopé — Christ Roi" },
-  ],
-  "Lomé-Nord": [
-    { name: "Hedzranawoé — Cristo Risorto" },
-    { name: "Hedzranawoé — Notre Dame du Liban" },
-    { name: "Hedzranawoé-Djia — Saint Jean Baptiste" },
-    { name: "Attiégou — Sainte Famille" },
-    { name: "Attiégou II — Notre Dame de la Miséricorde" },
-    { name: "Kélékougan-Kégué — Sainte Thérèse de l'Enfant Jésus" },
-    { name: "Djagblé — Saint Esprit" },
-    { name: "Casablanca — Saint Michel Archange" },
-    { name: "Tokoin Ouest — Saints Martyrs de l'Uganda" },
-    { name: "Tokoin Novissi — Notre Dame de la Paix" },
-    { name: "Tokoin Est — Sacré-Cœur Junior" },
-    { name: "Tokoin Nutifafa — Saint Jean Apôtre (Universitaire)" },
-    { name: "Tokoin Wuiti — Sainte Rita" },
-    { name: "Tokoin Doumassessé — Saint Kisito" },
-  ],
-  "Lomé-Est": [
-    { name: "Gbényédzi — Maria Auxiliadora" },
-    { name: "Bè-Apéyémé — Marie Reine du Monde" },
-    { name: "Anfamé — Saint Dominique Savio" },
-    { name: "Baguida — Sainte Lucie" },
-    { name: "Adakpamé — Saint Antoine de Padoue" },
-    { name: "Kagomé — Saints Pierre et Paul" },
-    { name: "Bè-Kpota — Sainte Maria Goretti" },
-    { name: "Adamavo — Sainte Thérèse de l'Enfant Jésus" },
-    { name: "Avépozo — Saint Joseph" },
-    { name: "Bè-Adidomé — Notre-Dame de Lourdes" },
-  ],
-  "Lomé-Ouest": [
-    { name: "Agoényivé — Marie Théotokos" },
-    { name: "Agoè-Assiyéyé — Jésus Bon Pasteur" },
-    { name: "Kové — Sainte Madeleine de Canossa" },
-    { name: "Logopé — Saint Ignace de Loyola" },
-    { name: "Agbalépédogan — Notre Dame sous la Croix" },
-    { name: "Totsi — Saint Esprit" },
-    { name: "Aflao Avénou — Saint Paul" },
-    { name: "Klikamé — Notre Dame de la Rédemption" },
-    { name: "Adidogomé — Marie Mère du Rédempteur" },
-    { name: "Yokoè — Saint Jean Baptiste" },
-    { name: "Amadahomé — Jésus Miséricordieux" },
-    { name: "Apédokoè — Sancta Maria Regina Pacis" },
-    { name: "Avédzi — Notre Dame de Fatima" },
-    { name: "Téléssou — Cœur Immaculé de Marie" },
-    { name: "Sogbossito — Sainte Joséphine Bakhita" },
-    { name: "Vakpossito — Marie Reine des Apôtres" },
-    { name: "Sanguéra — Sainte Croix" },
-    { name: "Adétikopé — Christ Roi" },
-  ],
-  "Nord-Est": [
-    { name: "Tsévié — Saint Jean Apôtre" },
-    { name: "Tsévié Kpali-Dévé — Notre Dame des Douleurs" },
-    { name: "Bolumodzi — Sainte Élisabeth de Hongrie" },
-    { name: "Gbatopé — Saint Joseph" },
-    { name: "Abobo — Sacré-Cœur" },
-    { name: "Kpomé-Akadjamé — Saint Joseph" },
-    { name: "Kpogamé-Apéyéyémé — Notre Dame des Douleurs" },
-    { name: "Agbélouvé — Sainte Famille" },
-    { name: "Gapé-Centre — Saint Antoine de Padoue" },
-    { name: "Gapé-Akpakpèdomé — Marie Reine" },
-    { name: "Gapé-Atsavé — Notre Dame de Guadeloupe" },
-  ],
-  "Nord-Ouest": [
-    { name: "Assahoun — Notre Dame de l'Assomption" },
-    { name: "Anyron — Notre Dame de la Miséricorde" },
-    { name: "Noépé — Saints Pierre et Paul" },
-    { name: "Kévé — Sacré-Cœur de Jésus" },
-    { name: "Kovié — Saint Boniface" },
-  ],
+// Fallback if DB empty
+const fallbackDoyennes: Record<string, string[]> = {
+  "Lomé-Centre": ["Cathédrale Sacré-Cœur de Jésus", "Amoutivé — Saint Augustin", "Bassadji — Saint Pierre Apôtre", "Nyékonakpoè — Immaculée Conception", "Hanoukopé — Saint Antoine de Padoue", "Kodjoviakopé — Christ Roi"],
+  "Lomé-Nord": ["Hedzranawoé — Cristo Risorto", "Hedzranawoé — Notre Dame du Liban", "Hedzranawoé-Djia — Saint Jean Baptiste", "Attiégou — Sainte Famille", "Attiégou II — Notre Dame de la Miséricorde", "Kélékougan-Kégué — Sainte Thérèse de l'Enfant Jésus", "Djagblé — Saint Esprit", "Casablanca — Saint Michel Archange", "Tokoin Ouest — Saints Martyrs de l'Uganda", "Tokoin Novissi — Notre Dame de la Paix", "Tokoin Est — Sacré-Cœur Junior", "Tokoin Nutifafa — Saint Jean Apôtre (Universitaire)", "Tokoin Wuiti — Sainte Rita", "Tokoin Doumassessé — Saint Kisito"],
+  "Lomé-Est": ["Gbényédzi — Maria Auxiliadora", "Bè-Apéyémé — Marie Reine du Monde", "Anfamé — Saint Dominique Savio", "Baguida — Sainte Lucie", "Adakpamé — Saint Antoine de Padoue", "Kagomé — Saints Pierre et Paul", "Bè-Kpota — Sainte Maria Goretti", "Adamavo — Sainte Thérèse de l'Enfant Jésus", "Avépozo — Saint Joseph", "Bè-Adidomé — Notre-Dame de Lourdes"],
+  "Lomé-Ouest": ["Agoényivé — Marie Théotokos", "Agoè-Assiyéyé — Jésus Bon Pasteur", "Kové — Sainte Madeleine de Canossa", "Logopé — Saint Ignace de Loyola", "Agbalépédogan — Notre Dame sous la Croix", "Totsi — Saint Esprit", "Aflao Avénou — Saint Paul", "Klikamé — Notre Dame de la Rédemption", "Adidogomé — Marie Mère du Rédempteur", "Yokoè — Saint Jean Baptiste", "Amadahomé — Jésus Miséricordieux", "Apédokoè — Sancta Maria Regina Pacis", "Avédzi — Notre Dame de Fatima", "Téléssou — Cœur Immaculé de Marie", "Sogbossito — Sainte Joséphine Bakhita", "Vakpossito — Marie Reine des Apôtres", "Sanguéra — Sainte Croix", "Adétikopé — Christ Roi"],
+  "Nord-Est": ["Tsévié — Saint Jean Apôtre", "Tsévié Kpali-Dévé — Notre Dame des Douleurs", "Bolumodzi — Sainte Élisabeth de Hongrie", "Gbatopé — Saint Joseph", "Abobo — Sacré-Cœur", "Kpomé-Akadjamé — Saint Joseph", "Kpogamé-Apéyéyémé — Notre Dame des Douleurs", "Agbélouvé — Sainte Famille", "Gapé-Centre — Saint Antoine de Padoue", "Gapé-Akpakpèdomé — Marie Reine", "Gapé-Atsavé — Notre Dame de Guadeloupe"],
+  "Nord-Ouest": ["Assahoun — Notre Dame de l'Assomption", "Anyron — Notre Dame de la Miséricorde", "Noépé — Saints Pierre et Paul", "Kévé — Sacré-Cœur de Jésus", "Kovié — Saint Boniface"],
 };
 
-const allParoisses: Paroisse[] = Object.entries(rawDoyennes).flatMap(([doyenne, list]) =>
-  list.map((p) => ({
-    id: slug(p.name),
-    name: p.name,
-    doyenne,
-    cure: "À préciser",
-    vicaires: ["À préciser"],
-    adresse: `${p.name}, Archidiocèse de Lomé`,
-    mapsQuery: `${p.name} Lomé Togo`,
-    messes: defaultMesses,
-  }))
-);
+const buildFallback = (): ParoisseRow[] =>
+  Object.entries(fallbackDoyennes).flatMap(([doyenne, names]) =>
+    names.map((name) => ({
+      id: slug(name),
+      name,
+      slug: slug(name),
+      type: "paroisse",
+      doyenne_id: null,
+      doyenne_name: doyenne,
+      patron: null,
+      address: `${name}, Archidiocèse de Lomé`,
+      city: "Lomé",
+      phone: null,
+      email: null,
+      latitude: null,
+      longitude: null,
+      google_maps_url: null,
+      image_url: null,
+      description: null,
+    }))
+  );
 
 const ParoissesPage = () => {
+  const { paroisses: dbParoisses, loading } = useParoissesData();
+  const paroisses = !loading && dbParoisses.length === 0 ? buildFallback() : dbParoisses;
+
   const [search, setSearch] = useState("");
   const [activeDoyenne, setActiveDoyenne] = useState<string | null>(null);
-  const [selected, setSelected] = useState<Paroisse | null>(null);
+  const [selected, setSelected] = useState<ParoisseRow | null>(null);
+  const { clergy, horaires } = useParoisseDetail(selected?.doyenne_id ? selected.id : null);
 
   const filtered = useMemo(() => {
-    let list = allParoisses;
-    if (activeDoyenne) list = list.filter((p) => p.doyenne === activeDoyenne);
+    let list = paroisses;
+    if (activeDoyenne) list = list.filter((p) => p.doyenne_name === activeDoyenne);
     if (search.trim()) {
       const q = search.toLowerCase();
-      list = list.filter((p) => p.name.toLowerCase().includes(q) || p.doyenne.toLowerCase().includes(q));
+      list = list.filter((p) => p.name.toLowerCase().includes(q) || p.doyenne_name.toLowerCase().includes(q));
     }
     return list;
-  }, [search, activeDoyenne]);
+  }, [search, activeDoyenne, paroisses]);
 
-  const doyenneNames = Object.keys(rawDoyennes);
+  const doyenneNames = useMemo(() => Array.from(new Set(paroisses.map((p) => p.doyenne_name))), [paroisses]);
+
+  const mapsQuery = selected
+    ? selected.google_maps_url
+      ? null
+      : `${selected.name} ${selected.city ?? "Lomé"} Togo`
+    : null;
 
   return (
     <div className="min-h-screen bg-background">
@@ -146,7 +76,7 @@ const ParoissesPage = () => {
           <div className="inline-flex items-center gap-2 mb-4 px-3 py-1.5 rounded-full border border-gold-light/30 bg-gold/10">
             <Church className="w-3.5 h-3.5 text-gold-light" />
             <span className="text-gold-light text-xs font-semibold tracking-wider uppercase">
-              {allParoisses.length} paroisses · {doyenneNames.length} doyennés
+              {paroisses.length} paroisses · {doyenneNames.length} doyennés
             </span>
           </div>
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-primary-foreground mb-3">
@@ -197,7 +127,7 @@ const ParoissesPage = () => {
       <section className="py-12 md:py-16 px-4 bg-ivory">
         <div className="max-w-6xl mx-auto">
           <p className="text-muted-foreground text-sm mb-6">
-            {filtered.length} paroisse{filtered.length > 1 ? "s" : ""} {activeDoyenne && `dans ${activeDoyenne}`}
+            {loading ? "Chargement…" : `${filtered.length} paroisse${filtered.length > 1 ? "s" : ""} ${activeDoyenne ? `dans ${activeDoyenne}` : ""}`}
           </p>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -216,11 +146,13 @@ const ParoissesPage = () => {
                       {p.name}
                     </h3>
                     <div className="flex items-center gap-1 text-muted-foreground text-xs mb-1">
-                      <MapPin className="w-3 h-3" /> Doyenné de {p.doyenne}
+                      <MapPin className="w-3 h-3" /> Doyenné de {p.doyenne_name}
                     </div>
-                    <div className="flex items-center gap-1 text-muted-foreground text-xs">
-                      <Clock className="w-3 h-3" /> Dim. 7h · 9h30 · 18h
-                    </div>
+                    {p.patron && (
+                      <div className="flex items-center gap-1 text-muted-foreground text-xs">
+                        <Clock className="w-3 h-3" /> {p.patron}
+                      </div>
+                    )}
                   </div>
                   <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-gold-dark transition-colors flex-shrink-0" />
                 </div>
@@ -248,7 +180,7 @@ const ParoissesPage = () => {
                 <X className="w-4 h-4" />
               </button>
               <p className="text-xs font-semibold tracking-[0.18em] uppercase text-gold-light mb-1">
-                Doyenné de {selected.doyenne}
+                Doyenné de {selected.doyenne_name}
               </p>
               <h2 className="font-serif text-xl md:text-2xl font-bold pr-10">{selected.name}</h2>
             </div>
@@ -258,45 +190,58 @@ const ParoissesPage = () => {
               <section>
                 <h3 className="font-serif text-base font-bold text-foreground mb-3">Clergé</h3>
                 <div className="space-y-2">
-                  <div className="flex items-center gap-3 p-3 rounded-lg bg-card border border-border">
-                    <div className="w-9 h-9 rounded-full bg-gold/10 flex items-center justify-center"><User className="w-4 h-4 text-gold-dark" /></div>
-                    <div>
-                      <p className="text-xs text-muted-foreground">Curé</p>
-                      <p className="text-sm font-serif font-semibold text-foreground">{selected.cure}</p>
-                    </div>
-                  </div>
-                  {selected.vicaires?.map((v, i) => (
-                    <div key={i} className="flex items-center gap-3 p-3 rounded-lg bg-card border border-border">
-                      <div className="w-9 h-9 rounded-full bg-gold/10 flex items-center justify-center"><User className="w-4 h-4 text-gold-dark" /></div>
-                      <div>
-                        <p className="text-xs text-muted-foreground">Vicaire</p>
-                        <p className="text-sm font-serif font-semibold text-foreground">{v}</p>
+                  {clergy.length === 0 ? (
+                    <p className="text-sm text-muted-foreground italic">À venir</p>
+                  ) : (
+                    clergy.map((c) => (
+                      <div key={c.id} className="flex items-center gap-3 p-3 rounded-lg bg-card border border-border">
+                        <div className="w-9 h-9 rounded-full bg-gold/10 flex items-center justify-center"><User className="w-4 h-4 text-gold-dark" /></div>
+                        <div>
+                          <p className="text-xs text-muted-foreground capitalize">{c.role}</p>
+                          <p className="text-sm font-serif font-semibold text-foreground">{c.full_name}</p>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ))
+                  )}
                 </div>
               </section>
 
-              {/* Messes */}
+              {/* Horaires */}
               <section>
                 <h3 className="font-serif text-base font-bold text-foreground mb-3">Horaires des messes</h3>
-                <div className="rounded-lg border border-border overflow-hidden">
-                  {selected.messes?.map((m, i) => (
-                    <div key={i} className="flex items-center justify-between gap-4 px-4 py-3 odd:bg-card even:bg-ivory border-b last:border-b-0 border-border">
-                      <span className="text-sm font-medium text-foreground">{m.jour}</span>
-                      <span className="text-sm text-gold-dark font-semibold tabular-nums">{m.heures.join(" · ")}</span>
-                    </div>
-                  ))}
-                </div>
+                {horaires.length === 0 ? (
+                  <p className="text-sm text-muted-foreground italic">À venir</p>
+                ) : (
+                  <div className="rounded-lg border border-border overflow-hidden">
+                    {horaires.map((h) => (
+                      <div key={h.id} className="flex items-center justify-between gap-4 px-4 py-3 odd:bg-card even:bg-ivory border-b last:border-b-0 border-border">
+                        <span className="text-sm font-medium text-foreground">
+                          {h.day_of_week}
+                          {h.language ? ` · ${h.language}` : ""}
+                        </span>
+                        <span className="text-sm text-gold-dark font-semibold tabular-nums">
+                          {h.time_start ? h.time_start.slice(0, 5).replace(":", "h") : ""}
+                          {h.time_end ? ` — ${h.time_end.slice(0, 5).replace(":", "h")}` : ""}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </section>
 
               {/* Contacts */}
               <section>
                 <h3 className="font-serif text-base font-bold text-foreground mb-3">Contacts</h3>
                 <ul className="space-y-2 text-sm">
-                  {selected.adresse && <li className="flex items-start gap-2"><MapPin className="w-4 h-4 text-gold-dark mt-0.5 flex-shrink-0" /><span>{selected.adresse}</span></li>}
-                  <li className="flex items-start gap-2"><Phone className="w-4 h-4 text-gold-dark mt-0.5 flex-shrink-0" /><span className="text-muted-foreground italic">à venir</span></li>
-                  <li className="flex items-start gap-2"><Mail className="w-4 h-4 text-gold-dark mt-0.5 flex-shrink-0" /><span className="text-muted-foreground italic">à venir</span></li>
+                  {selected.address && <li className="flex items-start gap-2"><MapPin className="w-4 h-4 text-gold-dark mt-0.5 flex-shrink-0" /><span>{selected.address}</span></li>}
+                  <li className="flex items-start gap-2">
+                    <Phone className="w-4 h-4 text-gold-dark mt-0.5 flex-shrink-0" />
+                    {selected.phone ? <a href={`tel:${selected.phone}`} className="text-foreground hover:text-gold-dark">{selected.phone}</a> : <span className="text-muted-foreground italic">à venir</span>}
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <Mail className="w-4 h-4 text-gold-dark mt-0.5 flex-shrink-0" />
+                    {selected.email ? <a href={`mailto:${selected.email}`} className="text-foreground hover:text-gold-dark">{selected.email}</a> : <span className="text-muted-foreground italic">à venir</span>}
+                  </li>
                 </ul>
 
                 <div className="flex items-center gap-2 mt-4">
@@ -307,13 +252,13 @@ const ParoissesPage = () => {
               </section>
 
               {/* Map */}
-              {selected.mapsQuery && (
+              {(selected.google_maps_url || mapsQuery) && (
                 <section>
                   <h3 className="font-serif text-base font-bold text-foreground mb-3">Localisation</h3>
                   <div className="rounded-lg overflow-hidden border border-border aspect-video bg-card">
                     <iframe
                       title={`Carte — ${selected.name}`}
-                      src={`https://www.google.com/maps?q=${encodeURIComponent(selected.mapsQuery)}&output=embed`}
+                      src={selected.google_maps_url ?? `https://www.google.com/maps?q=${encodeURIComponent(mapsQuery!)}&output=embed`}
                       className="w-full h-full border-0"
                       loading="lazy"
                       referrerPolicy="no-referrer-when-downgrade"

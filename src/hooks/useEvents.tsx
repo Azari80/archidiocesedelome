@@ -1,0 +1,124 @@
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+
+export type AppEvent = {
+  id: string;
+  title: string;
+  description: string;
+  location: string;
+  startDate: Date;
+  endDate?: Date;
+  eventType: string;
+  imageUrl?: string;
+  // Display helpers
+  date: string;   // day number "31"
+  month: string;  // "Mar"
+  time: string;
+  fullDate: string;
+};
+
+const monthsShort = ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Août", "Sep", "Oct", "Nov", "Déc"];
+
+const fallbackEvents: AppEvent[] = [
+  {
+    id: "fb-1",
+    title: "Messe chrismale",
+    description:
+      "Célébration de la Messe chrismale avec le presbyterium diocésain, les consacrés et les fidèles de l'Archidiocèse.",
+    location: "Cathédrale du Sacré-Cœur de Lomé",
+    startDate: new Date("2026-03-31T10:00:00Z"),
+    eventType: "Liturgie",
+    date: "31",
+    month: "Mar",
+    time: "10h00",
+    fullDate: "31 mars 2026",
+  },
+  {
+    id: "fb-2",
+    title: "Prise de possession canonique du siège métropolitain",
+    description:
+      "Prise de possession canonique de Son Excellence Mgr Isaac Jogues Kodjo Agbéménya Gaglo comme Archevêque métropolitain de Lomé.",
+    location: "Cathédrale du Sacré-Cœur de Lomé",
+    startDate: new Date("2026-05-30T09:00:00Z"),
+    eventType: "Événement majeur",
+    date: "30",
+    month: "Mai",
+    time: "9h00",
+    fullDate: "30 mai 2026",
+  },
+  {
+    id: "fb-3",
+    title: "Journées Nationales de la Jeunesse",
+    description:
+      "Rassemblement national des jeunes autour du thème : « Prenez courage. Moi, j'ai vaincu le monde » (Jn 16, 33).",
+    location: "Archidiocèse de Lomé",
+    startDate: new Date("2026-07-30T08:00:00Z"),
+    endDate: new Date("2026-08-02T20:00:00Z"),
+    eventType: "Rassemblement",
+    date: "30",
+    month: "Juil",
+    time: "Du 30 juillet au 2 août 2026",
+    fullDate: "30 juillet — 2 août 2026",
+  },
+];
+
+const formatTime = (d: Date) =>
+  d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }).replace(":", "h");
+
+const formatFullDate = (start: Date, end?: Date | null) => {
+  const opts: Intl.DateTimeFormatOptions = { day: "numeric", month: "long", year: "numeric" };
+  if (!end) return start.toLocaleDateString("fr-FR", opts);
+  const sameDay = start.toDateString() === end.toDateString();
+  if (sameDay) return start.toLocaleDateString("fr-FR", opts);
+  return `${start.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })} — ${end.toLocaleDateString("fr-FR", opts)}`;
+};
+
+export const useEvents = (limit = 6) => {
+  const [events, setEvents] = useState<AppEvent[]>(fallbackEvents);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const { data, error } = await supabase
+        .from("events")
+        .select("*")
+        .eq("status", "published")
+        .gte("start_date", new Date(Date.now() - 24 * 3600 * 1000).toISOString())
+        .order("start_date", { ascending: true })
+        .limit(limit);
+
+      if (cancelled) return;
+      if (!error && data && data.length > 0) {
+        setEvents(
+          data.map((e: any) => {
+            const start = new Date(e.start_date);
+            const end = e.end_date ? new Date(e.end_date) : undefined;
+            return {
+              id: e.id,
+              title: e.title,
+              description: e.description ?? "",
+              location: e.location ?? "",
+              startDate: start,
+              endDate: end,
+              eventType: e.event_type ?? "Événement",
+              imageUrl: e.image_url ?? undefined,
+              date: String(start.getDate()),
+              month: monthsShort[start.getMonth()],
+              time: end && end.toDateString() !== start.toDateString()
+                ? `Du ${start.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })} au ${end.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}`
+                : formatTime(start),
+              fullDate: formatFullDate(start, end),
+            };
+          })
+        );
+      }
+      setLoading(false);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [limit]);
+
+  return { events, loading };
+};
