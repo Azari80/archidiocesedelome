@@ -1,40 +1,5 @@
 import { CalendarDays, CalendarPlus, Clock, MapPin } from "lucide-react";
-
-const events = [
-  {
-    date: "31",
-    month: "Mar",
-    title: "Messe chrismale",
-    desc: "Cathédrale du Sacré-Cœur de Lomé",
-    time: "10h00",
-    type: "Liturgie",
-    fullDate: "31 mars 2026",
-    description:
-      "Célébration de la Messe chrismale avec le presbyterium diocésain, les consacrés et les fidèles de l'Archidiocèse.",
-  },
-  {
-    date: "30",
-    month: "Mai",
-    title: "Prise de possession canonique du siège métropolitain",
-    desc: "Cathédrale du Sacré-Cœur de Lomé",
-    time: "9h00",
-    type: "Événement majeur",
-    fullDate: "30 mai 2026",
-    description:
-      "Prise de possession canonique de Son Excellence Mgr Isaac Jogues Kodjo Agbéménya Gaglo comme Archevêque métropolitain de Lomé.",
-  },
-  {
-    date: "30",
-    month: "Juil",
-    title: "Journées Nationales de la Jeunesse",
-    desc: "Archidiocèse de Lomé",
-    time: "Du 30 juillet au 2 août 2026",
-    type: "Rassemblement",
-    fullDate: "30 juillet — 2 août 2026",
-    description:
-      "Rassemblement national des jeunes autour du thème : « Prenez courage. Moi, j'ai vaincu le monde » (Jn 16, 33).",
-  },
-];
+import { useEvents, type AppEvent } from "@/hooks/useEvents";
 
 const typeColors: Record<string, string> = {
   Liturgie: "bg-gold/10 text-gold-dark",
@@ -42,19 +7,16 @@ const typeColors: Record<string, string> = {
   Rassemblement: "bg-gold/10 text-gold-dark",
 };
 
-const monthMap: Record<string, number> = { Jan: 0, Fév: 1, Mar: 2, Avr: 3, Mai: 4, Juin: 5, Juil: 6, Août: 7, Sep: 8, Oct: 9, Nov: 10, Déc: 11 };
+const toGCalDate = (d: Date) =>
+  d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
 
 const AgendaSection = () => {
-  const addToCalendar = (event: typeof events[0]) => {
-    const m = monthMap[event.month] ?? 0;
-    const hourMatch = event.time.match(/(\d{1,2})h(\d{0,2})/);
-    const hour = hourMatch ? parseInt(hourMatch[1]) : 9;
-    const minute = hourMatch && hourMatch[2] ? parseInt(hourMatch[2]) : 0;
-    const start = new Date(Date.UTC(2026, m, parseInt(event.date), hour, minute))
-      .toISOString()
-      .replace(/[-:]/g, "")
-      .split(".")[0] + "Z";
-    const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(event.title)}&details=${encodeURIComponent(event.description)}&location=${encodeURIComponent(event.desc)}&dates=${start}/${start}`;
+  const { events } = useEvents(6);
+
+  const addToCalendar = (event: AppEvent) => {
+    const start = toGCalDate(event.startDate);
+    const end = toGCalDate(event.endDate ?? new Date(event.startDate.getTime() + 60 * 60 * 1000));
+    const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(event.title)}&details=${encodeURIComponent(event.description)}&location=${encodeURIComponent(event.location)}&dates=${start}/${end}`;
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
