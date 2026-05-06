@@ -47,8 +47,8 @@ const AgendaSection = () => {
               {/* Content */}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                  <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${typeColors[ev.type] || "bg-muted text-muted-foreground"}`}>
-                    {ev.type}
+                  <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${typeColors[ev.eventType] || "bg-muted text-muted-foreground"}`}>
+                    {ev.eventType}
                   </span>
                   <span className="text-[11px] text-muted-foreground font-medium">{ev.fullDate}</span>
                 </div>
@@ -60,7 +60,7 @@ const AgendaSection = () => {
                 </p>
                 <div className="flex flex-wrap items-center gap-3 text-muted-foreground text-xs">
                   <span className="flex items-center gap-1">
-                    <MapPin className="w-3 h-3" /> {ev.desc}
+                    <MapPin className="w-3 h-3" /> {ev.location}
                   </span>
                   <span className="flex items-center gap-1">
                     <Clock className="w-3 h-3" /> {ev.time}
