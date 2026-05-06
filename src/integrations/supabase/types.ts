@@ -59,6 +59,36 @@ export type Database = {
         }
         Relationships: []
       }
+      doyennes: {
+        Row: {
+          created_at: string
+          description: string | null
+          display_order: number
+          id: string
+          name: string
+          slug: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          display_order?: number
+          id?: string
+          name: string
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          display_order?: number
+          id?: string
+          name?: string
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       events: {
         Row: {
           created_at: string
@@ -190,6 +220,168 @@ export type Database = {
           url?: string
         }
         Relationships: []
+      }
+      paroisse_clergy: {
+        Row: {
+          created_at: string
+          display_order: number
+          full_name: string
+          id: string
+          paroisse_id: string
+          role: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          display_order?: number
+          full_name: string
+          id?: string
+          paroisse_id: string
+          role: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          display_order?: number
+          full_name?: string
+          id?: string
+          paroisse_id?: string
+          role?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "paroisse_clergy_paroisse_id_fkey"
+            columns: ["paroisse_id"]
+            isOneToOne: false
+            referencedRelation: "paroisses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      paroisse_horaires: {
+        Row: {
+          created_at: string
+          day_of_week: string
+          display_order: number
+          id: string
+          language: string | null
+          notes: string | null
+          paroisse_id: string
+          time_end: string | null
+          time_start: string | null
+          type: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          day_of_week: string
+          display_order?: number
+          id?: string
+          language?: string | null
+          notes?: string | null
+          paroisse_id: string
+          time_end?: string | null
+          time_start?: string | null
+          type?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          day_of_week?: string
+          display_order?: number
+          id?: string
+          language?: string | null
+          notes?: string | null
+          paroisse_id?: string
+          time_end?: string | null
+          time_start?: string | null
+          type?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "paroisse_horaires_paroisse_id_fkey"
+            columns: ["paroisse_id"]
+            isOneToOne: false
+            referencedRelation: "paroisses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      paroisses: {
+        Row: {
+          address: string | null
+          city: string | null
+          created_at: string
+          description: string | null
+          doyenne_id: string | null
+          email: string | null
+          founded_year: number | null
+          google_maps_url: string | null
+          id: string
+          image_url: string | null
+          latitude: number | null
+          longitude: number | null
+          name: string
+          patron: string | null
+          phone: string | null
+          slug: string
+          status: string
+          type: string
+          updated_at: string
+        }
+        Insert: {
+          address?: string | null
+          city?: string | null
+          created_at?: string
+          description?: string | null
+          doyenne_id?: string | null
+          email?: string | null
+          founded_year?: number | null
+          google_maps_url?: string | null
+          id?: string
+          image_url?: string | null
+          latitude?: number | null
+          longitude?: number | null
+          name: string
+          patron?: string | null
+          phone?: string | null
+          slug: string
+          status?: string
+          type?: string
+          updated_at?: string
+        }
+        Update: {
+          address?: string | null
+          city?: string | null
+          created_at?: string
+          description?: string | null
+          doyenne_id?: string | null
+          email?: string | null
+          founded_year?: number | null
+          google_maps_url?: string | null
+          id?: string
+          image_url?: string | null
+          latitude?: number | null
+          longitude?: number | null
+          name?: string
+          patron?: string | null
+          phone?: string | null
+          slug?: string
+          status?: string
+          type?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "paroisses_doyenne_id_fkey"
+            columns: ["doyenne_id"]
+            isOneToOne: false
+            referencedRelation: "doyennes"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
