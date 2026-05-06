@@ -2,12 +2,21 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Calendar } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { getArticleBySlug, articles } from "@/data/articles";
+import { useArticleBySlug, useArticles } from "@/hooks/useArticles";
 import NotFound from "./NotFound";
 
 const ArticlePage = () => {
   const { slug } = useParams<{ slug: string }>();
-  const article = slug ? getArticleBySlug(slug) : undefined;
+  const { article, loading } = useArticleBySlug(slug);
+  const { articles } = useArticles(4);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <p className="text-muted-foreground">Chargement…</p>
+      </div>
+    );
+  }
 
   if (!article) return <NotFound />;
 
