@@ -1,6 +1,7 @@
-// Données structurées de l'organisation et des services de l'Archidiocèse de Lomé
-// Basé sur le décret de nominations 2025 (N° 340/25). À compléter / mettre à jour à mesure
-// que des informations officielles supplémentaires sont publiées.
+// Données structurées de l'organisation et des services de l'Archidiocèse de Lomé.
+// Source : Décret de nominations N°340/2025/IJKAG signé par
+// S. Exc. Mgr Isaac-Jogues Kodjo Agbemenya GAGLO,
+// Administrateur Apostolique de Lomé.
 
 export type Member = {
   name: string;
@@ -21,46 +22,72 @@ export const curieDiocesaine: Section[] = [
   {
     title: "Vicariat général",
     description:
-      "Le Vicaire général assiste l'Archevêque dans le gouvernement pastoral et administratif de l'Archidiocèse.",
-    members: [{ name: "À préciser", role: "Vicaire général" }],
+      "Les Vicaires généraux assistent l'Archevêque dans le gouvernement pastoral et administratif de l'Archidiocèse.",
+    members: [
+      {
+        name: "Mgr Laurent KPOGO",
+        role: "Vicaire Général — vie pastorale (CCCB, Laïcat, catéchèse), constructions, finances, OPM, éducation, œuvres sociales et structures sanitaires",
+      },
+      {
+        name: "T.R.P. Gratien Stanislas AKOUETE",
+        role: "Vicaire Général, Modérateur de la Curie — pastorale des vocations et séminaristes, liturgie, clergé diocésain, prêtres en mission, œcuménisme",
+      },
+    ],
   },
   {
     title: "Vicariat épiscopal",
     description:
-      "Les Vicaires épiscopaux sont chargés de domaines pastoraux spécifiques par délégation de l'Archevêque.",
+      "Le Vicaire épiscopal est chargé d'un domaine pastoral spécifique par délégation de l'Archevêque.",
     members: [
-      { name: "À préciser", role: "Vicaire épiscopal pour la pastorale" },
-      { name: "À préciser", role: "Vicaire épiscopal pour le clergé" },
+      { name: "T.R.P. Donatien ATITSE", role: "Vicaire Épiscopal chargé de la Vie Consacrée" },
     ],
   },
   {
     title: "Chancellerie",
     description:
       "La Chancellerie tient les registres officiels de l'Archidiocèse et authentifie les actes diocésains.",
-    members: [{ name: "À préciser", role: "Chancelier" }],
+    members: [
+      { name: "R.P. Séverin GAKPE", role: "Chancelier — responsable des archives diocésaines" },
+      { name: "R.P. Michel KANGNI", role: "Vice-Chancelier — responsable adjoint des archives" },
+    ],
   },
   {
     title: "Délégués épiscopaux",
     description:
       "Les Délégués épiscopaux représentent l'Archevêque pour des missions spécifiques.",
     members: [
-      { name: "À préciser", role: "Délégué épiscopal aux consacrés" },
-      { name: "À préciser", role: "Délégué épiscopal aux laïcs" },
+      { name: "R.P. Désiré KPODAR", role: "Chargé des jeunes prêtres" },
+      { name: "R.P. Séverin GAKPE", role: "Chargé des prêtres à l'étranger" },
+      { name: "R.P. Boniface SEGBEDJI", role: "Chargé de la santé des prêtres" },
+      { name: "R.P. Georges GBAFA", role: "Chargé des séminaristes" },
+      { name: "R.P. Pierre AZIADOMEY", role: "Chargé des C.C.C.B" },
     ],
+  },
+  {
+    title: "Conseil épiscopal élargi",
+    description:
+      "Le Conseil épiscopal élargi réunit les Vicaires généraux, le Vicaire épiscopal, les Délégués épiscopaux et les responsables des services archidiocésains invités.",
   },
 ];
 
 export const conseilPresbyteral = {
   description:
-    "Le Conseil presbytéral représente le presbyterium et aide l'Archevêque dans le gouvernement pastoral du diocèse, conformément au can. 495 du Code de droit canonique.",
-  president: { name: "S. Exc. Mgr Isaac Jogues Kodjo Agbéménya Gaglo", role: "Président — Archevêque de Lomé" },
+    "Le Conseil presbytéral représente le presbyterium et aide l'Archevêque dans le gouvernement pastoral du diocèse, conformément au can. 495 du Code de Droit Canonique. Il est notamment composé des Curés Doyens des 13 doyennés de l'Archidiocèse.",
+  president: {
+    name: "S. Exc. Mgr Isaac-Jogues Kodjo Agbemenya GAGLO",
+    role: "Président — Archevêque de Lomé",
+  },
   members: [
-    { name: "À préciser", role: "Vicaire général", zone: "Curie" },
-    { name: "À préciser", role: "Représentant du doyenné de Lomé-Centre", zone: "Lomé-Centre" },
-    { name: "À préciser", role: "Représentant du doyenné de Lomé-Est", zone: "Lomé-Est" },
-    { name: "À préciser", role: "Représentant du doyenné de Lomé-Ouest", zone: "Lomé-Ouest" },
-    { name: "À préciser", role: "Représentant du doyenné de Lomé-Nord", zone: "Lomé-Nord" },
-    { name: "À préciser", role: "Représentant des religieux", zone: "Vie consacrée" },
+    { name: "Mgr Laurent KPOGO", role: "Vicaire Général", zone: "Curie" },
+    { name: "T.R.P. Gratien Stanislas AKOUETE", role: "Vicaire Général, Modérateur de la Curie", zone: "Curie" },
+    { name: "R.P. Johannes AZIABLI", role: "Curé Doyen — Christ-Roi/Kodzoviakopé", zone: "Lomé-Centre" },
+    { name: "R.P. Benoît AMEGAN-HEGBOR", role: "Curé Doyen — Saints Martyrs de l'Uganda/Tokoin", zone: "Lomé-Nord 2" },
+    { name: "R.P. Alphonse Marie MENSAH-DAKU", role: "Curé Doyen — Saint Dominique Savio/Anfamé", zone: "Lomé-Est 1 (Bè)" },
+    { name: "R.P. Grégoire AGBALEVON", role: "Curé Doyen — ND sous la Croix/Agbalépédogan", zone: "Lomé-Ouest 1 (Klikamé)" },
+    { name: "R.P. Isidore SASSOU", role: "Curé Doyen — Christ-Roi/Adétikopé", zone: "Nord-Est 1 (Tsévié)" },
+    { name: "R.P. Marc PENOUKOU", role: "Curé Doyen — Sainte Famille/Agbélouvé", zone: "Nord-Est 2 (Agbélouvé)" },
+    { name: "R.P. Jean-Noël AKPABIE", role: "Curé Doyen — Saint Joseph/Kpomé-Akadzamé", zone: "Nord-Est 3 (Abobo)" },
+    { name: "T.R.P. Donatien ATITSE", role: "Vicaire Épiscopal — Vie Consacrée", zone: "Vie consacrée" },
   ],
 };
 
@@ -68,14 +95,17 @@ export const officeLiturgie = {
   description:
     "L'Office de la Liturgie veille à la dignité, à la beauté et à la fidélité des célébrations liturgiques dans tout l'Archidiocèse, et accompagne la formation des acteurs liturgiques.",
   members: [
-    { name: "À préciser", role: "Directeur de l'Office de la Liturgie" },
-    { name: "À préciser", role: "Maître des cérémonies de l'Archevêque" },
-    { name: "À préciser", role: "Responsable du chant liturgique" },
+    { name: "R.P. René TETEGAN-BENISSAN", role: "Cérémoniaire" },
+    { name: "R.P. Alex-Eugène DOMINGO", role: "Cérémoniaire Adjoint" },
+    { name: "R.P. Nestor BADJOGOU", role: "Cérémoniaire Adjoint" },
+    { name: "R.P. Jean-Marie BOTOKOUNA", role: "Cérémoniaire Adjoint" },
+    { name: "R.P. Stephen Maria SOSOE", role: "Responsable des Traductions bibliques et liturgiques" },
+    { name: "R.P. René TETEGAN", role: "Secrétaire du Conseil Diocésain pour la Liturgie et les Sacrements" },
   ],
   sacristie: {
     title: "Sacristie de la Cathédrale Sacré-Cœur",
     description:
-      "La sacristie centrale de l'Archidiocèse, attenante à la Cathédrale Sacré-Cœur de Lomé.",
+      "La sacristie centrale de l'Archidiocèse, attenante à la Cathédrale Sacré-Cœur de Jésus à Lomé.",
     contact: "Cathédrale Sacré-Cœur — Lomé",
   },
 };
@@ -83,23 +113,26 @@ export const officeLiturgie = {
 export const cdae = {
   title: "Conseil Diocésain pour les Affaires Économiques (CDAE)",
   description:
-    "Le CDAE assiste l'Archevêque dans la gestion des biens temporels de l'Archidiocèse, conformément aux can. 492-494 du Code de droit canonique.",
-  president: { name: "S. Exc. Mgr Isaac Jogues Kodjo Agbéménya Gaglo", role: "Président" },
+    "Le CDAE assiste l'Archevêque dans la gestion des biens temporels de l'Archidiocèse, conformément aux can. 492-494 du Code de Droit Canonique. Il s'appuie sur l'équipe de l'Économat diocésain.",
+  president: {
+    name: "S. Exc. Mgr Isaac-Jogues Kodjo Agbemenya GAGLO",
+    role: "Président — Archevêque de Lomé",
+  },
   members: [
-    { name: "À préciser", role: "Économe diocésain" },
-    { name: "À préciser", role: "Membre du CDAE" },
-    { name: "À préciser", role: "Membre du CDAE" },
+    { name: "R.P. Richard FINI", role: "Économe diocésain" },
+    { name: "R.P. Gaston AMOUZOU", role: "Économe-Adjoint, Responsable de la maison « Mgr Dosseh »" },
+    { name: "R.P. Sylvestre TONOU", role: "Économe-Adjoint" },
   ],
   economat: {
-    title: "Économat diocésain",
+    title: "Équipe de l'Économat",
     description:
       "L'Économat assure la gestion comptable et financière de l'Archidiocèse, l'administration du patrimoine et le soutien aux paroisses.",
     members: [
-      { name: "À préciser", role: "Économe diocésain" },
-      { name: "À préciser", role: "Économe adjoint" },
-      { name: "À préciser", role: "Comptable diocésain" },
+      { name: "R.P. Richard FINI", role: "Économe" },
+      { name: "R.P. Gaston AMOUZOU", role: "Économe-Adjoint" },
+      { name: "R.P. Sylvestre TONOU", role: "Économe-Adjoint" },
     ],
-    contact: "Archevêché de Lomé — B.P. 1505, Lomé, Togo",
+    contact: "Archevêché de Lomé — 561 rue Aniko Palako, B.P. 348, Lomé, Togo",
   },
 };
 
@@ -111,14 +144,13 @@ export const servicesData = {
     description:
       "Le secrétariat de l'Archevêché assure l'accueil du public, la gestion du courrier officiel et la coordination administrative au service de l'Archevêque et de la Curie.",
     contact: {
-      adresse: "Archevêché de Lomé — B.P. 1505, Lomé, Togo",
-      telephone: "+228 XX XX XX XX",
-      email: "secretariat@archidiocese-lome.org",
+      adresse: "Archevêché — 561 rue Aniko Palako, B.P. 348, Lomé, Togo",
+      telephone: "+228 22 21 82 00 / 22 21 22 72",
+      email: "archlom@yahoo.fr",
       horaires: "Lundi – Vendredi : 08h00 – 12h00 / 15h00 – 17h00",
     },
     members: [
-      { name: "À préciser", role: "Secrétaire de l'Archevêque" },
-      { name: "À préciser", role: "Responsable du courrier" },
+      { name: "R.P. Jacques EBIZO", role: "Secrétaire Particulier de l'Archevêque (Étudiant)" },
     ],
   },
   communications: {
@@ -127,26 +159,27 @@ export const servicesData = {
       "Le service diocésain des communications coordonne la présence médiatique de l'Église à Lomé : presse écrite, radio, audiovisuel, communication numérique et formation.",
     organes: [
       {
-        title: "EDIVERBUM",
-        desc: "Maison d'édition diocésaine — publications spirituelles, pastorales et liturgiques.",
+        title: "TV Spes — Télévision Catholique",
+        desc: "La télévision catholique diocésaine, en cours de réorganisation.",
       },
       {
-        title: "BI.DI.S.A",
-        desc: "Bibliothèque diocésaine — fonds documentaire au service de la formation et de la recherche.",
+        title: "Bureau National de la Bible (BU.NA.B.)",
+        desc: "Diffusion, traduction et animation autour de la Sainte Écriture.",
       },
       {
-        title: "CEDICOM",
-        desc: "Centre Diocésain de Communication — formation, production audiovisuelle et accompagnement des paroisses dans le digital.",
-      },
-      {
-        title: "Conseil des communications sociales",
+        title: "Conseil Diocésain pour les Communications Sociales",
         desc: "Organe consultatif réunissant les acteurs diocésains de la communication.",
+      },
+      {
+        title: "Centre Christ Rédempteur",
+        desc: "Pôle d'animation et de formation au service de la communication ecclésiale.",
       },
     ],
     members: [
-      { name: "À préciser", role: "Directeur diocésain des communications" },
-      { name: "À préciser", role: "Responsable EDIVERBUM" },
-      { name: "À préciser", role: "Responsable CEDICOM" },
+      { name: "R.P. Gustave SANVEE", role: "Directeur de TV Spes — Responsable de l'équipe de réorganisation" },
+      { name: "R.P. Placide TEFE", role: "Directeur du Bureau National de la Bible (BU.NA.B.)" },
+      { name: "Rde Sr Gertrude du Sacré-Cœur JOHNSON (NDE)", role: "Présidente du Conseil Diocésain pour les Communications Sociales" },
+      { name: "R.P. Richard FINI", role: "Directeur du Centre Christ Rédempteur" },
     ],
   },
   droit: {
@@ -159,19 +192,20 @@ export const servicesData = {
         desc: "Tient les registres officiels et authentifie les actes diocésains.",
       },
       {
-        title: "Tribunal ecclésiastique",
-        desc: "Statue sur les causes matrimoniales et autres causes prévues par le droit canonique.",
+        title: "Tribunal Ecclésiastique Diocésain",
+        desc: "Statue sur les causes prévues par le droit canonique au sein de l'Archidiocèse.",
       },
       {
-        title: "Tribunal interdiocésain d'appel",
-        desc: "Instance d'appel pour les sentences rendues en première instance.",
+        title: "Tribunal Ecclésiastique Interdiocésain de Lomé (TEIL)",
+        desc: "Instance interdiocésaine pour les causes matrimoniales et autres causes canoniques.",
       },
     ],
     members: [
-      { name: "À préciser", role: "Chancelier" },
-      { name: "À préciser", role: "Officiel (Vicaire judiciaire)" },
-      { name: "À préciser", role: "Juge ecclésiastique" },
-      { name: "À préciser", role: "Défenseur du lien" },
+      { name: "R.P. Séverin GAKPE", role: "Chancelier — Vicaire judiciaire et Coordinateur du Tribunal Diocésain" },
+      { name: "R.P. Michel KANGNI", role: "Vice-Chancelier" },
+      { name: "R.P. Charles KUZO", role: "Assesseur — Tribunal Ecclésiastique Diocésain" },
+      { name: "Rde Sr Jacqueline-Michel ETOU", role: "Assesseur — Tribunal Ecclésiastique Diocésain" },
+      { name: "R.P. David ABIOLA", role: "Secrétaire à temps partiel du TEIL" },
     ],
   },
   catechese: {
@@ -179,11 +213,15 @@ export const servicesData = {
     description:
       "Le service de la catéchèse accompagne l'éveil et l'approfondissement de la foi des fidèles à tous les âges de la vie, et coordonne la formation des catéchistes.",
     members: [
-      { name: "À préciser", role: "Directeur diocésain de la catéchèse" },
-      { name: "À préciser", role: "Responsable de la formation des catéchistes" },
+      { name: "R.P. Denis-Alain AHIADZIPE", role: "Directeur du Centre Catéchétique « Parole et Vie » — Secrétaire du Conseil Diocésain pour la Promotion de la Nouvelle Évangélisation et la Catéchèse" },
+      { name: "R.P. Martin APETOH", role: "Directeur Diocésain de l'Enseignement Religieux" },
+      { name: "R.P. Ambroise Marie MENSAH", role: "Directeur Diocésain de l'Enseignement Catholique" },
+      { name: "R.P. Jean Prosper AGBAGNON (SVD)", role: "Recteur de l'Institut de Pédagogie Religieuse Saint Paul" },
+      { name: "R.P. Pierre-Claver CHABI (SVD)", role: "Directeur Pédagogique de l'IPR Saint Paul" },
+      { name: "R.P. Lambert TCHASSANTE (SVD)", role: "Directeur Académique de l'IPR Saint Paul" },
     ],
     centre: {
-      title: "Centre catéchétique « Parole et Vie »",
+      title: "Centre Catéchétique « Parole et Vie »",
       description:
         "Centre diocésain de formation, de production et de diffusion de matériel catéchétique au service des paroisses.",
       contact: "Lomé — Archidiocèse de Lomé",
@@ -197,41 +235,54 @@ export const servicesData = {
       {
         title: "Pastorale de la famille",
         desc: "Accompagnement des fiancés, des époux et des familles ; préparation au mariage et soutien aux situations particulières.",
-        members: [{ name: "À préciser", role: "Directeur de la pastorale de la famille" }],
+        members: [
+          { name: "R.P. Emmanuel LAMADOKOU", role: "Secrétaire du Conseil Diocésain de la Famille" },
+        ],
       },
       {
         title: "Pastorale des jeunes",
         desc: "Animation, formation et accompagnement spirituel des jeunes de l'Archidiocèse.",
-        members: [{ name: "À préciser", role: "Aumônier diocésain des jeunes" }],
+        members: [
+          { name: "R.P. Georges AMEDONOU", role: "Coordinateur diocésain de la Pastorale des Jeunes" },
+          { name: "R.P. Jacques-Philippe GAMISSO", role: "Coordinateur diocésain Adjoint" },
+        ],
       },
       {
         title: "Pastorale des vocations",
-        desc: "Éveil, accompagnement et discernement des vocations sacerdotales, religieuses et laïques engagées.",
-        members: [{ name: "À préciser", role: "Directeur diocésain des vocations" }],
+        desc: "Éveil, accompagnement et discernement des vocations sacerdotales et religieuses.",
+        members: [
+          { name: "R.P. Georges GBAFA", role: "Responsable diocésain des vocations — Secrétaire du Conseil Diocésain pour les Séminaires" },
+          { name: "R.P. André LOGOSSOU", role: "Adjoint" },
+          { name: "R.P. Darius ADJANGBA", role: "Membre" },
+        ],
       },
     ],
   },
   sante: {
     title: "Pastorale de la santé",
     description:
-      "La pastorale de la santé accompagne les malades, les soignants et les structures sanitaires catholiques de l'Archidiocèse.",
+      "La pastorale de la santé accompagne les malades, les soignants et les structures sanitaires catholiques de l'Archidiocèse, à travers les aumôneries hospitalières.",
     members: [
-      { name: "À préciser", role: "Aumônier diocésain de la santé" },
-      { name: "À préciser", role: "Coordonnatrice des aumôneries hospitalières" },
+      { name: "R.P. Antoine KOUTO", role: "Secrétaire du Service Diocésain de la Pastorale de la Santé" },
+      { name: "M. Blaise DENAKPO", role: "Secrétaire du Service Diocésain de la Pastorale de la Santé" },
+      { name: "R.P. Blaise DENAKPO", role: "Aumônier du CHU Sylvanus Olympio de Tokoin" },
+      { name: "R.P. Antoine Marie KOUTO", role: "Aumônier du CHU Campus et Cliniques" },
+      { name: "R.P. Boniface OLYMPIO", role: "Aumônier Adjoint du CHU Campus et Cliniques" },
+      { name: "R.P. Alfred GAGLO", role: "Aumônier du CHR de Tsévié" },
     ],
   },
   caritas: {
-    title: "Caritas / Développement",
+    title: "OCDI-Caritas / Développement Humain Intégral",
     description:
-      "Caritas Lomé met en œuvre la charité organisée de l'Église : action sociale, urgences, développement intégral et solidarité avec les plus pauvres.",
+      "L'Organisation de la Charité pour un Développement Intégral (OCDI-Caritas) met en œuvre la charité organisée de l'Église : action sociale, urgences, développement intégral et solidarité avec les plus pauvres.",
     members: [
-      { name: "À préciser", role: "Directeur diocésain de Caritas" },
-      { name: "À préciser", role: "Coordonnateur des projets" },
+      { name: "R.P. Thomas HENYO", role: "Secrétaire du Conseil Diocésain du Développement Humain Intégral (OCDI-Caritas)" },
+      { name: "R.P. Alphonse GNININGAN", role: "Secrétaire Adjoint" },
     ],
     contact: {
-      adresse: "Caritas Lomé — Archevêché de Lomé, B.P. 1505",
-      telephone: "+228 XX XX XX XX",
-      email: "caritas@archidiocese-lome.org",
+      adresse: "OCDI-Caritas — Archevêché de Lomé, 561 rue Aniko Palako, B.P. 348",
+      telephone: "+228 22 21 82 00",
+      email: "archlom@yahoo.fr",
     },
   },
 };
@@ -242,52 +293,69 @@ export const oeuvresData = [
   {
     category: "Directions diocésaines",
     items: [
-      "Direction diocésaine de l'enseignement catholique",
-      "Direction diocésaine des œuvres pontificales missionnaires",
-      "Direction diocésaine du dialogue interreligieux",
+      "Direction Diocésaine de l'Enseignement Catholique — R.P. Ambroise Marie MENSAH",
+      "Direction Diocésaine des Œuvres — R.P. Robert KPOMADA",
+      "Direction Diocésaine des Œuvres Pontificales Missionnaires (OPM) — R.P. Isidore SASSOU",
+      "Direction Diocésaine de l'Enseignement Religieux — R.P. Martin APETOH",
+      "Centre Catéchétique « Parole et Vie » — R.P. Denis-Alain AHIADZIPE",
+      "Bureau National de la Bible (BU.NA.B.) — R.P. Placide TEFE",
+      "Télévision Catholique TV Spes — R.P. Gustave SANVEE",
+      "Centre Christ Rédempteur — R.P. Richard FINI",
+      "Foyer sacerdotal — R.P. Séverin GAKPE",
     ],
   },
   {
-    category: "Œuvres",
+    category: "Œuvres et Centres",
     items: [
-      "Œuvre de Saint-Pierre Apôtre",
-      "Œuvre de la Sainte-Enfance",
-      "Œuvre pour la Propagation de la Foi",
+      "Centre d'Éducation Spirituelle pour l'Apostolat Des Laïcs (CESAL) — R.P. Robert KPOMADA, Directeur",
+      "Maison Mgr Dosseh-Anyron — R.P. Gaston AMOUZOU, Modérateur (avec RR.PP. Sylvanus GOKA-ADOKANU, Germain AHIABOU, Alphonse GNININGAN)",
+      "Sanctuaire Notre Dame des Sept Douleurs / Kovié — R.P. Joseph DZOKPE, Recteur",
+      "Ermitage Saint Benoît — R.P. Antoine FADIKPE",
+      "Œuvre de Solidarité Sacerdotale (OSS) — R.P. Robert KPOMADA, Responsable diocésain",
     ],
   },
   {
-    category: "Séminaires",
+    category: "Séminaires & Formation",
     items: [
-      "Grand Séminaire Saint-Gall de Ouidah (formation philosophico-théologique)",
-      "Propédeutique Saint-Jean-Paul II",
-      "Petit Séminaire Saint-Pie X",
+      "Université Catholique de l'Afrique de l'Ouest (UCAO-UUT) — R.P. Charles KUZO, Secrétaire Général ; R.P. Jean KOMLA-EBRI, Aumônier",
+      "Institut Saint Jean-Paul II / Cotonou — R.P. Dominique Rosario AGBALENYO, Formateur",
+      "Grand Séminaire Interdiocésain Saint Jean-Paul II / Lomé — RR.PP. René TETEGAN-BENISSAN et Crépin KEGUE, Formateurs ; R.P. Didier AKPLE, Économe",
+      "Séminaire Propédeutique Saint Paul / Notsé — R.P. Honoré TSROKPO, Recteur ; R.P. Claude-David KOMAHE, Formateur",
+      "Petit Séminaire Saint Pie X / Agoè-Nyivé — R.P. Germain Antoine SACHY, Recteur",
+      "Collège Saint Joseph — R.P. Sébastien BOCCOVI, Recteur ; R.P. Pierre WOUIKPO, Censeur",
+      "Institut de Pédagogie Religieuse Saint Paul — R.P. Jean Prosper AGBAGNON (SVD), Recteur",
     ],
   },
   {
-    category: "Centres spirituels",
+    category: "Aumôneries spécialisées",
     items: [
-      "Maison diocésaine d'accueil et de retraite",
-      "Centre spirituel Notre-Dame",
-      "Monastères et communautés contemplatives partenaires",
+      "Aumônerie de la Prison civile de Lomé (équipe sacerdotale de la Cathédrale)",
+      "Aumônerie des Sœurs de Notre-Dame de l'Église (NDE) — R.P. Gaëtan GOUMEGOU ; Adjoint : R.P. Prosper LOKPO",
+      "Aumônerie du CHU Sylvanus Olympio de Tokoin — R.P. Blaise DENAKPO",
+      "Aumônerie du CHU Campus et Cliniques — R.P. Antoine Marie KOUTO ; Adjoint : R.P. Boniface OLYMPIO",
+      "Aumônerie du CHR de Tsévié — R.P. Alfred GAGLO",
+      "Aumônerie des Forces Armées Togolaises (FAT) — R.P. Magloire SOWAH",
+      "Aumônerie de la Légion de Marie — R.P. Pierre AZIADOMEY",
+      "Aumônerie du Sport — R.P. Louis Jean-Paul BOLY",
+      "Aumônerie du Mouvement Cursillos — R.P. Abel WAMPA",
+      "Aumônerie diocésaine du Renouveau Charismatique — R.P. David GBLAGODO",
+      "Aumônerie de Stella Maris (Apostolat de la Mer) — R.P. Gustave SANVEE",
+      "Aumônerie des Scouts et Guides — R.P. Hyacinthe SEGBE",
+      "Aumônerie des CV/AV (Cœurs Vaillants / Âmes Vaillantes) — R.P. Joseph NOUVE ; Adjoint : R.P. Arnaud LOTSI",
+      "Aumônerie de la J.E.C. (Jeunesse Étudiante Chrétienne) — R.P. Sylvestre Éloge AGBELEKPO-FIADZE ; Adjoint : R.P. Dieudonné SIABI",
+      "Aumônerie de l'Association Jésus Miséricordieux — R.P. Alphonse GNININGAN",
+      "Aumônerie du Noble Ordre des Chevaliers et Dames de Marshall — R.P. Claude d'ALMEIDA",
+      "Aumônerie diocésaine de Milicia Christi — R.P. Jean-Pierre SADE",
+      "Ordre de Saint Jean International — R.P. Narcisse WOGNON (Commanderie Suprême Subordonnée du Togo) ; R.P. Alphonse MENSAH-DAKU (Lomé-Est) ; R.P. François DOGA (Lomé-Ouest)",
     ],
   },
   {
-    category: "Aumôneries",
+    category: "Services interdiocésains & Œcuménisme",
     items: [
-      "Aumônerie nationale des étudiants catholiques",
-      "Aumônerie des établissements scolaires",
-      "Aumônerie des hôpitaux et centres de santé",
-      "Aumônerie de la prison civile de Lomé",
-      "Aumônerie des forces de l'ordre",
-    ],
-  },
-  {
-    category: "Institutions",
-    items: [
-      "Université catholique de l'Afrique de l'Ouest — Unité Universitaire à Lomé",
-      "Institut Saint-Augustin",
-      "Centre de formation pastorale et catéchétique",
-      "Hôpitaux et dispensaires catholiques de l'Archidiocèse",
+      "Conseil Diocésain pour l'Œcuménisme et le Dialogue Interreligieux — R.P. Rodrigue AMEGNIGNON, Secrétaire",
+      "Service Diocésain de la Pastorale des Migrants et des Réfugiés — R.P. Gustave SANVEE, Secrétaire",
+      "Coordination des prêtres en mission à l'étranger — R.P. Clément Asser MENSAH (Afrique), R.P. Gilbert ADJASSOU (France, Corse, Guadeloupe), R.P. Cyprien AKLI (Italie), R.P. Emmanuel LOSSOU (Allemagne), R.P. Félicien HOUNDJAME (USA & Canada)",
+      "Exorcisme diocésain — R.P. Grégoire AZIAMBLE-AMUZUVI",
     ],
   },
 ];
