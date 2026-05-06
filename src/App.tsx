@@ -99,6 +99,7 @@ const App = () => (
           <Route path="/actualites/:slug" element={<ArticlePage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
