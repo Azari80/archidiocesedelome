@@ -27,6 +27,9 @@ import PastoralesPage from "./pages/services/PastoralesPage.tsx";
 import SantePage from "./pages/services/SantePage.tsx";
 import CaritasPage from "./pages/services/CaritasPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import AuthPage from "./pages/AuthPage.tsx";
+import AdminPage from "./pages/AdminPage.tsx";
+import { AuthProvider } from "./hooks/useAuth";
 
 const queryClient = new QueryClient();
 
@@ -55,8 +58,11 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <AuthProvider>
         <ScrollToTop />
         <Routes>
+          <Route path="/auth" element={<AuthPage />} />
+          <Route path="/admin" element={<AdminPage />} />
           <Route path="/" element={<Index />} />
           <Route path="/nomination-archeveque-lome-2026" element={<AnnouncePage />} />
           <Route path="/archeveque-de-lome" element={<ArchbishopPage />} />
