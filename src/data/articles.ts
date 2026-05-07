@@ -2,7 +2,7 @@ import slidePrise from "@/assets/slide-prise-possession.png";
 import slideNomination from "@/assets/mgr-gaglo-portrait.webp";
 import slideChrismale from "@/assets/slide-messe-chrismale.png";
 import slideCathedral from "@/assets/hero-cathedral.jpg";
-import slideOfficiel from "@/assets/mgr-gaglo-officiel.jpeg";
+import slideOfficiel from "@/assets/gaglo-officiel-portrait.png";
 import galleryMass from "@/assets/gallery-mass.jpg";
 import galleryChoir from "@/assets/gallery-choir.jpg";
 import galleryInterior from "@/assets/gallery-interior.jpg";
@@ -113,8 +113,7 @@ export const articles: Article[] = [
     date: "Avril 2026",
     meta: "Archevêque de Lomé",
     cta: "Découvrir l'archevêque",
-    slideObjectFit: "contain",
-    hideSlideOverlay: true,
+    slideObjectFit: "cover",
     slideObjectPosition: "center top",
     gallery: [slideOfficiel, galleryCathedral],
     body: [

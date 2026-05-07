@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { AdminSection } from "./AdminSection";
+import { ImageUploader } from "./ImageUploader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -25,13 +26,23 @@ type Article = {
 const slugify = (s: string) =>
   s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
+const toLocalInput = (iso: string | null) => {
+  if (!iso) return "";
+  const d = new Date(iso);
+  const off = d.getTimezoneOffset();
+  return new Date(d.getTime() - off * 60000).toISOString().slice(0, 16);
+};
+
 export const ArticlesAdmin = () => {
   const { toast } = useToast();
   const [items, setItems] = useState<Article[]>([]);
   const [loading, setLoading] = useState(true);
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Article | null>(null);
-  const [form, setForm] = useState({ title: "", slug: "", excerpt: "", content: "", category: "", cover_image_url: "", status: "draft" });
+  const [form, setForm] = useState({
+    title: "", slug: "", excerpt: "", content: "", category: "",
+    cover_image_url: "", status: "draft", published_at: "",
+  });
 
   const load = async () => {
     setLoading(true);
@@ -43,7 +54,7 @@ export const ArticlesAdmin = () => {
 
   const reset = () => {
     setEditing(null);
-    setForm({ title: "", slug: "", excerpt: "", content: "", category: "", cover_image_url: "", status: "draft" });
+    setForm({ title: "", slug: "", excerpt: "", content: "", category: "", cover_image_url: "", status: "draft", published_at: "" });
   };
 
   const openEdit = (a: Article) => {
@@ -51,15 +62,33 @@ export const ArticlesAdmin = () => {
     setForm({
       title: a.title, slug: a.slug, excerpt: a.excerpt ?? "", content: a.content,
       category: a.category ?? "", cover_image_url: a.cover_image_url ?? "", status: a.status,
+      published_at: toLocalInput(a.published_at),
     });
     setOpen(true);
   };
 
   const save = async () => {
+    let { status, published_at } = form;
+    let publishedIso: string | null = null;
+
+    if (published_at) {
+      const d = new Date(published_at);
+      publishedIso = d.toISOString();
+      // Toujours "published" : la visibilité publique sera contrôlée par la date
+      status = "published";
+    } else if (status === "published") {
+      publishedIso = editing?.published_at ?? new Date().toISOString();
+    }
+
     const payload = {
-      ...form,
+      title: form.title,
       slug: form.slug || slugify(form.title),
-      published_at: form.status === "published" ? (editing?.published_at ?? new Date().toISOString()) : null,
+      excerpt: form.excerpt,
+      content: form.content,
+      category: form.category,
+      cover_image_url: form.cover_image_url || null,
+      status,
+      published_at: publishedIso,
     };
     const { error } = editing
       ? await supabase.from("articles").update(payload).eq("id", editing.id)
@@ -79,7 +108,7 @@ export const ArticlesAdmin = () => {
   return (
     <AdminSection
       title="Actualités"
-      description="Articles publiés sur le site"
+      description="Articles publiés sur le site (avec programmation possible)"
       loading={loading}
       action={
         <Dialog open={open} onOpenChange={(v) => { setOpen(v); if (!v) reset(); }}>
@@ -87,12 +116,17 @@ export const ArticlesAdmin = () => {
           <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
             <DialogHeader><DialogTitle>{editing ? "Modifier" : "Nouvel"} article</DialogTitle></DialogHeader>
             <div className="space-y-3">
+              <ImageUploader label="Image principale" value={form.cover_image_url} onChange={(u) => setForm({ ...form, cover_image_url: u })} />
               <div><Label>Titre</Label><Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></div>
               <div><Label>Slug (auto si vide)</Label><Input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} /></div>
               <div><Label>Catégorie</Label><Input value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} /></div>
-              <div><Label>Image de couverture (URL)</Label><Input value={form.cover_image_url} onChange={(e) => setForm({ ...form, cover_image_url: e.target.value })} /></div>
               <div><Label>Résumé</Label><Textarea rows={2} value={form.excerpt} onChange={(e) => setForm({ ...form, excerpt: e.target.value })} /></div>
               <div><Label>Contenu</Label><Textarea rows={10} value={form.content} onChange={(e) => setForm({ ...form, content: e.target.value })} /></div>
+              <div>
+                <Label>Date / heure de publication (optionnel — programmation)</Label>
+                <Input type="datetime-local" value={form.published_at} onChange={(e) => setForm({ ...form, published_at: e.target.value })} />
+                <p className="text-xs text-muted-foreground mt-1">Si dans le futur, l'article sera publié automatiquement à cette date.</p>
+              </div>
               <div>
                 <Label>Statut</Label>
                 <select className="w-full h-10 rounded-md border border-input bg-background px-3" value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
@@ -110,19 +144,29 @@ export const ArticlesAdmin = () => {
         <p className="text-sm text-muted-foreground text-center py-6">Aucun article. Créez le premier.</p>
       ) : (
         <div className="divide-y divide-border">
-          {items.map((a) => (
-            <div key={a.id} className="py-3 flex items-center justify-between gap-4">
-              <div className="min-w-0">
-                <p className="font-medium truncate">{a.title}</p>
-                <p className="text-xs text-muted-foreground">{a.category || "—"} · {a.slug}</p>
+          {items.map((a) => {
+            const scheduled = a.status === "published" && a.published_at && new Date(a.published_at) > new Date();
+            return (
+              <div key={a.id} className="py-3 flex items-center justify-between gap-4">
+                <div className="min-w-0 flex items-center gap-3">
+                  {a.cover_image_url && <img src={a.cover_image_url} alt="" className="w-12 h-12 rounded object-cover shrink-0" />}
+                  <div className="min-w-0">
+                    <p className="font-medium truncate">{a.title}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {a.category || "—"} · {scheduled ? `Programmé ${new Date(a.published_at!).toLocaleString("fr-FR")}` : a.slug}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <Badge variant={scheduled ? "outline" : a.status === "published" ? "default" : "secondary"}>
+                    {scheduled ? "Programmé" : a.status}
+                  </Badge>
+                  <Button size="icon" variant="ghost" onClick={() => openEdit(a)}><Pencil className="w-4 h-4" /></Button>
+                  <Button size="icon" variant="ghost" onClick={() => remove(a.id)}><Trash2 className="w-4 h-4 text-destructive" /></Button>
+                </div>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <Badge variant={a.status === "published" ? "default" : "secondary"}>{a.status}</Badge>
-                <Button size="icon" variant="ghost" onClick={() => openEdit(a)}><Pencil className="w-4 h-4" /></Button>
-                <Button size="icon" variant="ghost" onClick={() => remove(a.id)}><Trash2 className="w-4 h-4 text-destructive" /></Button>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </AdminSection>

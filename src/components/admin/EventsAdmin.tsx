@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { AdminSection } from "./AdminSection";
+import { ImageUploader } from "./ImageUploader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,7 +14,13 @@ import { Plus, Pencil, Trash2 } from "lucide-react";
 type Ev = {
   id: string; title: string; description: string | null; location: string | null;
   start_date: string; end_date: string | null; event_type: string | null;
-  image_url: string | null; status: string;
+  image_url: string | null; status: string; publish_at: string | null;
+};
+
+const toLocalInput = (iso: string | null) => {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 };
 
 export const EventsAdmin = () => {
@@ -24,36 +31,50 @@ export const EventsAdmin = () => {
   const [editing, setEditing] = useState<Ev | null>(null);
   const [form, setForm] = useState({
     title: "", description: "", location: "", start_date: "", end_date: "",
-    event_type: "celebration", image_url: "", status: "published",
+    event_type: "celebration", image_url: "", status: "published", publish_at: "",
   });
 
   const load = async () => {
     setLoading(true);
     const { data } = await supabase.from("events").select("*").order("start_date", { ascending: true });
-    setItems(data ?? []); setLoading(false);
+    setItems((data ?? []) as Ev[]); setLoading(false);
   };
   useEffect(() => { load(); }, []);
 
   const reset = () => {
     setEditing(null);
-    setForm({ title: "", description: "", location: "", start_date: "", end_date: "", event_type: "celebration", image_url: "", status: "published" });
+    setForm({ title: "", description: "", location: "", start_date: "", end_date: "", event_type: "celebration", image_url: "", status: "published", publish_at: "" });
   };
 
   const openEdit = (e: Ev) => {
     setEditing(e);
     setForm({
       title: e.title, description: e.description ?? "", location: e.location ?? "",
-      start_date: e.start_date.slice(0, 16), end_date: e.end_date ? e.end_date.slice(0, 16) : "",
-      event_type: e.event_type ?? "celebration", image_url: e.image_url ?? "", status: e.status,
+      start_date: toLocalInput(e.start_date), end_date: toLocalInput(e.end_date),
+      event_type: e.event_type ?? "celebration", image_url: e.image_url ?? "",
+      status: e.status, publish_at: toLocalInput(e.publish_at),
     });
     setOpen(true);
   };
 
   const save = async () => {
+    let { status, publish_at } = form;
+    let publishIso: string | null = null;
+    if (publish_at) {
+      const d = new Date(publish_at);
+      publishIso = d.toISOString();
+      status = "published"; // visibilité contrôlée par la date côté front
+    }
     const payload = {
-      ...form,
-      end_date: form.end_date || null,
+      title: form.title,
+      description: form.description,
+      location: form.location,
       start_date: new Date(form.start_date).toISOString(),
+      end_date: form.end_date ? new Date(form.end_date).toISOString() : null,
+      event_type: form.event_type,
+      image_url: form.image_url || null,
+      status,
+      publish_at: publishIso,
     };
     const { error } = editing
       ? await supabase.from("events").update(payload).eq("id", editing.id)
@@ -71,17 +92,19 @@ export const EventsAdmin = () => {
 
   return (
     <AdminSection
-      title="Agenda" description="Événements et célébrations" loading={loading}
+      title="Agenda" description="Événements et célébrations (avec programmation possible)" loading={loading}
       action={
         <Dialog open={open} onOpenChange={(v) => { setOpen(v); if (!v) reset(); }}>
           <DialogTrigger asChild><Button size="sm"><Plus className="w-4 h-4 mr-1" /> Nouvel événement</Button></DialogTrigger>
           <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
             <DialogHeader><DialogTitle>{editing ? "Modifier" : "Nouvel"} événement</DialogTitle></DialogHeader>
             <div className="space-y-3">
+              <ImageUploader label="Image de couverture" value={form.image_url} onChange={(u) => setForm({ ...form, image_url: u })} />
               <div><Label>Titre</Label><Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></div>
+              <div><Label>Description</Label><Textarea rows={4} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></div>
               <div className="grid grid-cols-2 gap-3">
-                <div><Label>Début</Label><Input type="datetime-local" value={form.start_date} onChange={(e) => setForm({ ...form, start_date: e.target.value })} /></div>
-                <div><Label>Fin (optionnel)</Label><Input type="datetime-local" value={form.end_date} onChange={(e) => setForm({ ...form, end_date: e.target.value })} /></div>
+                <div><Label>Date début</Label><Input type="datetime-local" value={form.start_date} onChange={(e) => setForm({ ...form, start_date: e.target.value })} /></div>
+                <div><Label>Date fin (optionnel)</Label><Input type="datetime-local" value={form.end_date} onChange={(e) => setForm({ ...form, end_date: e.target.value })} /></div>
               </div>
               <div><Label>Lieu</Label><Input value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} /></div>
               <div>
@@ -95,8 +118,11 @@ export const EventsAdmin = () => {
                   <option value="autre">Autre</option>
                 </select>
               </div>
-              <div><Label>Image (URL)</Label><Input value={form.image_url} onChange={(e) => setForm({ ...form, image_url: e.target.value })} /></div>
-              <div><Label>Description</Label><Textarea rows={4} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></div>
+              <div>
+                <Label>Programmer la publication (optionnel)</Label>
+                <Input type="datetime-local" value={form.publish_at} onChange={(e) => setForm({ ...form, publish_at: e.target.value })} />
+                <p className="text-xs text-muted-foreground mt-1">Si dans le futur, l'événement sera publié automatiquement à cette date.</p>
+              </div>
               <div>
                 <Label>Statut</Label>
                 <select className="w-full h-10 rounded-md border border-input bg-background px-3" value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
@@ -112,19 +138,30 @@ export const EventsAdmin = () => {
     >
       {items.length === 0 ? <p className="text-sm text-muted-foreground text-center py-6">Aucun événement.</p> : (
         <div className="divide-y divide-border">
-          {items.map((e) => (
-            <div key={e.id} className="py-3 flex items-center justify-between gap-4">
-              <div className="min-w-0">
-                <p className="font-medium truncate">{e.title}</p>
-                <p className="text-xs text-muted-foreground">{new Date(e.start_date).toLocaleString("fr-FR")} · {e.location || "—"}</p>
+          {items.map((e) => {
+            const scheduled = e.status === "published" && e.publish_at && new Date(e.publish_at) > new Date();
+            return (
+              <div key={e.id} className="py-3 flex items-center justify-between gap-4">
+                <div className="min-w-0 flex items-center gap-3">
+                  {e.image_url && <img src={e.image_url} alt="" className="w-12 h-12 rounded object-cover shrink-0" />}
+                  <div className="min-w-0">
+                    <p className="font-medium truncate">{e.title}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {new Date(e.start_date).toLocaleString("fr-FR")} · {e.location || "—"}
+                      {scheduled && ` · Publication ${new Date(e.publish_at!).toLocaleString("fr-FR")}`}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <Badge variant={scheduled ? "outline" : e.status === "published" ? "default" : "secondary"}>
+                    {scheduled ? "Programmé" : e.status}
+                  </Badge>
+                  <Button size="icon" variant="ghost" onClick={() => openEdit(e)}><Pencil className="w-4 h-4" /></Button>
+                  <Button size="icon" variant="ghost" onClick={() => remove(e.id)}><Trash2 className="w-4 h-4 text-destructive" /></Button>
+                </div>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <Badge variant={e.status === "published" ? "default" : "secondary"}>{e.status}</Badge>
-                <Button size="icon" variant="ghost" onClick={() => openEdit(e)}><Pencil className="w-4 h-4" /></Button>
-                <Button size="icon" variant="ghost" onClick={() => remove(e.id)}><Trash2 className="w-4 h-4 text-destructive" /></Button>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </AdminSection>

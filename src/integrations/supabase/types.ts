@@ -99,6 +99,7 @@ export type Database = {
           id: string
           image_url: string | null
           location: string | null
+          publish_at: string | null
           start_date: string
           status: string
           title: string
@@ -113,6 +114,7 @@ export type Database = {
           id?: string
           image_url?: string | null
           location?: string | null
+          publish_at?: string | null
           start_date: string
           status?: string
           title: string
@@ -127,6 +129,7 @@ export type Database = {
           id?: string
           image_url?: string | null
           location?: string | null
+          publish_at?: string | null
           start_date?: string
           status?: string
           title?: string
