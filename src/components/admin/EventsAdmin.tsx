@@ -139,7 +139,7 @@ export const EventsAdmin = () => {
       {items.length === 0 ? <p className="text-sm text-muted-foreground text-center py-6">Aucun événement.</p> : (
         <div className="divide-y divide-border">
           {items.map((e) => {
-            const scheduled = e.status === "draft" && e.publish_at && new Date(e.publish_at) > new Date();
+            const scheduled = e.status === "published" && e.publish_at && new Date(e.publish_at) > new Date();
             return (
               <div key={e.id} className="py-3 flex items-center justify-between gap-4">
                 <div className="min-w-0 flex items-center gap-3">

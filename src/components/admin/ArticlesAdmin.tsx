@@ -145,7 +145,7 @@ export const ArticlesAdmin = () => {
       ) : (
         <div className="divide-y divide-border">
           {items.map((a) => {
-            const scheduled = a.status === "draft" && a.published_at && new Date(a.published_at) > new Date();
+            const scheduled = a.status === "published" && a.published_at && new Date(a.published_at) > new Date();
             return (
               <div key={a.id} className="py-3 flex items-center justify-between gap-4">
                 <div className="min-w-0 flex items-center gap-3">
