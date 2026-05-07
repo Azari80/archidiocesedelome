@@ -63,7 +63,7 @@ export const EventsAdmin = () => {
     if (publish_at) {
       const d = new Date(publish_at);
       publishIso = d.toISOString();
-      status = d.getTime() > Date.now() ? "draft" : "published";
+      status = "published"; // visibilité contrôlée par la date côté front
     }
     const payload = {
       title: form.title,

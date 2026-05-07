@@ -74,12 +74,8 @@ export const ArticlesAdmin = () => {
     if (published_at) {
       const d = new Date(published_at);
       publishedIso = d.toISOString();
-      // Si la date programmée est dans le futur, garder en draft (publication automatique)
-      if (d.getTime() > Date.now()) {
-        status = "draft";
-      } else {
-        status = "published";
-      }
+      // Toujours "published" : la visibilité publique sera contrôlée par la date
+      status = "published";
     } else if (status === "published") {
       publishedIso = editing?.published_at ?? new Date().toISOString();
     }

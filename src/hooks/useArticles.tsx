@@ -51,6 +51,7 @@ export const useArticles = (limit?: number) => {
         .from("articles")
         .select("*")
         .eq("status", "published")
+        .lte("published_at", new Date().toISOString())
         .order("published_at", { ascending: false, nullsFirst: false })
         .order("created_at", { ascending: false });
       if (limit) query = query.limit(limit);
