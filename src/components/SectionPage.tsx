@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import BackButton from "@/components/BackButton";
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 
@@ -47,7 +48,10 @@ const SectionPage = ({ title, subtitle, intro, breadcrumbs, children }: SectionP
     </section>
 
     <main className="py-14 md:py-20 px-4 bg-ivory">
-      <div className="max-w-5xl mx-auto">{children}</div>
+      <div className="max-w-5xl mx-auto">
+        <div className="mb-6"><BackButton /></div>
+        {children}
+      </div>
     </main>
 
     <Footer />
