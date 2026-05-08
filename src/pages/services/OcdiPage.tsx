@@ -22,7 +22,7 @@ const OcdiPage = () => {
       <div className="grid md:grid-cols-2 gap-8 mb-10">
         <section>
           <SectionTitle kicker="Secrétariat">Responsables</SectionTitle>
-          <PeopleGrid people={s.members} cols={1 as 2} />
+          <PeopleGrid people={s.members} cols={2} />
         </section>
         <section className="rounded-2xl bg-navy-dark text-primary-foreground p-7 relative overflow-hidden">
           <div className="absolute top-0 left-0 right-0 h-1 gold-gradient" />
