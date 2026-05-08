@@ -63,6 +63,7 @@ const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [openSub, setOpenSub] = useState<string | null>(null);
   const [openNested, setOpenNested] = useState<string | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
 
   const isActive = (href: string) => {
@@ -73,7 +74,9 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-ivory/95 backdrop-blur-md border-b border-gold-light/30 shadow-sm">
+    <>
+    <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-ivory/85 backdrop-blur-xl border-b border-gold-light/30 shadow-[0_2px_20px_-8px_hsl(var(--gold)/0.15)]">
       <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-20 md:h-24 lg:h-28">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-3 md:gap-4 group" onClick={() => setOpen(false)}>
