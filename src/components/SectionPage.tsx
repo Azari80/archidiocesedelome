@@ -48,7 +48,7 @@ const SectionPage = ({ title, subtitle, intro, breadcrumbs, children }: SectionP
     </section>
 
     <main className="py-14 md:py-20 px-4 bg-ivory">
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-5xl mx-auto prose-justify">
         <div className="mb-6"><BackButton /></div>
         {children}
       </div>

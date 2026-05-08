@@ -1,77 +1,84 @@
-## Refonte du sous-menu "Services diocésains"
+# Mise à jour premium — Archidiocèse de Lomé
 
-Réorganisation complète des pages services avec design premium, images illustratives, et navigation moderne — sans casser l'existant.
+Travail vaste organisé en 4 lots. Aucune refonte : on enrichit l'existant.
 
-### 1. Infrastructure & navigation
+## Lot 1 — Identité visuelle & UX globale
 
-- **ScrollToTop** : ajouter un composant global qui remonte en haut à chaque changement de route (`src/components/ScrollToTop.tsx` + intégration dans `App.tsx`).
-- **BackButton** : déjà présent via `SectionPage`, vérifier qu'il s'affiche partout.
-- **Images illustratives** : générer ~12 photos pastorales premium (catéchèse, jeunes, santé, liturgie, école, vocations, communications, droit, OCDI, missions, secrétariat, œuvres) dans `src/assets/services/`.
+1. **Footer premium** (`src/components/Footer.tsx` réécrit)
+   - 4 colonnes (Identité+adresse, Contact, Liens rapides, Horaires + réseaux)
+   - Fond `navy-dark` avec accents `gold-gradient`, icônes Lucide (MapPin, Phone, Mail, Globe, Clock)
+   - Coordonnées complètes fournies (561 rue Aniko Palako, BP 348, 3 téléphones, archlom@yahoo.fr)
+   - **Google Maps** embed responsive (iframe vers Archevêché de Lomé)
+   - Mention WEBGENY cliquable → https://www.web-geny.com (déjà présente, on la garde et stylise)
 
-### 2. Refonte du hub `/archidiocese/services`
+2. **Boutons premium** (`src/components/ui/button.tsx`)
+   - Nouvelles variantes `premium` et `gold` (gradient doré, ombre douce, hover scale subtil, transition 300ms)
+   - Coins `rounded-lg`, `shadow-md hover:shadow-lg`
+   - Conserver variantes existantes pour ne rien casser
 
-Remplacer `ServicesDiocesainsPage.tsx` par une grille horizontale moderne (style diocesemontreal) :
-- Bandeau hero épuré
-- Grille de **cartes premium** (image de fond + overlay doré + titre + description + bouton "Voir plus")
-- 3 colonnes desktop / 2 tablette / 1 mobile
-- Animation `hover-scale` + `fade-in`
-- Catégories en onglets ou bandeaux séparateurs
+3. **Typographie justifiée** (`src/index.css`)
+   - Classe utilitaire `.prose-justify` + application via `[data-justify]` aux paragraphes longs dans `SectionPage`
+   - `text-align: justify; hyphens: auto;` avec `text-align: left` sous `sm:` pour mobile (éviter espaces cassés)
 
-**Nouveaux services à intégrer dans la liste** :
-1. Services administratifs
-2. Service des communications
-3. Service du droit
-4. Service de la catéchèse
-5. Pastorale de la famille
-6. Pastorale des jeunes prêtres *(nouveau)*
-7. Pastorale des jeunes dans le diocèse
-8. Pastorale de la santé
-9. Conseil pour le Développement Humain Intégral & OCDI *(remplace Caritas)*
-10. Enseignement catholique *(nouveau)*
-11. Équipe Pastorale des Vocations *(nouveau)*
-12. Coordination des prêtres en mission à l'étranger *(nouveau)*
-13. Service de la liturgie et de la musique sacrée
-14. Secrétariats généraux et autres institutions *(nouveau)*
-15. Œuvres diocésaines *(nouveau)*
+4. **Menu premium** (`src/components/Navbar.tsx`)
+   - Renforcer effet verre (`backdrop-blur-xl`, `bg-ivory/90`)
+   - Ombre dorée subtile au scroll, transitions plus fluides
+   - Garder structure actuelle
 
-### 3. Mise à jour des données (`src/data/diocese.ts`)
+5. **Recherche globale** (nouveau `src/components/SearchDialog.tsx`)
+   - Loupe dans la Navbar (desktop + mobile)
+   - Dialog (cmd+k style) : recherche fuzzy dans les pages statiques (titres + routes du menu) et articles publiés (Supabase)
+   - Résultats avec highlight, navigation au clavier
 
-Enrichir/ajouter les entrées avec responsables, adresses, téléphones fournis.
+## Lot 2 — Pages & navigation
 
-### 4. Pages détail (créées ou enrichies)
+6. **Page Sacrements** (nouveau `src/pages/SacrementsPage.tsx` + route `/sacrements`)
+   - Hero spirituel + 7 cartes (Baptême, Confirmation, Eucharistie, Réconciliation, Onction, Ordre, Mariage)
+   - Chaque carte : icône Lucide, courte description, image illustrative
+   - CTA bas de page : "Contactez votre paroisse pour le catéchisme" → lien `/paroisses`
+   - QuickAccess : `Sacrements` → `/sacrements`, `Vocation` → `/services/vocations`
 
-Toutes utilisent `SectionPage` (qui inclut déjà le `BackButton`) et combinent :
-- **Hero image** illustrative
-- **Cartes premium** pour les responsables
-- **Accordéons** (composant `ui/accordion`) pour longues listes
-- **Tableaux responsive** (composant `ui/table`) pour les organes
-- **Bandeaux horizontaux** pour les sous-services
+7. **Page Archevêque** (`src/pages/ArchbishopPage.tsx`)
+   - Retirer l'image d'armoiries, conserver photo officielle + contenu
 
-Pages à créer/refondre :
-- `ServicesAdministratifsPage` — coordonnées + secrétariats (Sr Judith, M. Matty, R.P. Ebizo)
-- `CommunicationsPage` — sous-organes (CDCS, Ediverbum, BIDISA, CEDICOM, TV Spes) en cartes
-- `DroitPage` — Chancellerie, Tribunal Interdiocésain, Tribunal diocésain en accordéons
-- `CatechesePage` — R.P. Ahiadzipe + Centre "Parole et Vie"
-- **NEW** `PastoraleFamillePage`
-- **NEW** `PastoraleJeunesPretresPage`
-- **NEW** `PastoraleJeunesPage`
-- `SantePage` — équipe + sous-équipe santé des prêtres (accordéon)
-- **NEW** `OcdiPage` (remplace Caritas, redirection conservée)
-- **NEW** `EnseignementCatholiquePage`
-- **NEW** `VocationsPage`
-- **NEW** `MissionEtrangerPage` — cartes par continent/pays
-- **NEW** `LiturgieMusiquePage`
-- **NEW** `SecretariatsGenerauxPage` — accordéons
-- **NEW** `OeuvresDiocesainesPage` — grand hub avec accordéons (Séminaires, UC, St-Joseph, TV Spes, Centre Christ Rédempteur, Institut St Paul, Centre Catéchétique, OPM, Foyer sacerdotal)
+8. **Page d'accueil** (`src/pages/Index.tsx`)
+   - Réordonner : Hero → ParallaxQuote → **WelcomeSection** → LiveSection → AnnouncementSection → NewsSection → ChurchToday → Agenda → ParallaxSection → QuickAccess → Footer
 
-### 5. Mise à jour de la navigation
+9. **Pôle communication** (`src/data/diocese.ts`)
+   - Retirer Père Placide TEFE et Richard FINI
 
-Mettre à jour `Navbar.tsx` (sous-menu "Services diocésains") + routes dans `App.tsx`.
+10. **Équipe liturgique** (`src/data/diocese.ts`)
+    - Fusionner les multiples occurrences de R.P. René TETEGAN-BENISSAN en une seule entrée groupant ses fonctions
 
-### Notes techniques
+11. **Bandeau bas page Liturgie** (`src/pages/services/LiturgiePage.tsx`)
+    - Remplacer bloc Sacristie par bandeau spirituel (citation liturgique, gradient doré sur fond ivoire, lumineux)
 
-- Aucun changement de schéma DB, aucune migration
-- Réutilisation maximale des composants existants (`SectionPage`, `Card`, `Accordion`, `Table`, `BackButton`)
-- Tokens design (gold/navy/ivory) conservés
-- Images générées via `imagegen` (qualité standard) puis importées en ES6
-- Responsive : grilles `sm:grid-cols-2 lg:grid-cols-3`, conteneurs `max-w-6xl`, padding adaptatif
+## Lot 3 — Coin de l'Archevêque
+
+12. **Migration DB** (`archbishop_posts`)
+    - Colonnes domaine : `category` (enum: agenda, catecheses, homelies, decrets, publications, messages), `title`, `slug`, `excerpt`, `content`, `cover_image_url`, `published_at`, `status`, `display_date`
+    - RLS : lecture publique si `status='published'`, écriture via `private.can_edit`, delete admin (mêmes patterns que `articles`)
+    - Hook `useArchbishopPosts(category?)`
+
+13. **Page** `src/pages/ArchbishopCornerPage.tsx` + route `/archeveque/coin`
+    - Hero photo Mgr Gaglo
+    - `Tabs` shadcn : 6 onglets (Agenda, Catéchèses, Homélies, Décrets, Publications, Messages pastoraux)
+    - Cartes premium par onglet, tri par date
+    - Lien depuis Navbar (sous "Archevêque")
+
+14. **Admin** `src/components/admin/ArchbishopPostsAdmin.tsx`
+    - CRUD + sélecteur catégorie + ImageUploader + planification (`published_at`)
+    - Onglet ajouté dans `AdminPage`
+
+## Lot 4 — Polish & QA
+
+- Vérifier responsive 753px (viewport actuel utilisateur)
+- Pas de couleurs hardcodées (tokens HSL only)
+- Conserver tous les imports/exports existants
+
+## Détails techniques
+
+- Aucune refonte du design system, uniquement extensions de tokens si besoin
+- Réutilisation max : `Card`, `Tabs`, `Dialog`, `Accordion`, `BackButton`, `SectionPage`, `ImageUploader`
+- Images : génération via `imagegen` pour les 7 sacrements (sm) + bandeau liturgique
+- Aucun changement aux fichiers Supabase auto-générés

@@ -137,6 +137,19 @@
     transform: translateY(-4px);
     box-shadow: 0 12px 40px -12px hsl(var(--gold) / 0.25);
   }
+
+  /* Justified prose — applied to long paragraphs in section pages */
+  .prose-justify p {
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+  @media (max-width: 640px) {
+    .prose-justify p {
+      text-align: left;
+      hyphens: manual;
+    }
+  }
 }
 
 @layer utilities {

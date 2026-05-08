@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, ChevronDown, ChevronRight } from "lucide-react";
+import { Menu, X, ChevronDown, ChevronRight, Search } from "lucide-react";
 import armoiries from "@/assets/armoiries-gaglo.jpg";
+import SearchDialog from "@/components/SearchDialog";
 
 type SubItem = { label: string; href: string; children?: SubItem[] };
 type MenuItem = { label: string; href: string; children?: SubItem[] };
@@ -14,6 +15,7 @@ const menuItems: MenuItem[] = [
     children: [
       { label: "Histoire", href: "/archidiocese/histoire" },
       { label: "Archevêque", href: "/archeveque-de-lome" },
+      { label: "Coin de l'Archevêque", href: "/archeveque/coin" },
       {
         label: "Organisation",
         href: "/archidiocese/organisation",
@@ -61,6 +63,7 @@ const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [openSub, setOpenSub] = useState<string | null>(null);
   const [openNested, setOpenNested] = useState<string | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
 
   const isActive = (href: string) => {
@@ -71,7 +74,9 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-ivory/95 backdrop-blur-md border-b border-gold-light/30 shadow-sm">
+    <>
+    <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-ivory/85 backdrop-blur-xl border-b border-gold-light/30 shadow-[0_2px_20px_-8px_hsl(var(--gold)/0.15)]">
       <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-20 md:h-24 lg:h-28">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-3 md:gap-4 group" onClick={() => setOpen(false)}>
@@ -179,14 +184,23 @@ const Navbar = () => {
           })}
         </ul>
 
-        {/* Mobile toggle */}
-        <button
-          onClick={() => setOpen(!open)}
-          className="lg:hidden text-navy-dark/80 hover:text-gold-dark transition-colors"
-          aria-label="Menu"
-        >
-          {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        {/* Right actions */}
+        <div className="flex items-center gap-1.5">
+          <button
+            onClick={() => setSearchOpen(true)}
+            aria-label="Rechercher"
+            className="w-10 h-10 inline-flex items-center justify-center rounded-full text-navy-dark/75 hover:text-gold-dark hover:bg-gold/10 transition-colors"
+          >
+            <Search className="w-5 h-5" />
+          </button>
+          <button
+            onClick={() => setOpen(!open)}
+            className="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded-full text-navy-dark/80 hover:text-gold-dark hover:bg-gold/10 transition-colors"
+            aria-label="Menu"
+          >
+            {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile menu */}
@@ -238,6 +252,7 @@ const Navbar = () => {
         </div>
       )}
     </nav>
+    </>
   );
 };
 

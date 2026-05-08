@@ -1,0 +1,93 @@
+import SectionPage from "@/components/SectionPage";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useArchbishopPosts, type ArchbishopCategory, type ArchbishopPost } from "@/hooks/useArchbishopPosts";
+import { CalendarDays, BookOpen, Mic, ScrollText, FileText, MessageCircle } from "lucide-react";
+import archbishopImg from "@/assets/gaglo-officiel-portrait.png";
+
+const TABS: { key: ArchbishopCategory; label: string; Icon: typeof CalendarDays }[] = [
+  { key: "agenda", label: "Agenda", Icon: CalendarDays },
+  { key: "catecheses", label: "Catéchèses", Icon: BookOpen },
+  { key: "homelies", label: "Homélies", Icon: Mic },
+  { key: "decrets", label: "Décrets", Icon: ScrollText },
+  { key: "publications", label: "Publications", Icon: FileText },
+  { key: "messages", label: "Messages pastoraux", Icon: MessageCircle },
+];
+
+const PostList = ({ category }: { category: ArchbishopCategory }) => {
+  const { posts, loading } = useArchbishopPosts(category);
+
+  if (loading) return <p className="text-sm text-muted-foreground py-10 text-center">Chargement…</p>;
+  if (posts.length === 0)
+    return (
+      <div className="text-center py-14">
+        <p className="text-sm text-muted-foreground">Aucun contenu publié pour le moment.</p>
+      </div>
+    );
+
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+      {posts.map((p: ArchbishopPost) => (
+        <article key={p.id} className="rounded-2xl bg-card border border-border overflow-hidden card-hover">
+          {p.cover_image_url && (
+            <img src={p.cover_image_url} alt={p.title} className="w-full h-44 object-cover" loading="lazy" />
+          )}
+          <div className="p-6">
+            {p.display_date && (
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-dark mb-2">
+                {new Date(p.display_date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}
+              </p>
+            )}
+            <h3 className="font-serif text-lg font-bold text-foreground mb-2">{p.title}</h3>
+            {p.excerpt && <p className="text-sm text-muted-foreground leading-relaxed text-justify hyphens-auto">{p.excerpt}</p>}
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+};
+
+const ArchbishopCornerPage = () => (
+  <SectionPage
+    title="Coin de l'Archevêque"
+    subtitle="Mgr Isaac Jogues Kodjo Agbéménya Gaglo"
+    intro="Retrouvez l'agenda, les enseignements, les homélies, les décrets, les publications et les messages pastoraux de notre Archevêque."
+    breadcrumbs={[{ label: "Archidiocèse", href: "/archidiocese/histoire" }, { label: "Coin de l'Archevêque" }]}
+  >
+    <div className="flex flex-col md:flex-row items-center gap-8 mb-10 p-6 md:p-8 rounded-2xl bg-card border border-border">
+      <img
+        src={archbishopImg}
+        alt="Mgr Gaglo"
+        style={{ objectPosition: "center top" }}
+        className="w-32 md:w-40 aspect-[3/4] object-cover rounded-xl shadow-lg"
+      />
+      <div className="text-center md:text-left">
+        <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-gold-dark mb-2">Archevêque métropolitain</p>
+        <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground mb-3">
+          Son Excellence Mgr Isaac Jogues Kodjo Agbéménya Gaglo
+        </h2>
+        <p className="text-muted-foreground text-sm md:text-base leading-relaxed text-justify hyphens-auto">
+          « Que notre Église soit un signe vivant d'espérance, de communion et de foi. »
+        </p>
+      </div>
+    </div>
+
+    <Tabs defaultValue="agenda" className="w-full">
+      <TabsList className="flex flex-wrap h-auto justify-start gap-1 bg-muted p-1 mb-6 w-full">
+        {TABS.map(({ key, label, Icon }) => (
+          <TabsTrigger key={key} value={key} className="gap-1.5">
+            <Icon className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">{label}</span>
+            <span className="sm:hidden">{label.split(" ")[0]}</span>
+          </TabsTrigger>
+        ))}
+      </TabsList>
+      {TABS.map(({ key }) => (
+        <TabsContent key={key} value={key}>
+          <PostList category={key} />
+        </TabsContent>
+      ))}
+    </Tabs>
+  </SectionPage>
+);
+
+export default ArchbishopCornerPage;

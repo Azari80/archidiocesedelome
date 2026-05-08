@@ -102,7 +102,7 @@ const ArchbishopPage = () => {
               <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-6">
                 Archevêque métropolitain de Lomé depuis le 10 avril 2026, nommé par le Saint-Siège.
               </p>
-              <img src={coatOfArms} alt="Armoiries" className="w-20 h-auto mx-auto md:mx-0 opacity-80" />
+              
             </div>
           </div>
         </div>
