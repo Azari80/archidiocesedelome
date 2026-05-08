@@ -184,14 +184,23 @@ const Navbar = () => {
           })}
         </ul>
 
-        {/* Mobile toggle */}
-        <button
-          onClick={() => setOpen(!open)}
-          className="lg:hidden text-navy-dark/80 hover:text-gold-dark transition-colors"
-          aria-label="Menu"
-        >
-          {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+        {/* Right actions */}
+        <div className="flex items-center gap-1.5">
+          <button
+            onClick={() => setSearchOpen(true)}
+            aria-label="Rechercher"
+            className="w-10 h-10 inline-flex items-center justify-center rounded-full text-navy-dark/75 hover:text-gold-dark hover:bg-gold/10 transition-colors"
+          >
+            <Search className="w-5 h-5" />
+          </button>
+          <button
+            onClick={() => setOpen(!open)}
+            className="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded-full text-navy-dark/80 hover:text-gold-dark hover:bg-gold/10 transition-colors"
+            aria-label="Menu"
+          >
+            {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile menu */}
@@ -243,6 +252,7 @@ const Navbar = () => {
         </div>
       )}
     </nav>
+    </>
   );
 };
 
