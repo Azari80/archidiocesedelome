@@ -43,7 +43,7 @@ const Footer = () => {
             </li>
             <li className="flex items-center gap-2.5">
               <Globe className="w-4 h-4 text-gold-light shrink-0" />
-              <a href="https://www.archidiocesedelome.org" target="_blank" rel="noopener noreferrer" className="hover:text-gold-light transition-colors">www.archidiocesedelome.org</a>
+              <a href="https://www.archidiocesedelome.tg" target="_blank" rel="noopener noreferrer" className="hover:text-gold-light transition-colors">www.archidiocesedelome.tg</a>
             </li>
           </ul>
         </div>
