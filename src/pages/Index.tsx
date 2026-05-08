@@ -20,9 +20,9 @@ const Index = () => {
         reference="— Matthieu 18, 20"
         height="sm"
       />
+      <WelcomeSection />
       <LiveSection />
       <AnnouncementSection />
-      <WelcomeSection />
       <NewsSection />
       <ChurchTodaySection />
       <AgendaSection />

@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 
 const items = [
   { icon: Church, label: "Paroisses", desc: "Trouvez votre paroisse", to: "/paroisses" },
-  { icon: Heart, label: "Sacrements", desc: "Baptême, mariage, etc.", to: "/archidiocese/organisation" },
-  { icon: Users, label: "Vocations", desc: "L'appel de Dieu", to: "/archidiocese/organisation" },
+  { icon: Heart, label: "Sacrements", desc: "Baptême, mariage, etc.", to: "/sacrements" },
+  { icon: Users, label: "Vocations", desc: "L'appel de Dieu", to: "/services/vocations" },
   { icon: CalendarDays, label: "Agenda", desc: "Événements à venir", to: "/#agenda" },
   { icon: PlayCircle, label: "Médias", desc: "Vidéos et photos", to: "/#medias" },
   { icon: Mail, label: "Contact", desc: "Nous écrire", to: "/contact" },
