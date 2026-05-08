@@ -1,15 +1,17 @@
 import SectionPage from "@/components/SectionPage";
 import { servicesData } from "@/data/diocese";
-import { Radio, BookOpen, Mic, Users, User } from "lucide-react";
+import { Radio, BookOpen, Users, Tv } from "lucide-react";
+import { HeroBanner, SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
+import img from "@/assets/services/communications.jpg";
 
-const ICONS = [Radio, BookOpen, Mic, Users];
+const ICONS = [Tv, BookOpen, Users, Radio];
 
 const CommunicationsPage = () => {
   const s = servicesData.communications;
   return (
     <SectionPage
       title={s.title}
-      subtitle="EDIVERBUM · BI.DI.S.A · CEDICOM"
+      subtitle="TV Spes · BU.NA.B. · Centre Christ Rédempteur"
       intro={s.description}
       breadcrumbs={[
         { label: "Archidiocèse", href: "/archidiocese/histoire" },
@@ -17,9 +19,10 @@ const CommunicationsPage = () => {
         { label: "Communications" },
       ]}
     >
+      <HeroBanner image={img} alt="Studio de communication catholique" />
+
       <section className="mb-12">
-        <h2 className="font-serif text-2xl font-bold text-foreground mb-2">Organes</h2>
-        <div className="w-12 h-0.5 gold-gradient mb-6" />
+        <SectionTitle kicker="Organes">Pôles de communication</SectionTitle>
         <div className="grid sm:grid-cols-2 gap-5">
           {s.organes.map((o, i) => {
             const Icon = ICONS[i] ?? Radio;
@@ -37,19 +40,8 @@ const CommunicationsPage = () => {
       </section>
 
       <section>
-        <h2 className="font-serif text-2xl font-bold text-foreground mb-2">Équipe</h2>
-        <div className="w-12 h-0.5 gold-gradient mb-6" />
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {s.members.map((m, i) => (
-            <div key={i} className="flex items-center gap-3 p-4 rounded-xl bg-card border border-border card-hover">
-              <div className="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center"><User className="w-5 h-5 text-gold-dark" /></div>
-              <div>
-                <p className="font-serif font-semibold text-foreground text-sm">{m.name}</p>
-                <p className="text-xs text-gold-dark">{m.role}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+        <SectionTitle kicker="Responsables">Équipe</SectionTitle>
+        <PeopleGrid people={s.members} cols={3} />
       </section>
     </SectionPage>
   );
