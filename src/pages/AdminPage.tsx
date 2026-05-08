@@ -11,6 +11,7 @@ import { MediaAdmin } from "@/components/admin/MediaAdmin";
 import { LiveAdmin } from "@/components/admin/LiveAdmin";
 import { ParoissesAdmin } from "@/components/admin/ParoissesAdmin";
 import { UsersAdmin } from "@/components/admin/UsersAdmin";
+import { ArchbishopPostsAdmin } from "@/components/admin/ArchbishopPostsAdmin";
 
 const AdminPage = () => {
   const { user, isEditor, isAdmin, loading, signOut } = useAuth();
@@ -66,6 +67,7 @@ const AdminPage = () => {
               <TabsList className="flex flex-wrap h-auto justify-start gap-1 mb-6 bg-muted p-1">
                 <TabsTrigger value="articles">Actualités</TabsTrigger>
                 <TabsTrigger value="events">Agenda</TabsTrigger>
+                <TabsTrigger value="archbishop">Coin de l'Archevêque</TabsTrigger>
                 <TabsTrigger value="media">Médias</TabsTrigger>
                 <TabsTrigger value="live">Live YouTube</TabsTrigger>
                 <TabsTrigger value="paroisses">Paroisses</TabsTrigger>
@@ -73,6 +75,7 @@ const AdminPage = () => {
               </TabsList>
               <TabsContent value="articles"><ArticlesAdmin /></TabsContent>
               <TabsContent value="events"><EventsAdmin /></TabsContent>
+              <TabsContent value="archbishop"><ArchbishopPostsAdmin /></TabsContent>
               <TabsContent value="media"><MediaAdmin /></TabsContent>
               <TabsContent value="live"><LiveAdmin /></TabsContent>
               <TabsContent value="paroisses"><ParoissesAdmin /></TabsContent>
