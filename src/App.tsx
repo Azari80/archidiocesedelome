@@ -26,6 +26,16 @@ import CatechesePage from "./pages/services/CatechesePage.tsx";
 import PastoralesPage from "./pages/services/PastoralesPage.tsx";
 import SantePage from "./pages/services/SantePage.tsx";
 import CaritasPage from "./pages/services/CaritasPage.tsx";
+import PastoraleFamillePage from "./pages/services/PastoraleFamillePage.tsx";
+import PastoraleJeunesPretresPage from "./pages/services/PastoraleJeunesPretresPage.tsx";
+import PastoraleJeunesPage from "./pages/services/PastoraleJeunesPage.tsx";
+import OcdiPage from "./pages/services/OcdiPage.tsx";
+import EnseignementCatholiquePage from "./pages/services/EnseignementCatholiquePage.tsx";
+import VocationsPage from "./pages/services/VocationsPage.tsx";
+import MissionEtrangerPage from "./pages/services/MissionEtrangerPage.tsx";
+import LiturgiePage from "./pages/services/LiturgiePage.tsx";
+import SecretariatsGenerauxPage from "./pages/services/SecretariatsGenerauxPage.tsx";
+import OeuvresDiocesainesPage from "./pages/services/OeuvresDiocesainesPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import AuthPage from "./pages/AuthPage.tsx";
 import AdminPage from "./pages/AdminPage.tsx";
@@ -85,8 +95,18 @@ const App = () => (
           <Route path="/services/droit" element={<DroitPage />} />
           <Route path="/services/catechese" element={<CatechesePage />} />
           <Route path="/services/pastorales" element={<PastoralesPage />} />
+          <Route path="/services/pastorale-famille" element={<PastoraleFamillePage />} />
+          <Route path="/services/jeunes-pretres" element={<PastoraleJeunesPretresPage />} />
+          <Route path="/services/pastorale-jeunes" element={<PastoraleJeunesPage />} />
           <Route path="/services/sante" element={<SantePage />} />
+          <Route path="/services/ocdi" element={<OcdiPage />} />
           <Route path="/services/caritas" element={<CaritasPage />} />
+          <Route path="/services/enseignement" element={<EnseignementCatholiquePage />} />
+          <Route path="/services/vocations" element={<VocationsPage />} />
+          <Route path="/services/missions" element={<MissionEtrangerPage />} />
+          <Route path="/services/liturgie" element={<LiturgiePage />} />
+          <Route path="/services/secretariats" element={<SecretariatsGenerauxPage />} />
+          <Route path="/services/oeuvres" element={<OeuvresDiocesainesPage />} />
 
           {/* Œuvres */}
           <Route path="/oeuvres-aumoneries-institutions" element={<OeuvresPage />} />
