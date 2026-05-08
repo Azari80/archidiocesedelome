@@ -36,6 +36,8 @@ import MissionEtrangerPage from "./pages/services/MissionEtrangerPage.tsx";
 import LiturgiePage from "./pages/services/LiturgiePage.tsx";
 import SecretariatsGenerauxPage from "./pages/services/SecretariatsGenerauxPage.tsx";
 import OeuvresDiocesainesPage from "./pages/services/OeuvresDiocesainesPage.tsx";
+import SacrementsPage from "./pages/SacrementsPage.tsx";
+import ArchbishopCornerPage from "./pages/ArchbishopCornerPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import AuthPage from "./pages/AuthPage.tsx";
 import AdminPage from "./pages/AdminPage.tsx";
@@ -76,6 +78,8 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/nomination-archeveque-lome-2026" element={<AnnouncePage />} />
           <Route path="/archeveque-de-lome" element={<ArchbishopPage />} />
+          <Route path="/archeveque/coin" element={<ArchbishopCornerPage />} />
+          <Route path="/sacrements" element={<SacrementsPage />} />
 
           {/* Archidiocèse */}
           <Route path="/archidiocese/histoire" element={<HistoirePage />} />
