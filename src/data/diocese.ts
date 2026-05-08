@@ -144,13 +144,23 @@ export const servicesData = {
     description:
       "Le secrétariat de l'Archevêché assure l'accueil du public, la gestion du courrier officiel et la coordination administrative au service de l'Archevêque et de la Curie.",
     contact: {
-      adresse: "Archevêché — 561 rue Aniko Palako, B.P. 348, Lomé, Togo",
-      telephone: "+228 22 21 82 00 / 22 21 22 72",
+      adresse: "561 rue Aniko Palako (Brother home) — 1 BP 348 Lomé, Togo",
+      telephone: "+228 22 21 22 72 · +228 22 21 82 00 · +228 97 02 50 10",
       email: "archlom@yahoo.fr",
+      site: "www.archidiocesedelome.org",
       horaires: "Lundi – Vendredi : 08h00 – 12h00 / 15h00 – 17h00",
     },
+    secretariatArcheveche: [
+      { name: "Sœur Judith AGBODJAN, OSA", role: "Secrétariat de l'Archevêché" },
+      { name: "M. Lucien MATTY", role: "Secrétariat de l'Archevêché" },
+    ],
+    secretariatParticulier: [
+      { name: "R.P. Jacques EBIZO", role: "Secrétaire Particulier de l'Archevêque" },
+    ],
     members: [
-      { name: "R.P. Jacques EBIZO", role: "Secrétaire Particulier de l'Archevêque (Étudiant)" },
+      { name: "Sœur Judith AGBODJAN, OSA", role: "Secrétariat de l'Archevêché" },
+      { name: "M. Lucien MATTY", role: "Secrétariat de l'Archevêché" },
+      { name: "R.P. Jacques EBIZO", role: "Secrétaire Particulier de l'Archevêque" },
     ],
   },
   communications: {
