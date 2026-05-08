@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, ChevronDown, ChevronRight } from "lucide-react";
+import { Menu, X, ChevronDown, ChevronRight, Search } from "lucide-react";
 import armoiries from "@/assets/armoiries-gaglo.jpg";
+import SearchDialog from "@/components/SearchDialog";
 
 type SubItem = { label: string; href: string; children?: SubItem[] };
 type MenuItem = { label: string; href: string; children?: SubItem[] };
@@ -14,6 +15,7 @@ const menuItems: MenuItem[] = [
     children: [
       { label: "Histoire", href: "/archidiocese/histoire" },
       { label: "Archevêque", href: "/archeveque-de-lome" },
+      { label: "Coin de l'Archevêque", href: "/archeveque/coin" },
       {
         label: "Organisation",
         href: "/archidiocese/organisation",
