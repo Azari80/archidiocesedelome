@@ -147,7 +147,7 @@ export const servicesData = {
       adresse: "561 rue Aniko Palako (Brother home) — 1 BP 348 Lomé, Togo",
       telephone: "+228 22 21 22 72 · +228 22 21 82 00 · +228 97 02 50 10",
       email: "archlom@yahoo.fr",
-      site: "www.archidiocesedelome.org",
+      site: "www.archidiocesedelome.tg",
       horaires: "Lundi – Vendredi : 08h00 – 12h00 / 15h00 – 17h00",
     },
     secretariatArcheveche: [
