@@ -174,6 +174,15 @@ const Navbar = () => {
                   </Link>
 
                   {hasChildren && openSub === item.label && (
+                    item.label === "Archidiocèse" ? (
+                      <div
+                        className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-screen max-w-[1100px] z-[110] animate-fade-in px-4"
+                        onMouseEnter={() => openSubMenu(item.label)}
+                        onMouseLeave={scheduleCloseSub}
+                      >
+                        <MegaMenuArchidiocese onNavigate={closeAllMenus} />
+                      </div>
+                    ) : (
                     <div
                       className="absolute left-0 top-full pt-2 min-w-[280px] z-[110] animate-fade-in"
                       onMouseEnter={openSubMenu.bind(null, item.label)}
@@ -230,6 +239,7 @@ const Navbar = () => {
                         })}
                       </div>
                     </div>
+                    )
                   )}
                 </li>
               );
