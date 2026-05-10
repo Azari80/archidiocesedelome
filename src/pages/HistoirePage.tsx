@@ -16,7 +16,7 @@ const HistoirePage = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <section className="relative pt-24 md:pt-28 pb-12 md:pb-16 px-4 bg-navy-dark text-primary-foreground">
+      <section className="relative pt-32 md:pt-36 pb-12 md:pb-16 px-4 bg-navy-dark text-primary-foreground">
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-16 h-0.5 gold-gradient mx-auto mb-6" />
           <h1 className="text-3xl md:text-5xl font-serif font-bold mb-4">Histoire de l'Archidiocèse</h1>

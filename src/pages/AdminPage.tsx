@@ -1,9 +1,23 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Navigate, Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import { Loader2, LogOut, Home } from "lucide-react";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarHeader,
+  SidebarFooter,
+  SidebarProvider,
+  SidebarTrigger,
+  SidebarInset,
+} from "@/components/ui/sidebar";
+import { Loader2, LogOut, Home, Newspaper, Calendar, MessageCircle, Image as ImageIcon, Radio, Church, Users } from "lucide-react";
 import armoiries from "@/assets/armoiries-gaglo.jpg";
 import { ArticlesAdmin } from "@/components/admin/ArticlesAdmin";
 import { EventsAdmin } from "@/components/admin/EventsAdmin";
@@ -13,8 +27,31 @@ import { ParoissesAdmin } from "@/components/admin/ParoissesAdmin";
 import { UsersAdmin } from "@/components/admin/UsersAdmin";
 import { ArchbishopPostsAdmin } from "@/components/admin/ArchbishopPostsAdmin";
 
+type SectionKey = "articles" | "events" | "archbishop" | "media" | "live" | "paroisses" | "users";
+
+const sections: { key: SectionKey; label: string; icon: typeof Newspaper; adminOnly?: boolean }[] = [
+  { key: "articles", label: "Actualités", icon: Newspaper },
+  { key: "events", label: "Agenda", icon: Calendar },
+  { key: "archbishop", label: "Coin de l'Archevêque", icon: MessageCircle },
+  { key: "media", label: "Médias", icon: ImageIcon },
+  { key: "live", label: "Live YouTube", icon: Radio },
+  { key: "paroisses", label: "Paroisses", icon: Church },
+  { key: "users", label: "Utilisateurs", icon: Users, adminOnly: true },
+];
+
+const sectionTitles: Record<SectionKey, string> = {
+  articles: "Actualités",
+  events: "Agenda",
+  archbishop: "Coin de l'Archevêque",
+  media: "Médias",
+  live: "Live YouTube",
+  paroisses: "Paroisses",
+  users: "Utilisateurs",
+};
+
 const AdminPage = () => {
   const { user, isEditor, isAdmin, loading, signOut } = useAuth();
+  const [active, setActive] = useState<SectionKey>("articles");
 
   if (loading) {
     return (
@@ -25,66 +62,112 @@ const AdminPage = () => {
   }
   if (!user) return <Navigate to="/auth" replace />;
 
-  return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-border bg-card sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-3">
-            <img src={armoiries} alt="" className="w-9 h-9 object-contain" />
-            <div className="hidden sm:block">
-              <p className="font-serif font-bold text-navy-dark leading-tight">Administration</p>
-              <p className="text-xs text-muted-foreground">Archidiocèse de Lomé</p>
-            </div>
-          </Link>
-          <div className="flex items-center gap-2">
-            <Button variant="ghost" size="sm" asChild>
-              <Link to="/"><Home className="w-4 h-4 mr-1" /> <span className="hidden sm:inline">Site</span></Link>
-            </Button>
-            <Button variant="outline" size="sm" onClick={signOut}>
-              <LogOut className="w-4 h-4 mr-1" /> <span className="hidden sm:inline">Déconnexion</span>
-            </Button>
-          </div>
+  if (!isEditor) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center px-4">
+        <div className="bg-card border border-border rounded-lg p-8 text-center max-w-lg">
+          <h1 className="font-serif text-2xl font-bold text-navy-dark mb-2">Accès en attente</h1>
+          <p className="text-muted-foreground">
+            Votre compte ({user.email}) ne dispose pas encore des permissions d'édition.
+            Veuillez contacter un administrateur de l'Archidiocèse.
+          </p>
+          <Button asChild variant="outline" className="mt-6">
+            <Link to="/"><Home className="w-4 h-4 mr-2" /> Retour au site</Link>
+          </Button>
         </div>
-      </header>
+      </div>
+    );
+  }
 
-      <main className="max-w-7xl mx-auto px-4 py-8">
-        {!isEditor ? (
-          <div className="bg-card border border-border rounded-lg p-8 text-center max-w-lg mx-auto mt-12">
-            <h1 className="font-serif text-2xl font-bold text-navy-dark mb-2">Accès en attente</h1>
-            <p className="text-muted-foreground">
-              Votre compte ({user.email}) ne dispose pas encore des permissions d'édition.
-              Veuillez contacter un administrateur de l'Archidiocèse pour activer votre rôle.
-            </p>
-          </div>
-        ) : (
-          <>
-            <div className="mb-6">
-              <h1 className="font-serif text-3xl font-bold text-navy-dark">Tableau de bord</h1>
-              <p className="text-muted-foreground">Gérez le contenu publié sur le site.</p>
-            </div>
+  const renderSection = () => {
+    switch (active) {
+      case "articles": return <ArticlesAdmin />;
+      case "events": return <EventsAdmin />;
+      case "archbishop": return <ArchbishopPostsAdmin />;
+      case "media": return <MediaAdmin />;
+      case "live": return <LiveAdmin />;
+      case "paroisses": return <ParoissesAdmin />;
+      case "users": return isAdmin ? <UsersAdmin /> : null;
+    }
+  };
 
-            <Tabs defaultValue="articles" className="w-full">
-              <TabsList className="flex flex-wrap h-auto justify-start gap-1 mb-6 bg-muted p-1">
-                <TabsTrigger value="articles">Actualités</TabsTrigger>
-                <TabsTrigger value="events">Agenda</TabsTrigger>
-                <TabsTrigger value="archbishop">Coin de l'Archevêque</TabsTrigger>
-                <TabsTrigger value="media">Médias</TabsTrigger>
-                <TabsTrigger value="live">Live YouTube</TabsTrigger>
-                <TabsTrigger value="paroisses">Paroisses</TabsTrigger>
-                {isAdmin && <TabsTrigger value="users">Utilisateurs</TabsTrigger>}
-              </TabsList>
-              <TabsContent value="articles"><ArticlesAdmin /></TabsContent>
-              <TabsContent value="events"><EventsAdmin /></TabsContent>
-              <TabsContent value="archbishop"><ArchbishopPostsAdmin /></TabsContent>
-              <TabsContent value="media"><MediaAdmin /></TabsContent>
-              <TabsContent value="live"><LiveAdmin /></TabsContent>
-              <TabsContent value="paroisses"><ParoissesAdmin /></TabsContent>
-              {isAdmin && <TabsContent value="users"><UsersAdmin /></TabsContent>}
-            </Tabs>
-          </>
-        )}
-      </main>
-    </div>
+  const visible = sections.filter((s) => !s.adminOnly || isAdmin);
+
+  return (
+    <SidebarProvider>
+      <div className="min-h-screen flex w-full bg-background">
+        <Sidebar collapsible="icon" className="border-r border-gold-light/20">
+          <SidebarHeader className="border-b border-gold-light/20 bg-navy-dark text-primary-foreground">
+            <Link to="/" className="flex items-center gap-3 px-2 py-3">
+              <img src={armoiries} alt="" className="w-10 h-10 object-contain shrink-0" />
+              <div className="min-w-0 group-data-[collapsible=icon]:hidden">
+                <p className="font-serif font-bold leading-tight">Administration</p>
+                <p className="text-xs text-primary-foreground/65 truncate">Archidiocèse de Lomé</p>
+              </div>
+            </Link>
+          </SidebarHeader>
+
+          <SidebarContent className="bg-ivory">
+            <SidebarGroup>
+              <SidebarGroupLabel className="text-navy-dark/60 uppercase tracking-wider text-[0.65rem] font-semibold">
+                Contenu
+              </SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {visible.map(({ key, label, icon: Icon }) => (
+                    <SidebarMenuItem key={key}>
+                      <SidebarMenuButton
+                        isActive={active === key}
+                        onClick={() => setActive(key)}
+                        tooltip={label}
+                        className={`transition-colors ${
+                          active === key
+                            ? "bg-gold/15 text-gold-dark font-semibold hover:bg-gold/20"
+                            : "text-navy-dark/80 hover:bg-gold/10 hover:text-gold-dark"
+                        }`}
+                      >
+                        <Icon className="w-4 h-4" />
+                        <span>{label}</span>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          </SidebarContent>
+
+          <SidebarFooter className="border-t border-gold-light/20 bg-ivory">
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild tooltip="Voir le site">
+                  <Link to="/" className="text-navy-dark/80 hover:text-gold-dark">
+                    <Home className="w-4 h-4" />
+                    <span>Retour au site</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton onClick={signOut} tooltip="Déconnexion" className="text-destructive hover:text-destructive hover:bg-destructive/10">
+                  <LogOut className="w-4 h-4" />
+                  <span>Déconnexion</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarFooter>
+        </Sidebar>
+
+        <SidebarInset>
+          <header className="h-14 border-b border-border bg-card sticky top-0 z-40 flex items-center gap-3 px-4">
+            <SidebarTrigger />
+            <div className="h-6 w-px bg-border" />
+            <h1 className="font-serif text-lg font-bold text-navy-dark">{sectionTitles[active]}</h1>
+          </header>
+          <main className="p-4 md:p-6 max-w-6xl mx-auto w-full">
+            {renderSection()}
+          </main>
+        </SidebarInset>
+      </div>
+    </SidebarProvider>
   );
 };
 

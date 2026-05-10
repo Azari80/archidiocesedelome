@@ -15,6 +15,8 @@ import NominationsPage from "./pages/NominationsPage.tsx";
 import ServicesDiocesainsPage from "./pages/ServicesDiocesainsPage.tsx";
 import ContactPage from "./pages/ContactPage.tsx";
 import OeuvresPage from "./pages/OeuvresPage.tsx";
+import ContribuerPage from "./pages/ContribuerPage.tsx";
+import RessourcesPage from "./pages/RessourcesPage.tsx";
 import CuriePage from "./pages/organisation/CuriePage.tsx";
 import ConseilPresbyteralPage from "./pages/organisation/ConseilPresbyteralPage.tsx";
 import OfficeLiturgiePage from "./pages/organisation/OfficeLiturgiePage.tsx";
@@ -114,6 +116,8 @@ const App = () => (
 
           {/* Œuvres */}
           <Route path="/oeuvres-aumoneries-institutions" element={<OeuvresPage />} />
+          <Route path="/contribuer" element={<ContribuerPage />} />
+          <Route path="/ressources" element={<RessourcesPage />} />
 
           {/* Paroisses */}
           <Route path="/paroisses" element={<ParoissesPage />} />

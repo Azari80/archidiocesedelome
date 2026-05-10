@@ -1,11 +1,11 @@
 import { useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, ChevronDown, ChevronRight, Search } from "lucide-react";
+import { Menu, X, ChevronDown, ChevronRight, Search, Facebook, Youtube, Instagram, Mail, Phone, Heart } from "lucide-react";
 import armoiries from "@/assets/armoiries-gaglo.jpg";
 import SearchDialog from "@/components/SearchDialog";
 
 type SubItem = { label: string; href: string; children?: SubItem[] };
-type MenuItem = { label: string; href: string; children?: SubItem[] };
+type MenuItem = { label: string; href: string; children?: SubItem[]; highlight?: boolean };
 
 const menuItems: MenuItem[] = [
   { label: "Accueil", href: "/" },
@@ -55,8 +55,8 @@ const menuItems: MenuItem[] = [
   { label: "Agenda", href: "/#agenda" },
   { label: "Actualités", href: "/#actualites" },
   { label: "Paroisses", href: "/paroisses" },
-  { label: "Médias", href: "/#medias" },
-  { label: "Contact", href: "/contact" },
+  { label: "Ressources", href: "/ressources" },
+  { label: "Contribuer à la mission", href: "/contribuer", highlight: true },
 ];
 
 const CLOSE_DELAY = 180;
@@ -79,72 +79,77 @@ const Navbar = () => {
     return location.pathname === path || location.pathname.startsWith(path);
   };
 
-  const clearSubTimer = () => {
-    if (subTimer.current) {
-      clearTimeout(subTimer.current);
-      subTimer.current = null;
-    }
-  };
-  const clearNestedTimer = () => {
-    if (nestedTimer.current) {
-      clearTimeout(nestedTimer.current);
-      nestedTimer.current = null;
-    }
-  };
-
-  const openSubMenu = (label: string) => {
-    clearSubTimer();
-    setOpenSub(label);
-  };
-  const scheduleCloseSub = () => {
-    clearSubTimer();
-    subTimer.current = setTimeout(() => {
-      setOpenSub(null);
-      setOpenNested(null);
-    }, CLOSE_DELAY);
-  };
-
-  const openNestedMenu = (label: string) => {
-    clearNestedTimer();
-    setOpenNested(label);
-  };
-  const scheduleCloseNested = () => {
-    clearNestedTimer();
-    nestedTimer.current = setTimeout(() => {
-      setOpenNested(null);
-    }, CLOSE_DELAY);
-  };
-
-  const closeAllMenus = () => {
-    clearSubTimer();
-    clearNestedTimer();
-    setOpenSub(null);
-    setOpenNested(null);
-  };
+  const clearSubTimer = () => { if (subTimer.current) { clearTimeout(subTimer.current); subTimer.current = null; } };
+  const clearNestedTimer = () => { if (nestedTimer.current) { clearTimeout(nestedTimer.current); nestedTimer.current = null; } };
+  const openSubMenu = (label: string) => { clearSubTimer(); setOpenSub(label); };
+  const scheduleCloseSub = () => { clearSubTimer(); subTimer.current = setTimeout(() => { setOpenSub(null); setOpenNested(null); }, CLOSE_DELAY); };
+  const openNestedMenu = (label: string) => { clearNestedTimer(); setOpenNested(label); };
+  const scheduleCloseNested = () => { clearNestedTimer(); nestedTimer.current = setTimeout(() => { setOpenNested(null); }, CLOSE_DELAY); };
+  const closeAllMenus = () => { clearSubTimer(); clearNestedTimer(); setOpenSub(null); setOpenNested(null); };
 
   return (
     <>
       <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
-      <nav className="fixed top-0 left-0 right-0 z-[100] bg-ivory/85 backdrop-blur-xl border-b border-gold-light/30 shadow-[0_2px_20px_-8px_hsl(var(--gold)/0.15)]">
-        <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-20 md:h-24 lg:h-28">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 md:gap-4 group" onClick={() => setOpen(false)}>
+      <nav className="fixed top-0 left-0 right-0 z-[100] bg-ivory/90 backdrop-blur-xl border-b border-gold-light/30 shadow-[0_2px_20px_-8px_hsl(var(--gold)/0.15)]">
+        {/* Top utility bar */}
+        <div className="bg-navy-dark text-primary-foreground/90 text-xs">
+          <div className="max-w-7xl mx-auto px-4 h-9 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3 md:gap-5">
+              <Link to="/contact" className="inline-flex items-center gap-1.5 hover:text-gold-light transition-colors">
+                <Mail className="w-3.5 h-3.5" /> <span className="hidden sm:inline">Nous joindre</span>
+              </Link>
+              <a href="tel:+22822212272" className="hidden md:inline-flex items-center gap-1.5 hover:text-gold-light transition-colors">
+                <Phone className="w-3.5 h-3.5" /> +228 22 21 22 72
+              </a>
+              <Link to="/#medias" className="inline-flex items-center gap-1.5 hover:text-gold-light transition-colors">
+                Médias
+              </Link>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-7 h-7 inline-flex items-center justify-center rounded-full hover:text-gold-light hover:bg-primary-foreground/10 transition-colors">
+                <Facebook className="w-3.5 h-3.5" />
+              </a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="w-7 h-7 inline-flex items-center justify-center rounded-full hover:text-gold-light hover:bg-primary-foreground/10 transition-colors">
+                <Youtube className="w-3.5 h-3.5" />
+              </a>
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-7 h-7 inline-flex items-center justify-center rounded-full hover:text-gold-light hover:bg-primary-foreground/10 transition-colors">
+                <Instagram className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-16 md:h-[4.5rem] lg:h-20">
+          {/* Logo — integrated */}
+          <Link to="/" className="flex items-center gap-3 group" onClick={() => setOpen(false)}>
             <img
               src={armoiries}
               alt="Armoiries de Mgr Isaac Jogues Gaglo"
-              className="w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain rounded-sm transition-transform group-hover:scale-105"
+              className="w-12 h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 object-contain transition-transform group-hover:scale-105 mix-blend-multiply"
             />
-            <span className="text-navy-dark font-serif font-bold text-base md:text-lg lg:text-xl tracking-wide leading-tight">
+            <span className="text-navy-dark font-serif font-bold text-sm md:text-base lg:text-lg tracking-wide leading-tight">
               Archidiocèse<br className="md:hidden" />
               <span className="md:ml-1">de Lomé</span>
             </span>
           </Link>
 
           {/* Desktop menu */}
-          <ul className="hidden lg:flex items-center gap-1">
+          <ul className="hidden lg:flex items-center gap-0.5">
             {menuItems.map((item) => {
               const active = isActive(item.href) || item.children?.some((c) => isActive(c.href));
               const hasChildren = !!item.children?.length;
+              if (item.highlight) {
+                return (
+                  <li key={item.label} className="ml-2">
+                    <Link
+                      to={item.href}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full gold-gradient text-navy-dark text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-opacity shadow-sm"
+                    >
+                      <Heart className="w-3.5 h-3.5" /> {item.label}
+                    </Link>
+                  </li>
+                );
+              }
               return (
                 <li
                   key={item.label}
@@ -180,11 +185,7 @@ const Navbar = () => {
                             <div
                               key={child.label}
                               className="relative"
-                              onMouseEnter={() => {
-                                clearSubTimer();
-                                if (hasNested) openNestedMenu(child.label);
-                                else scheduleCloseNested();
-                              }}
+                              onMouseEnter={() => { clearSubTimer(); if (hasNested) openNestedMenu(child.label); else scheduleCloseNested(); }}
                               onMouseLeave={() => hasNested && scheduleCloseNested()}
                             >
                               <Link
@@ -202,10 +203,7 @@ const Navbar = () => {
                               {hasNested && openNested === child.label && (
                                 <div
                                   className="absolute left-full top-0 pl-2 min-w-[300px] z-[120] animate-fade-in"
-                                  onMouseEnter={() => {
-                                    clearSubTimer();
-                                    openNestedMenu(child.label);
-                                  }}
+                                  onMouseEnter={() => { clearSubTimer(); openNestedMenu(child.label); }}
                                   onMouseLeave={scheduleCloseNested}
                                 >
                                   <div className="rounded-xl bg-ivory border border-gold-light/30 shadow-xl overflow-hidden py-2">
@@ -237,7 +235,6 @@ const Navbar = () => {
             })}
           </ul>
 
-          {/* Right actions */}
           <div className="flex items-center gap-1.5">
             <button
               onClick={() => setSearchOpen(true)}
@@ -258,7 +255,7 @@ const Navbar = () => {
 
         {/* Mobile menu */}
         {open && (
-          <div className="lg:hidden bg-ivory border-t border-gold-light/30 animate-fade-in max-h-[calc(100vh-5rem)] overflow-y-auto">
+          <div className="lg:hidden bg-ivory border-t border-gold-light/30 animate-fade-in max-h-[calc(100vh-7rem)] overflow-y-auto">
             <ul className="px-4 py-4 space-y-1">
               {menuItems.map((item) => {
                 const hasChildren = !!item.children?.length;
@@ -269,7 +266,9 @@ const Navbar = () => {
                       <Link
                         to={item.href}
                         onClick={() => setOpen(false)}
-                        className="flex-1 block px-4 py-3 rounded-lg text-sm font-semibold uppercase tracking-wider text-navy-dark/85 hover:text-gold-dark hover:bg-gold/5 transition-colors"
+                        className={`flex-1 block px-4 py-3 rounded-lg text-sm font-semibold uppercase tracking-wider transition-colors ${
+                          item.highlight ? "bg-gold/15 text-gold-dark" : "text-navy-dark/85 hover:text-gold-dark hover:bg-gold/5"
+                        }`}
                       >
                         {item.label}
                       </Link>
@@ -279,9 +278,7 @@ const Navbar = () => {
                           onClick={() => setMobileSub(subOpen ? null : item.label)}
                           className="w-10 h-10 inline-flex items-center justify-center rounded-full text-navy-dark/70 hover:text-gold-dark hover:bg-gold/10 transition-colors"
                         >
-                          <ChevronDown
-                            className={`w-4 h-4 transition-transform ${subOpen ? "rotate-180" : ""}`}
-                          />
+                          <ChevronDown className={`w-4 h-4 transition-transform ${subOpen ? "rotate-180" : ""}`} />
                         </button>
                       )}
                     </div>
@@ -306,9 +303,7 @@ const Navbar = () => {
                                     onClick={() => setMobileNested(nestedOpen ? null : child.label)}
                                     className="w-9 h-9 inline-flex items-center justify-center rounded-full text-navy-dark/60 hover:text-gold-dark hover:bg-gold/10 transition-colors"
                                   >
-                                    <ChevronDown
-                                      className={`w-3.5 h-3.5 transition-transform ${nestedOpen ? "rotate-180" : ""}`}
-                                    />
+                                    <ChevronDown className={`w-3.5 h-3.5 transition-transform ${nestedOpen ? "rotate-180" : ""}`} />
                                   </button>
                                 )}
                               </div>

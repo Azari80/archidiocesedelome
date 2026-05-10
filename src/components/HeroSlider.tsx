@@ -59,7 +59,7 @@ const HeroSlider = () => {
 
   return (
     <section
-      className="relative w-full h-[92vh] min-h-[560px] overflow-hidden pt-20 md:pt-24 lg:pt-28 bg-navy-dark"
+      className="relative w-full h-[92vh] min-h-[560px] overflow-hidden pt-28 md:pt-32 lg:pt-36 bg-navy-dark"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={onTouchStart}

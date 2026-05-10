@@ -71,7 +71,7 @@ const ParoissesPage = () => {
       <Navbar />
 
       {/* Hero */}
-      <section className="bg-navy-dark pt-24 md:pt-28 pb-12 px-4">
+      <section className="bg-navy-dark pt-32 md:pt-36 pb-12 px-4">
         <div className="max-w-5xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 mb-4 px-3 py-1.5 rounded-full border border-gold-light/30 bg-gold/10">
             <Church className="w-3.5 h-3.5 text-gold-light" />

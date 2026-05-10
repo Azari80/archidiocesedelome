@@ -19,7 +19,7 @@ const SectionPage = ({ title, subtitle, intro, breadcrumbs, children }: SectionP
   <div className="min-h-screen bg-background">
     <Navbar />
 
-    <section className="relative pt-24 md:pt-28 pb-12 md:pb-16 px-4 bg-navy-dark text-primary-foreground overflow-hidden">
+    <section className="relative pt-32 md:pt-36 pb-12 md:pb-16 px-4 bg-navy-dark text-primary-foreground overflow-hidden">
       <div className="absolute inset-0 opacity-[0.04] pointer-events-none" style={{ backgroundImage: "radial-gradient(circle at 20% 20%, white 1px, transparent 1px)", backgroundSize: "24px 24px" }} />
       <div className="relative max-w-5xl mx-auto text-center">
         {breadcrumbs && breadcrumbs.length > 0 && (

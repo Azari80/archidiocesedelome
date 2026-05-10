@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { FileText, ExternalLink, Calendar } from "lucide-react";
+import { FileText, ExternalLink, Calendar, Download } from "lucide-react";
 
 const decrees = [
   {
@@ -8,7 +8,8 @@ const decrees = [
     ref: "N° 340/25",
     title: "Décret de nominations 2025",
     desc: "Nominations, affectations et communications officielles publiées par l'Archidiocèse de Lomé pour l'année 2025.",
-    href: "https://fr.scribd.com/document/916581904/N-340-25-De-cret-de-nominations-2025-docx",
+    href: "/documents/decret-nominations-2025.pdf",
+    download: true,
     available: true,
   },
 ];
@@ -18,7 +19,7 @@ const NominationsPage = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <section className="relative pt-24 md:pt-28 pb-12 md:pb-16 px-4 bg-navy-dark text-primary-foreground">
+      <section className="relative pt-32 md:pt-36 pb-12 md:pb-16 px-4 bg-navy-dark text-primary-foreground">
         <div className="max-w-4xl mx-auto text-center">
           <div className="w-16 h-0.5 gold-gradient mx-auto mb-6" />
           <h1 className="text-3xl md:text-5xl font-serif font-bold mb-4">Nominations diocésaines</h1>
@@ -48,16 +49,26 @@ const NominationsPage = () => {
                 <h2 className="text-xl md:text-2xl font-serif font-bold text-foreground mb-3">{d.title}</h2>
                 <p className="text-muted-foreground leading-relaxed text-sm md:text-base mb-6">{d.desc}</p>
 
-                <a
-                  href={d.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg gold-gradient text-navy-dark font-semibold text-sm hover:opacity-90 transition-opacity"
-                >
-                  <FileText className="w-4 h-4" />
-                  Consulter le décret de nominations 2025
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    href={d.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-lg gold-gradient text-navy-dark font-semibold text-sm hover:opacity-90 transition-opacity"
+                  >
+                    <FileText className="w-4 h-4" />
+                    Consulter en ligne
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href={d.href}
+                    download
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border-2 border-gold-dark text-navy-dark font-semibold text-sm hover:bg-gold/10 transition-colors"
+                  >
+                    <Download className="w-4 h-4" />
+                    Télécharger le PDF
+                  </a>
+                </div>
               </article>
             ))}
 

@@ -71,7 +71,7 @@ const AnnouncePage = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       {/* Hero */}
-      <section className="relative min-h-[75vh] flex items-end overflow-hidden pt-20 md:pt-24 lg:pt-28">
+      <section className="relative min-h-[75vh] flex items-end overflow-hidden pt-28 md:pt-32 lg:pt-36">
         <img
           src={archbishopImg}
           alt="Mgr Isaac Jogues Kodjo Agbéménya Gaglo"
