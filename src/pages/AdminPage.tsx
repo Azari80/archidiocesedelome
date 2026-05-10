@@ -26,8 +26,9 @@ import { LiveAdmin } from "@/components/admin/LiveAdmin";
 import { ParoissesAdmin } from "@/components/admin/ParoissesAdmin";
 import { UsersAdmin } from "@/components/admin/UsersAdmin";
 import { ArchbishopPostsAdmin } from "@/components/admin/ArchbishopPostsAdmin";
+import { ResourcesAdmin } from "@/components/admin/ResourcesAdmin";
 
-type SectionKey = "articles" | "events" | "archbishop" | "media" | "live" | "paroisses" | "users";
+type SectionKey = "articles" | "events" | "archbishop" | "media" | "live" | "paroisses" | "resources" | "users";
 
 const sections: { key: SectionKey; label: string; icon: typeof Newspaper; adminOnly?: boolean }[] = [
   { key: "articles", label: "Actualités", icon: Newspaper },
@@ -36,6 +37,7 @@ const sections: { key: SectionKey; label: string; icon: typeof Newspaper; adminO
   { key: "media", label: "Médias", icon: ImageIcon },
   { key: "live", label: "Live YouTube", icon: Radio },
   { key: "paroisses", label: "Paroisses", icon: Church },
+  { key: "resources", label: "Ressources", icon: FileText },
   { key: "users", label: "Utilisateurs", icon: Users, adminOnly: true },
 ];
 
@@ -46,6 +48,7 @@ const sectionTitles: Record<SectionKey, string> = {
   media: "Médias",
   live: "Live YouTube",
   paroisses: "Paroisses",
+  resources: "Ressources",
   users: "Utilisateurs",
 };
 
