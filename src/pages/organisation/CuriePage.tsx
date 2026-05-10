@@ -15,6 +15,7 @@ const CuriePage = () => (
       { label: "Curie diocésaine" },
     ]}
   >
+    <HeroBanner image={img} alt="Curie diocésaine" />
     <div className="space-y-12">
       {curieDiocesaine.map((sec) => (
         <section key={sec.title}>
