@@ -90,6 +90,7 @@ const AdminPage = () => {
       case "media": return <MediaAdmin />;
       case "live": return <LiveAdmin />;
       case "paroisses": return <ParoissesAdmin />;
+      case "resources": return <ResourcesAdmin />;
       case "users": return isAdmin ? <UsersAdmin /> : null;
     }
   };
