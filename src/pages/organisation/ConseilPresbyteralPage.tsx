@@ -2,6 +2,8 @@ import SectionPage from "@/components/SectionPage";
 import { conseilPresbyteral } from "@/data/diocese";
 import { useMemo, useState } from "react";
 import { Search, Crown } from "lucide-react";
+import { HeroBanner } from "@/components/services/ServiceBlocks";
+import img from "@/assets/organisation/conseil-presbyteral.png";
 
 const ConseilPresbyteralPage = () => {
   const [q, setQ] = useState("");
