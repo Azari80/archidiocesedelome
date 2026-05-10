@@ -100,34 +100,36 @@ const ParoissesPage = () => {
 
       {/* Filters */}
       <section className="px-4 py-6 border-b border-border bg-ivory">
-        <div className="max-w-5xl mx-auto flex flex-wrap gap-2 justify-center">
-          <button
-            onClick={() => setActiveDoyenne(null)}
-            className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition-colors ${
-              !activeDoyenne ? "gold-gradient text-navy-dark" : "bg-card border border-border text-muted-foreground hover:bg-gold/10"
-            }`}
-          >
-            Tous les doyennés
-          </button>
-          {doyenneNames.map((d) => (
-            <button
-              key={d}
-              onClick={() => setActiveDoyenne(d)}
-              className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition-colors ${
-                activeDoyenne === d ? "gold-gradient text-navy-dark" : "bg-card border border-border text-muted-foreground hover:bg-gold/10"
-              }`}
+        <div className="max-w-[520px] mx-auto">
+          <label htmlFor="doyenne-select" className="block text-xs font-semibold tracking-[0.18em] uppercase text-muted-foreground mb-2 text-center">
+            Choisir un doyenné
+          </label>
+          <div className="relative">
+            <select
+              id="doyenne-select"
+              value={activeDoyenne ?? ""}
+              onChange={(e) => setActiveDoyenne(e.target.value || null)}
+              className="w-full appearance-none pl-5 pr-12 py-3.5 rounded-xl bg-card border border-gold/30 text-foreground text-sm font-medium shadow-sm hover:border-gold/60 focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold transition-colors cursor-pointer"
             >
-              {d}
-            </button>
-          ))}
+              <option value="">Tous les doyennés</option>
+              {doyenneNames.map((d) => (
+                <option key={d} value={d}>{d}</option>
+              ))}
+            </select>
+            <ChevronRight className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gold-dark rotate-90 pointer-events-none" />
+          </div>
         </div>
       </section>
 
       {/* List */}
       <section className="py-12 md:py-16 px-4 bg-ivory">
         <div className="max-w-6xl mx-auto">
-          <p className="text-muted-foreground text-sm mb-6">
-            {loading ? "Chargement…" : `${filtered.length} paroisse${filtered.length > 1 ? "s" : ""} ${activeDoyenne ? `dans ${activeDoyenne}` : ""}`}
+          <p className="text-muted-foreground text-sm mb-6 text-center">
+            {loading
+              ? "Chargement…"
+              : activeDoyenne
+              ? `${filtered.length} paroisse${filtered.length > 1 ? "s" : ""} dans ce doyenné`
+              : `${filtered.length} paroisses`}
           </p>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
