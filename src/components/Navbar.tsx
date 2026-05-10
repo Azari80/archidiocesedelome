@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ChevronDown, ChevronRight, Search, Facebook, Youtube, Instagram, Mail, Phone, Heart } from "lucide-react";
 import armoiries from "@/assets/armoiries-gaglo.jpg";
 import SearchDialog from "@/components/SearchDialog";
+import MegaMenuArchidiocese from "@/components/MegaMenuArchidiocese";
 
 type SubItem = { label: string; href: string; children?: SubItem[] };
 type MenuItem = { label: string; href: string; children?: SubItem[]; highlight?: boolean };
