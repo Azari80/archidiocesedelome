@@ -1,6 +1,8 @@
 import SectionPage from "@/components/SectionPage";
 import { curieDiocesaine } from "@/data/diocese";
 import { User } from "lucide-react";
+import { HeroBanner } from "@/components/services/ServiceBlocks";
+import img from "@/assets/organisation/curie.png";
 
 const CuriePage = () => (
   <SectionPage
