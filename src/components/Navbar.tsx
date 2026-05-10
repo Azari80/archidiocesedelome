@@ -176,7 +176,8 @@ const Navbar = () => {
                   {hasChildren && openSub === item.label && (
                     item.label === "Archidiocèse" ? (
                       <div
-                        className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-screen max-w-[1100px] z-[110] animate-fade-in px-4"
+                        className="fixed left-1/2 -translate-x-1/2 top-[7rem] lg:top-[7.25rem] z-[110] animate-fade-in px-6"
+                        style={{ width: "min(1280px, calc(100vw - 48px))" }}
                         onMouseEnter={() => openSubMenu(item.label)}
                         onMouseLeave={scheduleCloseSub}
                       >
