@@ -40,7 +40,7 @@ const OrganisationPage = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <section className="relative pt-24 md:pt-28 pb-12 md:pb-16 px-4 bg-navy-dark text-primary-foreground">
+      <section className="relative pt-32 md:pt-36 pb-12 md:pb-16 px-4 bg-navy-dark text-primary-foreground">
         <div className="absolute top-0 left-0 right-0 h-1 gold-gradient opacity-80" />
         <div className="max-w-5xl mx-auto text-center">
           <div className="w-16 h-0.5 gold-gradient mx-auto mb-6" />

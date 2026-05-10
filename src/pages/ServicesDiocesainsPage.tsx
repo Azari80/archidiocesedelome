@@ -20,7 +20,7 @@ const ServicesDiocesainsPage = () => {
       <Navbar />
 
       {/* Hero */}
-      <section className="relative pt-24 md:pt-28 pb-14 md:pb-20 px-4 bg-navy-dark text-primary-foreground overflow-hidden">
+      <section className="relative pt-32 md:pt-36 pb-14 md:pb-20 px-4 bg-navy-dark text-primary-foreground overflow-hidden">
         <div
           className="absolute inset-0 opacity-[0.05] pointer-events-none"
           style={{ backgroundImage: "radial-gradient(circle at 20% 20%, white 1px, transparent 1px)", backgroundSize: "26px 26px" }}
