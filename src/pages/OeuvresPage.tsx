@@ -2,6 +2,8 @@ import SectionPage from "@/components/SectionPage";
 import { oeuvresData } from "@/data/diocese";
 import { useMemo, useState } from "react";
 import { Search, ChevronDown } from "lucide-react";
+import { HeroBanner } from "@/components/services/ServiceBlocks";
+import oeuvresBanner from "@/assets/organisation/oeuvres.png";
 
 const OeuvresPage = () => {
   const [q, setQ] = useState("");
@@ -25,6 +27,8 @@ const OeuvresPage = () => {
         { label: "Œuvres, Aumôneries & Institutions" },
       ]}
     >
+      <HeroBanner image={oeuvresBanner} alt="Œuvres, Aumôneries & Institutions de l'Archidiocèse de Lomé" />
+
       <div className="mb-6 relative max-w-md">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
         <input
