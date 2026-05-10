@@ -15,6 +15,7 @@ const OfficeLiturgiePage = () => (
       { label: "Office de la Liturgie" },
     ]}
   >
+    <HeroBanner image={img} alt="Office de la Liturgie" />
     <section className="mb-12">
       <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground mb-2">Membres</h2>
       <div className="w-12 h-0.5 gold-gradient mb-6" />
