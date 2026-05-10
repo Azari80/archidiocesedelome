@@ -1,6 +1,8 @@
 import SectionPage from "@/components/SectionPage";
 import { cdae } from "@/data/diocese";
 import { User, Crown, Wallet, MapPin } from "lucide-react";
+import { HeroBanner } from "@/components/services/ServiceBlocks";
+import img from "@/assets/organisation/cdae.png";
 
 const CdaePage = () => (
   <SectionPage
