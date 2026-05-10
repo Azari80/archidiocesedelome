@@ -124,8 +124,12 @@ const ParoissesPage = () => {
       {/* List */}
       <section className="py-12 md:py-16 px-4 bg-ivory">
         <div className="max-w-6xl mx-auto">
-          <p className="text-muted-foreground text-sm mb-6">
-            {loading ? "Chargement…" : `${filtered.length} paroisse${filtered.length > 1 ? "s" : ""} ${activeDoyenne ? `dans ${activeDoyenne}` : ""}`}
+          <p className="text-muted-foreground text-sm mb-6 text-center">
+            {loading
+              ? "Chargement…"
+              : activeDoyenne
+              ? `${filtered.length} paroisse${filtered.length > 1 ? "s" : ""} dans ce doyenné`
+              : `${filtered.length} paroisses`}
           </p>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
