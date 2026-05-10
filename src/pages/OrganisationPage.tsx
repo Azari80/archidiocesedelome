@@ -3,10 +3,10 @@ import Footer from "@/components/Footer";
 import BackButton from "@/components/BackButton";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import imgCurie from "@/assets/gallery-mass.jpg";
-import imgConseil from "@/assets/gallery-choir.jpg";
+import imgCurie from "@/assets/organisation/curie.png";
+import imgConseil from "@/assets/organisation/conseil-presbyteral.png";
 import imgLiturgie from "@/assets/gallery-interior.jpg";
-import imgCdae from "@/assets/gallery-cathedral.jpg";
+import imgCdae from "@/assets/organisation/cdae.png";
 
 const organes = [
   {
