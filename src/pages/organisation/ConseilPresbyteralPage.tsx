@@ -2,6 +2,8 @@ import SectionPage from "@/components/SectionPage";
 import { conseilPresbyteral } from "@/data/diocese";
 import { useMemo, useState } from "react";
 import { Search, Crown } from "lucide-react";
+import { HeroBanner } from "@/components/services/ServiceBlocks";
+import img from "@/assets/organisation/conseil-presbyteral.png";
 
 const ConseilPresbyteralPage = () => {
   const [q, setQ] = useState("");
@@ -24,6 +26,7 @@ const ConseilPresbyteralPage = () => {
         { label: "Conseil presbytéral" },
       ]}
     >
+      <HeroBanner image={img} alt="Conseil presbytéral" />
       {/* Président */}
       <section className="mb-10 rounded-2xl bg-card border border-gold-light/40 p-6 md:p-8 shadow-sm relative overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-1 gold-gradient" />

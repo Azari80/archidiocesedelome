@@ -1,6 +1,8 @@
 import SectionPage from "@/components/SectionPage";
 import { cdae } from "@/data/diocese";
 import { User, Crown, Wallet, MapPin } from "lucide-react";
+import { HeroBanner } from "@/components/services/ServiceBlocks";
+import img from "@/assets/organisation/cdae.png";
 
 const CdaePage = () => (
   <SectionPage
@@ -13,6 +15,7 @@ const CdaePage = () => (
       { label: "CDAE" },
     ]}
   >
+    <HeroBanner image={img} alt="Conseil Diocésain pour les Affaires Économiques" />
     {/* Président */}
     <section className="mb-10 rounded-2xl bg-card border border-gold-light/40 p-6 md:p-8 shadow-sm relative overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-1 gold-gradient" />

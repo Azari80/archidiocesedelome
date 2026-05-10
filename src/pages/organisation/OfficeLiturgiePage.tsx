@@ -1,6 +1,8 @@
 import SectionPage from "@/components/SectionPage";
 import { officeLiturgie } from "@/data/diocese";
 import { User, Church, MapPin } from "lucide-react";
+import { HeroBanner } from "@/components/services/ServiceBlocks";
+import img from "@/assets/services/liturgie.jpg";
 
 const OfficeLiturgiePage = () => (
   <SectionPage
@@ -13,6 +15,7 @@ const OfficeLiturgiePage = () => (
       { label: "Office de la Liturgie" },
     ]}
   >
+    <HeroBanner image={img} alt="Office de la Liturgie" />
     <section className="mb-12">
       <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground mb-2">Membres</h2>
       <div className="w-12 h-0.5 gold-gradient mb-6" />
