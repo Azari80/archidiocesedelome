@@ -66,8 +66,9 @@ export const LiveAdmin = () => {
   };
 
   const remove = async (id: string) => {
-    if (!confirm("Supprimer cette diffusion ?")) return;
-    await supabase.from("live_streams").delete().eq("id", id);
+    const { error } = await supabase.from("live_streams").delete().eq("id", id);
+    if (error) return toast({ title: "Erreur de suppression", description: error.message, variant: "destructive" });
+    toast({ title: "Diffusion supprimée" });
     load();
   };
 
