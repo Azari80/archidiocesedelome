@@ -114,12 +114,11 @@ export const officeLiturgie = {
   description:
     "L'Office de la Liturgie veille à la dignité, à la beauté et à la fidélité des célébrations liturgiques dans tout l'Archidiocèse, et accompagne la formation des acteurs liturgiques.",
   members: [
-    { name: "R.P. René TETEGAN-BENISSAN", role: "Cérémoniaire" },
+    { name: "R.P. René TETEGAN-BENISSAN", role: "Secrétaire du Conseil Diocésain pour la Liturgie et les Sacrements — Cérémoniaire" },
     { name: "R.P. Alex-Eugène DOMINGO", role: "Cérémoniaire Adjoint" },
     { name: "R.P. Nestor BADJOGOU", role: "Cérémoniaire Adjoint" },
     { name: "R.P. Jean-Marie BOTOKOUNA", role: "Cérémoniaire Adjoint" },
     { name: "R.P. Stephen Maria SOSOE", role: "Responsable des Traductions bibliques et liturgiques" },
-    { name: "R.P. René TETEGAN", role: "Secrétaire du Conseil Diocésain pour la Liturgie et les Sacrements" },
   ],
   sacristie: {
     title: "Sacristie de la Cathédrale Sacré-Cœur",
