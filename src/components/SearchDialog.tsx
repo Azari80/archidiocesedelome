@@ -1,9 +1,20 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, X, FileText, Newspaper, ArrowRight } from "lucide-react";
+import { Search, X, FileText, Newspaper, ArrowRight, User, Church } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import {
+  curieDiocesaine,
+  conseilPresbyteral,
+  officeLiturgie,
+  cdae,
+  servicesData,
+  oeuvresData,
+} from "@/data/diocese";
+import { doyennes } from "@/data/paroisses";
 
 type StaticEntry = { label: string; href: string; section: string };
+type PersonEntry = { name: string; role: string; href: string; section: string };
+type ParoisseEntry = { nom: string; cure: string; doyenne: string; href: string };
 
 const STATIC_PAGES: StaticEntry[] = [
   { label: "Accueil", href: "/", section: "Site" },
@@ -36,6 +47,72 @@ const STATIC_PAGES: StaticEntry[] = [
   { label: "Contact", href: "/contact", section: "Site" },
 ];
 
+// Build people index from diocese data
+const PEOPLE: PersonEntry[] = (() => {
+  const list: PersonEntry[] = [];
+  curieDiocesaine.forEach((s) =>
+    (s.members ?? []).forEach((m) =>
+      list.push({ name: m.name, role: m.role, href: "/organisation/curie", section: "Curie" }),
+    ),
+  );
+  list.push({
+    name: conseilPresbyteral.president.name,
+    role: conseilPresbyteral.president.role,
+    href: "/organisation/conseil-presbyteral",
+    section: "Conseil presbytéral",
+  });
+  conseilPresbyteral.members.forEach((m) =>
+    list.push({ name: m.name, role: m.role, href: "/organisation/conseil-presbyteral", section: "Conseil presbytéral" }),
+  );
+  officeLiturgie.members.forEach((m) =>
+    list.push({ name: m.name, role: m.role, href: "/organisation/office-liturgie", section: "Office Liturgie" }),
+  );
+  list.push({ name: cdae.president.name, role: cdae.president.role, href: "/organisation/cdae", section: "CDAE" });
+  cdae.members.forEach((m) =>
+    list.push({ name: m.name, role: m.role, href: "/organisation/cdae", section: "CDAE" }),
+  );
+  cdae.economat.members.forEach((m) =>
+    list.push({ name: m.name, role: m.role, href: "/organisation/cdae", section: "Économat" }),
+  );
+
+  const svcMap: Record<string, string> = {
+    administratifs: "/services/administratifs",
+    communications: "/services/communications",
+    droit: "/services/droit",
+    catechese: "/services/catechese",
+    sante: "/services/sante",
+    caritas: "/services/ocdi",
+  };
+  Object.entries(servicesData).forEach(([key, svc]: [string, any]) => {
+    const href = svcMap[key] ?? "/archidiocese/services";
+    (svc.members ?? []).forEach((m: any) =>
+      list.push({ name: m.name, role: m.role, href, section: svc.title }),
+    );
+    (svc.sections ?? []).forEach((sec: any) =>
+      (sec.members ?? []).forEach((m: any) =>
+        list.push({ name: m.name, role: m.role, href: "/archidiocese/services", section: sec.title }),
+      ),
+    );
+  });
+
+  // dedupe by name+role+href
+  const seen = new Set<string>();
+  return list.filter((p) => {
+    const k = `${p.name}|${p.role}|${p.href}`;
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+})();
+
+const OEUVRES_ITEMS: StaticEntry[] = oeuvresData.flatMap((g) =>
+  g.items.map((it) => ({ label: it, href: "/oeuvres-aumoneries-institutions", section: g.category })),
+);
+
+const PAROISSES: ParoisseEntry[] = doyennes.flatMap((d) =>
+  d.paroisses.map((p) => ({ nom: p.nom, cure: p.cure, doyenne: d.nom, href: "/paroisses" })),
+);
+
 const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v: boolean) => void }) => {
   const [q, setQ] = useState("");
   const [articles, setArticles] = useState<{ title: string; slug: string; excerpt: string | null }[]>([]);
@@ -47,7 +124,7 @@ const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
       .select("title,slug,excerpt")
       .eq("status", "published")
       .order("published_at", { ascending: false })
-      .limit(50)
+      .limit(100)
       .then(({ data }) => setArticles(data ?? []));
   }, [open]);
 
@@ -67,10 +144,22 @@ const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
     s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
   const results = useMemo(() => {
-    if (!q.trim()) return { pages: STATIC_PAGES.slice(0, 8), arts: articles.slice(0, 4) };
+    if (!q.trim())
+      return {
+        pages: STATIC_PAGES.slice(0, 8),
+        people: [] as PersonEntry[],
+        paroisses: [] as ParoisseEntry[],
+        oeuvres: [] as StaticEntry[],
+        arts: articles.slice(0, 4),
+      };
     const nq = norm(q);
     return {
-      pages: STATIC_PAGES.filter((p) => norm(p.label).includes(nq) || norm(p.section).includes(nq)).slice(0, 10),
+      pages: STATIC_PAGES.filter((p) => norm(p.label).includes(nq) || norm(p.section).includes(nq)).slice(0, 8),
+      people: PEOPLE.filter((p) => norm(p.name).includes(nq) || norm(p.role).includes(nq)).slice(0, 10),
+      paroisses: PAROISSES.filter(
+        (p) => norm(p.nom).includes(nq) || norm(p.cure).includes(nq) || norm(p.doyenne).includes(nq),
+      ).slice(0, 10),
+      oeuvres: OEUVRES_ITEMS.filter((o) => norm(o.label).includes(nq)).slice(0, 8),
       arts: articles
         .filter((a) => norm(a.title).includes(nq) || norm(a.excerpt ?? "").includes(nq))
         .slice(0, 6),
@@ -78,6 +167,13 @@ const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
   }, [q, articles]);
 
   if (!open) return null;
+
+  const totalCount =
+    results.pages.length +
+    results.people.length +
+    results.paroisses.length +
+    results.oeuvres.length +
+    results.arts.length;
 
   return (
     <div className="fixed inset-0 z-[60] flex items-start justify-center pt-20 md:pt-28 px-4 animate-fade-in" role="dialog" aria-modal>
@@ -89,7 +185,7 @@ const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
             autoFocus
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Rechercher une page, un service, une actualité…"
+            placeholder="Rechercher un nom, une paroisse, un service, une actualité…"
             className="flex-1 bg-transparent outline-none text-foreground placeholder:text-muted-foreground text-base"
           />
           <button onClick={() => onOpenChange(false)} className="text-muted-foreground hover:text-foreground" aria-label="Fermer">
@@ -103,7 +199,7 @@ const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground mb-2">Pages</p>
               <ul className="space-y-0.5">
                 {results.pages.map((p) => (
-                  <li key={p.href}>
+                  <li key={p.href + p.label}>
                     <Link
                       to={p.href}
                       onClick={() => onOpenChange(false)}
@@ -115,6 +211,75 @@ const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
                         <span className="text-[10px] text-muted-foreground uppercase tracking-wider hidden sm:inline">{p.section}</span>
                       </span>
                       <ArrowRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-gold-dark transition" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {results.people.length > 0 && (
+            <div className="px-3 py-2 border-t border-gold-light/20">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground mb-2">Personnes</p>
+              <ul className="space-y-0.5">
+                {results.people.map((p, i) => (
+                  <li key={`${p.name}-${i}`}>
+                    <Link
+                      to={p.href}
+                      onClick={() => onOpenChange(false)}
+                      className="flex items-start gap-2.5 px-3 py-2.5 rounded-lg hover:bg-gold/10"
+                    >
+                      <User className="w-4 h-4 text-gold-dark shrink-0 mt-0.5" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm text-foreground font-medium truncate">{p.name}</span>
+                        <span className="block text-xs text-muted-foreground truncate">{p.role}</span>
+                      </span>
+                      <span className="text-[10px] text-muted-foreground uppercase tracking-wider hidden sm:inline whitespace-nowrap">{p.section}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {results.paroisses.length > 0 && (
+            <div className="px-3 py-2 border-t border-gold-light/20">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground mb-2">Paroisses</p>
+              <ul className="space-y-0.5">
+                {results.paroisses.map((p, i) => (
+                  <li key={`${p.nom}-${i}`}>
+                    <Link
+                      to={p.href}
+                      onClick={() => onOpenChange(false)}
+                      className="flex items-start gap-2.5 px-3 py-2.5 rounded-lg hover:bg-gold/10"
+                    >
+                      <Church className="w-4 h-4 text-gold-dark shrink-0 mt-0.5" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm text-foreground font-medium truncate">{p.nom}</span>
+                        <span className="block text-xs text-muted-foreground truncate">{p.cure}</span>
+                      </span>
+                      <span className="text-[10px] text-muted-foreground uppercase tracking-wider hidden sm:inline whitespace-nowrap">{p.doyenne.replace(/^[IVX]+\.\s*/, "")}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {results.oeuvres.length > 0 && (
+            <div className="px-3 py-2 border-t border-gold-light/20">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground mb-2">Œuvres & Aumôneries</p>
+              <ul className="space-y-0.5">
+                {results.oeuvres.map((o, i) => (
+                  <li key={`${o.label}-${i}`}>
+                    <Link
+                      to={o.href}
+                      onClick={() => onOpenChange(false)}
+                      className="flex items-start gap-2.5 px-3 py-2.5 rounded-lg hover:bg-gold/10"
+                    >
+                      <FileText className="w-4 h-4 text-gold-dark shrink-0 mt-0.5" />
+                      <span className="min-w-0 flex-1 text-sm text-foreground">{o.label}</span>
+                      <span className="text-[10px] text-muted-foreground uppercase tracking-wider hidden sm:inline whitespace-nowrap">{o.section}</span>
                     </Link>
                   </li>
                 ))}
@@ -142,7 +307,7 @@ const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
             </div>
           )}
 
-          {results.pages.length === 0 && results.arts.length === 0 && (
+          {q.trim() && totalCount === 0 && (
             <p className="text-center text-sm text-muted-foreground py-10">Aucun résultat pour « {q} ».</p>
           )}
         </div>
