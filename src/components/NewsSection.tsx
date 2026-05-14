@@ -43,7 +43,7 @@ const NewsSection = () => {
                 </p>
                 <Link
                   to={`/actualites/${item.slug}`}
-                  className="inline-flex items-center gap-1 text-sm font-medium text-gold-dark hover:text-gold transition-colors"
+                  className="self-start inline-flex items-center gap-1 text-sm font-medium text-navy-dark border border-gold-light/40 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 rounded-lg px-4 py-2 [background:linear-gradient(135deg,hsl(var(--gold))_0%,hsl(var(--gold-light))_50%,hsl(var(--gold))_100%)]"
                 >
                   Lire <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
