@@ -9,7 +9,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm hover:shadow-md",
+        default:
+          "text-navy-dark border border-gold-light/40 shadow-md hover:shadow-lg hover:-translate-y-0.5 [background:linear-gradient(135deg,hsl(var(--gold))_0%,hsl(var(--gold-light))_50%,hsl(var(--gold))_100%)]",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-sm",
         outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground shadow-sm",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80 shadow-sm",
