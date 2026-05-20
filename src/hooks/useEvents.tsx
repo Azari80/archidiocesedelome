@@ -26,12 +26,12 @@ const fallbackEvents: AppEvent[] = [
     description:
       "Célébration de la Messe chrismale avec le presbyterium diocésain, les consacrés et les fidèles de l'Archidiocèse.",
     location: "Cathédrale du Sacré-Cœur de Lomé",
-    startDate: new Date("2024-03-31T10:00:00Z"),
+    startDate: new Date("2026-03-31T10:00:00Z"),
     eventType: "Liturgie",
     date: "31",
     month: "Mar",
     time: "10h00",
-    fullDate: "31 mars 2024",
+    fullDate: "31 mars 2026",
   },
   {
     id: "fb-2",
@@ -39,12 +39,12 @@ const fallbackEvents: AppEvent[] = [
     description:
       "Prise de possession canonique de Son Excellence Mgr Isaac Jogues Kodjo Agbéménya Gaglo comme Archevêque métropolitain de Lomé.",
     location: "Cathédrale du Sacré-Cœur de Lomé",
-    startDate: new Date("2024-05-30T09:00:00Z"),
+    startDate: new Date("2026-05-30T09:00:00Z"),
     eventType: "Événement majeur",
     date: "30",
     month: "Mai",
     time: "9h00",
-    fullDate: "30 mai 2024",
+    fullDate: "30 mai 2026",
   },
   {
     id: "fb-3",
@@ -52,13 +52,13 @@ const fallbackEvents: AppEvent[] = [
     description:
       "Rassemblement national des jeunes autour du thème : « Prenez courage. Moi, j'ai vaincu le monde » (Jn 16, 33).",
     location: "Archidiocèse de Lomé",
-    startDate: new Date("2024-07-30T08:00:00Z"),
-    endDate: new Date("2024-08-02T20:00:00Z"),
+    startDate: new Date("2026-07-30T08:00:00Z"),
+    endDate: new Date("2026-08-02T20:00:00Z"),
     eventType: "Rassemblement",
     date: "30",
     month: "Juil",
-    time: "Du 30 juillet au 2 août 2024",
-    fullDate: "30 juillet — 2 août 2024",
+    time: "Du 30 juillet au 2 août 2026",
+    fullDate: "30 juillet — 2 août 2026",
   },
 ];
 

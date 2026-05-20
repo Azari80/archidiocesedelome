@@ -1,5 +1,5 @@
 // Données paroisses structurées par doyenné.
-// Source : Décret de nominations N°340/2024/IJKAG (Archidiocèse de Lomé).
+// Source : Décret de nominations N°340/2026/IJKAG (Archidiocèse de Lomé).
 // Les horaires de messe sont des horaires types ; ils seront affinés par chaque paroisse.
 
 export type MasseSchedule = { jour: string; heures: string[] };

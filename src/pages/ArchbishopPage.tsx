@@ -18,8 +18,8 @@ const timelineItems = [
   { year: "1958", text: "Naissance le 7 octobre 1958" },
   { year: "1985", text: "Ordination sacerdotale le 9 août 1985" },
   { year: "2007", text: "Nommé Évêque du diocèse d'Aného" },
-  { year: "2024", text: "Administrateur apostolique de l'Archidiocèse de Lomé" },
-  { year: "2024", text: "Archevêque métropolitain de Lomé" },
+  { year: "2025", text: "Administrateur apostolique de l'Archidiocèse de Lomé" },
+  { year: "2026", text: "Archevêque métropolitain de Lomé" },
 ];
 
 const galleryImages = [
@@ -100,7 +100,7 @@ const ArchbishopPage = () => {
                 <span className="gold-text">Mgr Isaac Jogues Kodjo Agbéménya Gaglo</span>
               </h1>
               <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-6">
-                Archevêque métropolitain de Lomé depuis le 10 avril 2024, nommé par le Saint-Siège.
+                Archevêque métropolitain de Lomé depuis le 10 avril 2026, nommé par le Saint-Siège.
               </p>
               
             </div>
@@ -271,7 +271,7 @@ const ArchbishopPage = () => {
         <div className="max-w-6xl mx-auto text-center space-y-2">
           <p className="text-primary-foreground/60 text-sm">Site officiel de l'Archidiocèse de Lomé</p>
           <p className="text-primary-foreground/40 text-xs">
-            © 2024 Archidiocèse de Lomé — Conçu avec soin par{" "}
+            © 2026 Archidiocèse de Lomé — Conçu avec soin par{" "}
             <span className="gold-text font-semibold">WEBGENY</span>
           </p>
         </div>

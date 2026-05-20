@@ -14,7 +14,7 @@ const biographyItems = [
   { year: "1985", text: "Ordonné prêtre le 9 août 1985" },
   { year: "2007", text: "Évêque d'Aného depuis 2007" },
   { year: "2024", text: "Administrateur apostolique de Lomé" },
-  { year: "2024", text: "Archevêque de Lomé" },
+  { year: "2026", text: "Archevêque de Lomé" },
 ];
 
 const galleryImages = [
@@ -97,12 +97,12 @@ const AnnouncePage = () => {
           </h1>
 
           <p className="text-primary-foreground/70 text-sm md:text-base mb-4 animate-fade-up-delay">
-            Annonce officielle du Saint-Siège — 10 avril 2024
+            Annonce officielle du Saint-Siège — 10 avril 2026
           </p>
 
           <div className="flex items-center gap-2 text-primary-foreground/50 text-sm animate-fade-up-delay-2">
             <Calendar className="w-4 h-4" />
-            <span>10 avril 2024</span>
+            <span>10 avril 2026</span>
           </div>
         </div>
       </section>
@@ -122,7 +122,7 @@ const AnnouncePage = () => {
 
             <div className="space-y-6 text-foreground/85 leading-relaxed text-base md:text-lg font-light text-center md:text-left">
               <p>
-                Le 10 avril 2024, le Saint-Siège a annoncé la nomination de Son Excellence{" "}
+                Le 10 avril 2026, le Saint-Siège a annoncé la nomination de Son Excellence{" "}
                 <strong className="text-foreground font-semibold">
                   Mgr Isaac Jogues Kodjo Agbéménya Gaglo
                 </strong>{" "}
@@ -245,7 +245,7 @@ const AnnouncePage = () => {
         <div className="max-w-6xl mx-auto text-center space-y-2">
           <p className="text-primary-foreground/60 text-sm">Site officiel de l'Archidiocèse de Lomé</p>
           <p className="text-primary-foreground/40 text-xs">
-            © 2024 Archidiocèse de Lomé — Conçu avec soin par{" "}
+            © 2026 Archidiocèse de Lomé — Conçu avec soin par{" "}
             <span className="gold-text font-semibold">WEBGENY</span>
           </p>
         </div>
