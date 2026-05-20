@@ -102,7 +102,7 @@ const AnnouncePage = () => {
 
           <div className="flex items-center gap-2 text-primary-foreground/50 text-sm animate-fade-up-delay-2">
             <Calendar className="w-4 h-4" />
-            <span>10 avril 2026</span>
+            <span>10 avril 2024</span>
           </div>
         </div>
       </section>
