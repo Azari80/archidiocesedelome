@@ -31,16 +31,16 @@ export type Article = {
 
 export const articles: Article[] = [
   {
-    slug: "prise-de-possession-canonique-2026",
+    slug: "prise-de-possession-canonique-2024",
     image: slidePrise,
     badge: "Événement majeur",
     category: "Événement",
     title: "Prise de possession canonique de Mgr Isaac Jogues Gaglo",
     excerpt:
-      "Le 30 mai 2026, l'Église-Famille de Dieu à Lomé accueillera son nouveau Pasteur en la Cathédrale Sacré-Cœur.",
-    date: "30 mai 2026",
-    meta: "30 mai 2026 — 9h · Cathédrale Sacré-Cœur de Lomé",
-    countdownTo: "2026-05-30T09:00:00+00:00",
+      "Le 30 mai 2024, l'Église-Famille de Dieu à Lomé accueillera son nouveau Pasteur en la Cathédrale Sacré-Cœur.",
+    date: "30 mai 2024",
+    meta: "30 mai 2024 — 9h · Cathédrale Sacré-Cœur de Lomé",
+    countdownTo: "2024-05-30T09:00:00+00:00",
     cta: "Voir les détails",
     hideSlideOverlay: true,
     slideObjectFit: "contain",
