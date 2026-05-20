@@ -1,5 +1,5 @@
 // Données structurées de l'organisation et des services de l'Archidiocèse de Lomé.
-// Source : Décret de nominations N°340/2025/IJKAG signé par
+// Source : Décret de nominations N°340/2024/IJKAG signé par
 // S. Exc. Mgr Isaac-Jogues Kodjo Agbemenya GAGLO,
 // Administrateur Apostolique de Lomé.
 
