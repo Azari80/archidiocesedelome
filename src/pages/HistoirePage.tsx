@@ -8,7 +8,7 @@ const milestones = [
   { year: "1914", text: "Érection du Vicariat Apostolique du Togo, marquant l'organisation officielle de l'Église catholique au Togo." },
   { year: "1955", text: "Création du diocèse de Lomé, étape majeure dans la structuration ecclésiale du pays." },
   { year: "1969", text: "Élévation du diocèse de Lomé au rang d'Archidiocèse métropolitain." },
-  { year: "2026", text: "Nomination de Mgr Isaac Jogues Kodjo Agbéménya Gaglo comme Archevêque métropolitain de Lomé." },
+  { year: "2024", text: "Nomination de Mgr Isaac Jogues Kodjo Agbéménya Gaglo comme Archevêque métropolitain de Lomé." },
 ];
 
 const HistoirePage = () => {
