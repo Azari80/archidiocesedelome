@@ -122,7 +122,7 @@ const AnnouncePage = () => {
 
             <div className="space-y-6 text-foreground/85 leading-relaxed text-base md:text-lg font-light text-center md:text-left">
               <p>
-                Le 10 avril 2026, le Saint-Siège a annoncé la nomination de Son Excellence{" "}
+                Le 10 avril 2024, le Saint-Siège a annoncé la nomination de Son Excellence{" "}
                 <strong className="text-foreground font-semibold">
                   Mgr Isaac Jogues Kodjo Agbéménya Gaglo
                 </strong>{" "}
