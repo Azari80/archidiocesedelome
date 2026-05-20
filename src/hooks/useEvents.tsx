@@ -39,7 +39,7 @@ const fallbackEvents: AppEvent[] = [
     description:
       "Prise de possession canonique de Son Excellence Mgr Isaac Jogues Kodjo Agbéménya Gaglo comme Archevêque métropolitain de Lomé.",
     location: "Cathédrale du Sacré-Cœur de Lomé",
-    startDate: new Date("2026-05-30T09:00:00Z"),
+    startDate: new Date("2024-05-30T09:00:00Z"),
     eventType: "Événement majeur",
     date: "30",
     month: "Mai",
