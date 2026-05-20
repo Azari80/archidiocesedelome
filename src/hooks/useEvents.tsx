@@ -52,8 +52,8 @@ const fallbackEvents: AppEvent[] = [
     description:
       "Rassemblement national des jeunes autour du thème : « Prenez courage. Moi, j'ai vaincu le monde » (Jn 16, 33).",
     location: "Archidiocèse de Lomé",
-    startDate: new Date("2026-07-30T08:00:00Z"),
-    endDate: new Date("2026-08-02T20:00:00Z"),
+    startDate: new Date("2024-07-30T08:00:00Z"),
+    endDate: new Date("2024-08-02T20:00:00Z"),
     eventType: "Rassemblement",
     date: "30",
     month: "Juil",
