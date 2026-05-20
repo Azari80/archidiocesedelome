@@ -57,8 +57,8 @@ const fallbackEvents: AppEvent[] = [
     eventType: "Rassemblement",
     date: "30",
     month: "Juil",
-    time: "Du 30 juillet au 2 août 2026",
-    fullDate: "30 juillet — 2 août 2026",
+    time: "Du 30 juillet au 2 août 2024",
+    fullDate: "30 juillet — 2 août 2024",
   },
 ];
 
