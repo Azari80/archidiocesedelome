@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, Cross, Mail, Newspaper } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import archbishopImg from "@/assets/gaglo-officiel-portrait.png";
 import coatOfArms from "@/assets/coat-of-arms.jpg";
 import galleryCathedral from "@/assets/gallery-cathedral.jpg";
