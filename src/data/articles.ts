@@ -70,14 +70,14 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: "messe-chrismale-2026",
+    slug: "messe-chrismale-2024",
     image: slideChrismale,
     badge: "Liturgie",
     category: "Spiritualité",
-    title: "Messe chrismale — 31 mars 2026",
+    title: "Messe chrismale — 31 mars 2024",
     excerpt:
       "Plus de quatre cents prêtres rassemblés autour de leur pasteur pour la consécration des huiles saintes.",
-    date: "31 mars 2026",
+    date: "31 mars 2024",
     cta: "Voir les photos",
     gallery: [slideChrismale, galleryChoir, galleryMass, galleryInterior],
     body: [
