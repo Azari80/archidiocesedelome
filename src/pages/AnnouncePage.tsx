@@ -97,7 +97,7 @@ const AnnouncePage = () => {
           </h1>
 
           <p className="text-primary-foreground/70 text-sm md:text-base mb-4 animate-fade-up-delay">
-            Annonce officielle du Saint-Siège — 10 avril 2026
+            Annonce officielle du Saint-Siège — 10 avril 2024
           </p>
 
           <div className="flex items-center gap-2 text-primary-foreground/50 text-sm animate-fade-up-delay-2">
