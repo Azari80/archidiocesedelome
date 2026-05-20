@@ -110,7 +110,7 @@ export const articles: Article[] = [
     category: "Archevêque",
     title: "Son Excellence Mgr Isaac Jogues Kodjo Agbéménya Gaglo",
     excerpt: "Archevêque de Lomé — Portrait officiel.",
-    date: "Avril 2026",
+    date: "Avril 2024",
     meta: "Archevêque de Lomé",
     cta: "Découvrir l'archevêque",
     slideObjectFit: "cover",
