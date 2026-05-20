@@ -26,7 +26,7 @@ const fallbackEvents: AppEvent[] = [
     description:
       "Célébration de la Messe chrismale avec le presbyterium diocésain, les consacrés et les fidèles de l'Archidiocèse.",
     location: "Cathédrale du Sacré-Cœur de Lomé",
-    startDate: new Date("2026-03-31T10:00:00Z"),
+    startDate: new Date("2024-03-31T10:00:00Z"),
     eventType: "Liturgie",
     date: "31",
     month: "Mar",
