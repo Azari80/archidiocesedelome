@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, Cross, Mail, Newspaper } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import archbishopImg from "@/assets/gaglo-officiel-portrait.png";
 import coatOfArms from "@/assets/coat-of-arms.jpg";
 import galleryCathedral from "@/assets/gallery-cathedral.jpg";
@@ -18,7 +19,7 @@ const timelineItems = [
   { year: "1958", text: "Naissance le 7 octobre 1958" },
   { year: "1985", text: "Ordination sacerdotale le 9 août 1985" },
   { year: "2007", text: "Nommé Évêque du diocèse d'Aného" },
-  { year: "2025", text: "Administrateur apostolique de l'Archidiocèse de Lomé" },
+  { year: "2024", text: "Administrateur apostolique de l'Archidiocèse de Lomé" },
   { year: "2026", text: "Archevêque métropolitain de Lomé" },
 ];
 
@@ -267,15 +268,7 @@ const ArchbishopPage = () => {
         </div>
       </section>
 
-      <footer className="bg-navy-dark text-primary-foreground py-8 px-4">
-        <div className="max-w-6xl mx-auto text-center space-y-2">
-          <p className="text-primary-foreground/60 text-sm">Site officiel de l'Archidiocèse de Lomé</p>
-          <p className="text-primary-foreground/40 text-xs">
-            © 2026 Archidiocèse de Lomé — Conçu avec soin par{" "}
-            <span className="gold-text font-semibold">WEBGENY</span>
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 };
