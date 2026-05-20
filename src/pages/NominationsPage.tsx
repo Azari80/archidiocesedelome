@@ -4,11 +4,11 @@ import { FileText, ExternalLink, Calendar, Download } from "lucide-react";
 
 const decrees = [
   {
-    year: "2025",
-    ref: "N° 340/25",
-    title: "Décret de nominations 2025",
-    desc: "Nominations, affectations et communications officielles publiées par l'Archidiocèse de Lomé pour l'année 2025.",
-    href: "/documents/decret-nominations-2025.pdf",
+    year: "2024",
+    ref: "N° 340/24",
+    title: "Décret de nominations 2024",
+    desc: "Nominations, affectations et communications officielles publiées par l'Archidiocèse de Lomé pour l'année 2024.",
+    href: "/documents/decret-nominations-2024.pdf",
     download: true,
     available: true,
   },

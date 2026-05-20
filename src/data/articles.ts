@@ -31,16 +31,16 @@ export type Article = {
 
 export const articles: Article[] = [
   {
-    slug: "prise-de-possession-canonique-2026",
+    slug: "prise-de-possession-canonique-2024",
     image: slidePrise,
     badge: "Événement majeur",
     category: "Événement",
     title: "Prise de possession canonique de Mgr Isaac Jogues Gaglo",
     excerpt:
-      "Le 30 mai 2026, l'Église-Famille de Dieu à Lomé accueillera son nouveau Pasteur en la Cathédrale Sacré-Cœur.",
-    date: "30 mai 2026",
-    meta: "30 mai 2026 — 9h · Cathédrale Sacré-Cœur de Lomé",
-    countdownTo: "2026-05-30T09:00:00+00:00",
+      "Le 30 mai 2024, l'Église-Famille de Dieu à Lomé accueillera son nouveau Pasteur en la Cathédrale Sacré-Cœur.",
+    date: "30 mai 2024",
+    meta: "30 mai 2024 — 9h · Cathédrale Sacré-Cœur de Lomé",
+    countdownTo: "2024-05-30T09:00:00+00:00",
     cta: "Voir les détails",
     hideSlideOverlay: true,
     slideObjectFit: "contain",
@@ -48,7 +48,7 @@ export const articles: Article[] = [
     body: [
       "Dans une profonde action de grâce et une grande espérance, l'Église-Famille de Dieu à Lomé se prépare à accueillir son nouveau Pasteur.",
       "La célébration solennelle marquera l'entrée officielle de Mgr Isaac Jogues Kodjo Agbéménya Gaglo dans sa mission au service du Peuple de Dieu.",
-      "Tous les fidèles, prêtres, religieux et religieuses sont invités à se joindre à cette grande action de grâce le 30 mai 2026 à 9h en la Cathédrale Sacré-Cœur de Lomé.",
+      "Tous les fidèles, prêtres, religieux et religieuses sont invités à se joindre à cette grande action de grâce le 30 mai 2024 à 9h en la Cathédrale Sacré-Cœur de Lomé.",
     ],
   },
   {
@@ -59,7 +59,7 @@ export const articles: Article[] = [
     title: "Nomination de l'Archevêque de Lomé",
     excerpt:
       "Le Saint-Siège a annoncé la nomination de Mgr Isaac Jogues Gaglo comme nouvel Archevêque de Lomé.",
-    date: "10 avril 2026",
+    date: "10 avril 2024",
     cta: "Lire l'annonce",
     slideObjectPosition: "center 25%",
     gallery: [slideNomination, galleryCathedral, galleryInterior, galleryMass],
@@ -70,14 +70,14 @@ export const articles: Article[] = [
     ],
   },
   {
-    slug: "messe-chrismale-2026",
+    slug: "messe-chrismale-2024",
     image: slideChrismale,
     badge: "Liturgie",
     category: "Spiritualité",
-    title: "Messe chrismale — 31 mars 2026",
+    title: "Messe chrismale — 31 mars 2024",
     excerpt:
       "Plus de quatre cents prêtres rassemblés autour de leur pasteur pour la consécration des huiles saintes.",
-    date: "31 mars 2026",
+    date: "31 mars 2024",
     cta: "Voir les photos",
     gallery: [slideChrismale, galleryChoir, galleryMass, galleryInterior],
     body: [
@@ -94,7 +94,7 @@ export const articles: Article[] = [
     title: "Bienvenue dans l'Archidiocèse de Lomé",
     excerpt:
       "Au cœur de la vie spirituelle togolaise, l'Archidiocèse de Lomé est un lieu de foi vivante et de mission.",
-    date: "Avril 2026",
+    date: "Avril 2024",
     cta: "Découvrir",
     gallery: [slideCathedral, galleryCathedral, galleryInterior],
     body: [
@@ -110,7 +110,7 @@ export const articles: Article[] = [
     category: "Archevêque",
     title: "Son Excellence Mgr Isaac Jogues Kodjo Agbéménya Gaglo",
     excerpt: "Archevêque de Lomé — Portrait officiel.",
-    date: "Avril 2026",
+    date: "Avril 2024",
     meta: "Archevêque de Lomé",
     cta: "Découvrir l'archevêque",
     slideObjectFit: "cover",
