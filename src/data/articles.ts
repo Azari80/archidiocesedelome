@@ -94,7 +94,7 @@ export const articles: Article[] = [
     title: "Bienvenue dans l'Archidiocèse de Lomé",
     excerpt:
       "Au cœur de la vie spirituelle togolaise, l'Archidiocèse de Lomé est un lieu de foi vivante et de mission.",
-    date: "Avril 2026",
+    date: "Avril 2024",
     cta: "Découvrir",
     gallery: [slideCathedral, galleryCathedral, galleryInterior],
     body: [
