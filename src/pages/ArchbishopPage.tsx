@@ -268,15 +268,7 @@ const ArchbishopPage = () => {
         </div>
       </section>
 
-      <footer className="bg-navy-dark text-primary-foreground py-8 px-4">
-        <div className="max-w-6xl mx-auto text-center space-y-2">
-          <p className="text-primary-foreground/60 text-sm">Site officiel de l'Archidiocèse de Lomé</p>
-          <p className="text-primary-foreground/40 text-xs">
-            © 2026 Archidiocèse de Lomé — Conçu avec soin par{" "}
-            <span className="gold-text font-semibold">WEBGENY</span>
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 };
