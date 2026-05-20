@@ -1,7 +1,6 @@
 import Navbar from "@/components/Navbar";
 import HeroSlider from "@/components/HeroSlider";
 import LiveSection from "@/components/LiveSection";
-import AnnouncementSection from "@/components/AnnouncementSection";
 import WelcomeSection from "@/components/WelcomeSection";
 import NewsSection from "@/components/NewsSection";
 import ChurchTodaySection from "@/components/ChurchTodaySection";
