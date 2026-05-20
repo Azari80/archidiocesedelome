@@ -48,7 +48,7 @@ export const articles: Article[] = [
     body: [
       "Dans une profonde action de grâce et une grande espérance, l'Église-Famille de Dieu à Lomé se prépare à accueillir son nouveau Pasteur.",
       "La célébration solennelle marquera l'entrée officielle de Mgr Isaac Jogues Kodjo Agbéménya Gaglo dans sa mission au service du Peuple de Dieu.",
-      "Tous les fidèles, prêtres, religieux et religieuses sont invités à se joindre à cette grande action de grâce le 30 mai 2026 à 9h en la Cathédrale Sacré-Cœur de Lomé.",
+      "Tous les fidèles, prêtres, religieux et religieuses sont invités à se joindre à cette grande action de grâce le 30 mai 2024 à 9h en la Cathédrale Sacré-Cœur de Lomé.",
     ],
   },
   {
