@@ -21,7 +21,6 @@ const Index = () => {
       />
       <WelcomeSection />
       <LiveSection />
-      <AnnouncementSection />
       <NewsSection />
       <ChurchTodaySection />
       <AgendaSection />
