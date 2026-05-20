@@ -19,7 +19,7 @@ const timelineItems = [
   { year: "1985", text: "Ordination sacerdotale le 9 août 1985" },
   { year: "2007", text: "Nommé Évêque du diocèse d'Aného" },
   { year: "2024", text: "Administrateur apostolique de l'Archidiocèse de Lomé" },
-  { year: "2026", text: "Archevêque métropolitain de Lomé" },
+  { year: "2024", text: "Archevêque métropolitain de Lomé" },
 ];
 
 const galleryImages = [
