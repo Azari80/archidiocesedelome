@@ -14,7 +14,7 @@ const biographyItems = [
   { year: "1985", text: "Ordonné prêtre le 9 août 1985" },
   { year: "2007", text: "Évêque d'Aného depuis 2007" },
   { year: "2024", text: "Administrateur apostolique de Lomé" },
-  { year: "2026", text: "Archevêque de Lomé" },
+  { year: "2024", text: "Archevêque de Lomé" },
 ];
 
 const galleryImages = [
