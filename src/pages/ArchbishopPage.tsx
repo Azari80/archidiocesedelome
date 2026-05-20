@@ -100,7 +100,7 @@ const ArchbishopPage = () => {
                 <span className="gold-text">Mgr Isaac Jogues Kodjo Agbéménya Gaglo</span>
               </h1>
               <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-6">
-                Archevêque métropolitain de Lomé depuis le 10 avril 2026, nommé par le Saint-Siège.
+                Archevêque métropolitain de Lomé depuis le 10 avril 2024, nommé par le Saint-Siège.
               </p>
               
             </div>
