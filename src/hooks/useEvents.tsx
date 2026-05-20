@@ -44,7 +44,7 @@ const fallbackEvents: AppEvent[] = [
     date: "30",
     month: "Mai",
     time: "9h00",
-    fullDate: "30 mai 2026",
+    fullDate: "30 mai 2024",
   },
   {
     id: "fb-3",
