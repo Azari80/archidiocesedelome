@@ -1,7 +1,7 @@
 import SectionPage from "@/components/SectionPage";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useArchbishopPosts, type ArchbishopCategory, type ArchbishopPost } from "@/hooks/useArchbishopPosts";
-import { CalendarDays, BookOpen, Mic, ScrollText, FileText, MessageCircle } from "lucide-react";
+import { CalendarDays, BookOpen, Mic, ScrollText, FileText, MessageCircle, Download, ExternalLink } from "lucide-react";
 import archbishopImg from "@/assets/gaglo-officiel-portrait.png";
 
 const TABS: { key: ArchbishopCategory; label: string; Icon: typeof CalendarDays }[] = [
@@ -12,6 +12,83 @@ const TABS: { key: ArchbishopCategory; label: string; Icon: typeof CalendarDays 
   { key: "publications", label: "Publications", Icon: FileText },
   { key: "messages", label: "Messages pastoraux", Icon: MessageCircle },
 ];
+
+const formatDate = (d?: string | null) =>
+  d ? new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : null;
+
+const PublicationCard = ({ p }: { p: ArchbishopPost }) => (
+  <article className="group relative rounded-2xl bg-card border border-gold-light/30 shadow-[0_4px_24px_-12px_hsl(var(--gold)/0.25)] hover:shadow-[0_8px_32px_-12px_hsl(var(--gold)/0.4)] transition-all overflow-hidden">
+    <div className="absolute top-0 left-0 right-0 h-0.5 gold-gradient opacity-60" />
+    <div className="flex flex-col md:flex-row gap-6 md:gap-8 p-6 md:p-8">
+      {/* Cover — object-contain, full visibility */}
+      <div className="flex-shrink-0 mx-auto md:mx-0">
+        <div className="relative w-44 md:w-52 aspect-[2/3] bg-ivory rounded-lg overflow-hidden shadow-lg ring-1 ring-gold-light/20">
+          {p.cover_image_url ? (
+            <img
+              src={p.cover_image_url}
+              alt={p.title}
+              loading="lazy"
+              className="w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-[1.02]"
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center text-muted-foreground">
+              <BookOpen className="w-12 h-12 opacity-30" />
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Contenu */}
+      <div className="flex-1 min-w-0 text-center md:text-left">
+        {p.display_date && (
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-dark mb-3">
+            {formatDate(p.display_date)}
+          </p>
+        )}
+        <h3 className="font-serif text-xl md:text-2xl font-bold text-foreground mb-3 leading-tight">
+          {p.title}
+        </h3>
+        {p.excerpt && (
+          <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-5 text-justify hyphens-auto">
+            {p.excerpt}
+          </p>
+        )}
+
+        <div className="flex flex-wrap gap-2 md:gap-3 justify-center md:justify-start">
+          {p.content && (
+            <button
+              type="button"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg gold-gradient text-navy-dark font-semibold text-xs md:text-sm hover:opacity-90 transition-opacity"
+              onClick={() => {
+                const w = window.open("", "_blank");
+                if (w) {
+                  w.document.write(`<title>${p.title}</title><div style="max-width:720px;margin:48px auto;padding:0 24px;font-family:Georgia,serif;line-height:1.7;"><h1>${p.title}</h1><div>${(p.content ?? "").replace(/\n/g, "<br/>")}</div></div>`);
+                }
+              }}
+            >
+              <BookOpen className="w-4 h-4" /> Lire un extrait
+            </button>
+          )}
+          {p.cover_image_url && (
+            <a
+              href={p.cover_image_url}
+              download
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border-2 border-gold-dark text-navy-dark font-semibold text-xs md:text-sm hover:bg-gold/10 transition-colors"
+            >
+              <Download className="w-4 h-4" /> Télécharger
+            </a>
+          )}
+          <a
+            href={`#${p.slug}`}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-navy-dark font-semibold text-xs md:text-sm hover:bg-gold/10 transition-colors"
+          >
+            <ExternalLink className="w-4 h-4" /> Voir la publication
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+);
 
 const PostList = ({ category }: { category: ArchbishopCategory }) => {
   const { posts, loading } = useArchbishopPosts(category);
@@ -24,6 +101,14 @@ const PostList = ({ category }: { category: ArchbishopCategory }) => {
       </div>
     );
 
+  if (category === "publications") {
+    return (
+      <div className="grid grid-cols-1 gap-6 md:gap-8">
+        {posts.map((p) => <PublicationCard key={p.id} p={p} />)}
+      </div>
+    );
+  }
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
       {posts.map((p: ArchbishopPost) => (
@@ -34,7 +119,7 @@ const PostList = ({ category }: { category: ArchbishopCategory }) => {
           <div className="p-6">
             {p.display_date && (
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-dark mb-2">
-                {new Date(p.display_date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}
+                {formatDate(p.display_date)}
               </p>
             )}
             <h3 className="font-serif text-lg font-bold text-foreground mb-2">{p.title}</h3>

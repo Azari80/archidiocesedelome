@@ -122,26 +122,27 @@ const Navbar = () => {
 
         <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-16 md:h-[4.5rem] lg:h-20">
           {/* Logo — institutional medallion */}
-          <Link to="/" className="flex items-center gap-3 md:gap-4 group" onClick={() => setOpen(false)}>
+          <Link to="/" className="flex items-center gap-3 md:gap-3.5 group" onClick={() => setOpen(false)}>
             <div className="relative shrink-0">
-              <div className="absolute -inset-[2px] rounded-full gold-gradient opacity-70 group-hover:opacity-100 transition-opacity" />
-              <div className="relative w-11 h-11 md:w-[3.25rem] md:h-[3.25rem] lg:w-[3.75rem] lg:h-[3.75rem] rounded-full bg-ivory ring-1 ring-gold-light/40 shadow-[0_2px_10px_-2px_hsl(var(--gold)/0.35)] overflow-hidden flex items-center justify-center">
+              <div className="absolute -inset-px rounded-full gold-gradient opacity-40 group-hover:opacity-70 transition-opacity" />
+              <div className="relative w-10 h-10 md:w-12 md:h-12 lg:w-[3.25rem] lg:h-[3.25rem] rounded-full bg-ivory ring-1 ring-gold-light/25 overflow-hidden flex items-center justify-center">
                 <img
                   src={armoiries}
                   alt="Armoiries de Mgr Isaac Jogues Gaglo"
-                  className="w-[88%] h-[88%] object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
+                  className="w-[92%] h-[92%] object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
             </div>
-            <div className="flex flex-col leading-none">
-              <span className="hidden md:block text-[9px] lg:text-[10px] font-semibold tracking-[0.28em] uppercase text-gold-dark/80 mb-1">
+            <div className="flex flex-col leading-tight">
+              <span className="hidden md:block text-[9px] lg:text-[10px] font-semibold tracking-[0.3em] uppercase text-gold-dark/75 mb-0.5">
                 Église catholique
               </span>
-              <span className="font-serif font-bold text-navy-dark text-[15px] md:text-base lg:text-lg tracking-wide leading-tight">
+              <span className="font-serif font-semibold text-navy-dark text-[15px] md:text-[15px] lg:text-[17px] tracking-wide leading-tight">
                 Archidiocèse <span className="text-gold-dark">de Lomé</span>
               </span>
             </div>
           </Link>
+
 
 
           {/* Desktop menu */}
