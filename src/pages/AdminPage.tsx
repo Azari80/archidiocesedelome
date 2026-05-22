@@ -17,7 +17,7 @@ import {
   SidebarTrigger,
   SidebarInset,
 } from "@/components/ui/sidebar";
-import { Loader2, LogOut, Home, Newspaper, Calendar, MessageCircle, Image as ImageIcon, Radio, Church, Users, FileText } from "lucide-react";
+import { Loader2, LogOut, Home, Newspaper, Calendar, MessageCircle, Image as ImageIcon, Radio, Church, Users, FileText, ScrollText } from "lucide-react";
 import armoiries from "@/assets/armoiries-gaglo.jpg";
 import { ArticlesAdmin } from "@/components/admin/ArticlesAdmin";
 import { EventsAdmin } from "@/components/admin/EventsAdmin";
@@ -27,13 +27,15 @@ import { ParoissesAdmin } from "@/components/admin/ParoissesAdmin";
 import { UsersAdmin } from "@/components/admin/UsersAdmin";
 import { ArchbishopPostsAdmin } from "@/components/admin/ArchbishopPostsAdmin";
 import { ResourcesAdmin } from "@/components/admin/ResourcesAdmin";
+import { NominationsAdmin } from "@/components/admin/NominationsAdmin";
 
-type SectionKey = "articles" | "events" | "archbishop" | "media" | "live" | "paroisses" | "resources" | "users";
+type SectionKey = "articles" | "events" | "archbishop" | "nominations" | "media" | "live" | "paroisses" | "resources" | "users";
 
 const sections: { key: SectionKey; label: string; icon: typeof Newspaper; adminOnly?: boolean }[] = [
   { key: "articles", label: "Actualités", icon: Newspaper },
   { key: "events", label: "Agenda", icon: Calendar },
   { key: "archbishop", label: "Coin de l'Archevêque", icon: MessageCircle },
+  { key: "nominations", label: "Nominations", icon: ScrollText },
   { key: "media", label: "Médias", icon: ImageIcon },
   { key: "live", label: "Live YouTube", icon: Radio },
   { key: "paroisses", label: "Paroisses", icon: Church },
@@ -45,6 +47,7 @@ const sectionTitles: Record<SectionKey, string> = {
   articles: "Actualités",
   events: "Agenda",
   archbishop: "Coin de l'Archevêque",
+  nominations: "Nominations diocésaines",
   media: "Médias",
   live: "Live YouTube",
   paroisses: "Paroisses",
@@ -87,6 +90,7 @@ const AdminPage = () => {
       case "articles": return <ArticlesAdmin />;
       case "events": return <EventsAdmin />;
       case "archbishop": return <ArchbishopPostsAdmin />;
+      case "nominations": return <NominationsAdmin />;
       case "media": return <MediaAdmin />;
       case "live": return <LiveAdmin />;
       case "paroisses": return <ParoissesAdmin />;
