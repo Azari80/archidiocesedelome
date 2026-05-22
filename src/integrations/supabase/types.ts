@@ -272,6 +272,57 @@ export type Database = {
         }
         Relationships: []
       }
+      nominations: {
+        Row: {
+          author_id: string | null
+          category: string | null
+          content: string | null
+          cover_image_url: string | null
+          created_at: string
+          decree_number: string | null
+          excerpt: string | null
+          id: string
+          pdf_url: string | null
+          published_at: string | null
+          status: string
+          title: string
+          updated_at: string
+          year: number
+        }
+        Insert: {
+          author_id?: string | null
+          category?: string | null
+          content?: string | null
+          cover_image_url?: string | null
+          created_at?: string
+          decree_number?: string | null
+          excerpt?: string | null
+          id?: string
+          pdf_url?: string | null
+          published_at?: string | null
+          status?: string
+          title: string
+          updated_at?: string
+          year: number
+        }
+        Update: {
+          author_id?: string | null
+          category?: string | null
+          content?: string | null
+          cover_image_url?: string | null
+          created_at?: string
+          decree_number?: string | null
+          excerpt?: string | null
+          id?: string
+          pdf_url?: string | null
+          published_at?: string | null
+          status?: string
+          title?: string
+          updated_at?: string
+          year?: number
+        }
+        Relationships: []
+      }
       paroisse_clergy: {
         Row: {
           created_at: string
