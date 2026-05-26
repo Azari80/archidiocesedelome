@@ -91,7 +91,7 @@ const Navbar = () => {
   return (
     <>
       <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
-      <nav className="fixed top-0 left-0 right-0 z-[100] bg-ivory/90 backdrop-blur-xl border-b border-gold-light/30 shadow-[0_2px_20px_-8px_hsl(var(--gold)/0.15)]">
+      <nav className="fixed left-0 right-0 z-[100] bg-ivory/90 backdrop-blur-xl border-b border-gold-light/30 shadow-[0_2px_20px_-8px_hsl(var(--gold)/0.15)]" style={{ top: "var(--topbar-h, 0px)" }}>
         {/* Top utility bar */}
         <div className="bg-navy-dark text-primary-foreground/90 text-xs">
           <div className="max-w-7xl mx-auto px-4 h-9 flex items-center justify-between gap-4">

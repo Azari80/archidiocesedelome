@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
 import AnnouncePage from "./pages/AnnouncePage.tsx";
 import ArchbishopPage from "./pages/ArchbishopPage.tsx";
+import PrisePossessionCanoniquePage from "./pages/PrisePossessionCanoniquePage.tsx";
 import ParoissesPage from "./pages/ParoissesPage.tsx";
 import ArticlePage from "./pages/ArticlePage.tsx";
 import HistoirePage from "./pages/HistoirePage.tsx";
@@ -79,6 +80,7 @@ const App = () => (
           <Route path="/admin" element={<AdminPage />} />
           <Route path="/" element={<Index />} />
           <Route path="/nomination-archeveque-lome-2026" element={<AnnouncePage />} />
+          <Route path="/prise-de-possession-canonique" element={<PrisePossessionCanoniquePage />} />
           <Route path="/archeveque-de-lome" element={<ArchbishopPage />} />
           <Route path="/archeveque/coin" element={<ArchbishopCornerPage />} />
           <Route path="/sacrements" element={<SacrementsPage />} />

@@ -133,29 +133,48 @@ const HeroSlider = () => {
                 )}
 
                 {slide.countdownTo && countdown && active && (
-                  <div className="flex justify-center md:justify-start gap-2 sm:gap-3 md:gap-4 mb-6 animate-fade-up-delay-2">
-                    {[
-                      { label: "Jours", value: countdown.days },
-                      { label: "Heures", value: countdown.hours },
-                      { label: "Min", value: countdown.minutes },
-                      { label: "Sec", value: countdown.seconds },
-                    ].map((u) => (
-                      <div
-                        key={u.label}
-                        className="min-w-[56px] sm:min-w-[70px] md:min-w-[80px] px-2 sm:px-3 py-2 rounded-xl border border-gold-light/30 bg-navy-dark/60 backdrop-blur-md text-center transition-transform"
-                      >
-                        <div className="text-lg sm:text-2xl md:text-3xl font-serif font-bold gold-text leading-none tabular-nums">
-                          {String(u.value).padStart(2, "0")}
+                  <>
+                    <div className="inline-block mb-3 px-3 py-1 rounded-full border border-gold-light/40 bg-navy-dark/50 backdrop-blur-md animate-fade-up-delay-2">
+                      <span className="text-gold-light text-[10px] sm:text-[11px] font-bold tracking-[0.22em] uppercase">
+                        Événement officiel · 30 mai 2026
+                      </span>
+                    </div>
+                    <div className="flex justify-center md:justify-start gap-2 sm:gap-3 md:gap-4 mb-6 animate-fade-up-delay-2">
+                      {[
+                        { label: "Jours", value: countdown.days },
+                        { label: "Heures", value: countdown.hours },
+                        { label: "Min", value: countdown.minutes },
+                        { label: "Sec", value: countdown.seconds },
+                      ].map((u) => (
+                        <div
+                          key={u.label}
+                          className="min-w-[56px] sm:min-w-[70px] md:min-w-[80px] px-2 sm:px-3 py-2 rounded-xl border border-gold-light/30 bg-navy-dark/60 backdrop-blur-md text-center transition-transform"
+                        >
+                          <div className="text-lg sm:text-2xl md:text-3xl font-serif font-bold gold-text leading-none tabular-nums">
+                            {String(u.value).padStart(2, "0")}
+                          </div>
+                          <div className="text-[9px] sm:text-[10px] md:text-xs text-primary-foreground/70 mt-1 tracking-wider uppercase">
+                            {u.label}
+                          </div>
                         </div>
-                        <div className="text-[9px] sm:text-[10px] md:text-xs text-primary-foreground/70 mt-1 tracking-wider uppercase">
-                          {u.label}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                      ))}
+                    </div>
+                  </>
                 )}
 
                 <div className={`flex flex-col sm:flex-row gap-3 justify-center md:justify-start ${active ? "animate-fade-up-delay-2" : ""}`}>
+                  {slide.countdownTo && (
+                    <Link
+                      to="/prise-de-possession-canonique#live"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[hsl(0_70%_42%)] text-white font-semibold text-sm tracking-wide hover:bg-[hsl(0_70%_36%)] transition-colors shadow-lg"
+                    >
+                      <span className="relative flex h-2 w-2">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+                      </span>
+                      Suivre en direct
+                    </Link>
+                  )}
                   <Link
                     to={slide.href}
                     className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg gold-gradient text-navy-dark font-semibold text-sm tracking-wide hover:opacity-90 transition-opacity shadow-lg"

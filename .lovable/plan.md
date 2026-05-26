@@ -1,64 +1,101 @@
-## Plan d'intervention ciblé (économie de crédits)
+# Plan — Centre Média Officiel "Prise de Possession Canonique"
 
-Je regroupe tout en **modifications minimales**, sans refonte ni recréation de pages existantes.
-
----
-
-### A. Corrections rapides
-
-1. **`src/pages/ArchbishopPage.tsx`** — la ligne « 2024 Administrateur apostolique » est **déjà correcte** dans le code actuel. Aucune modification nécessaire (sauf si vous voyez encore 2025 en preview → vider le cache).
-2. **`src/components/Navbar.tsx`** — ajuster padding/alignement/taille du logo pour un rendu intégré premium (pas de refonte, juste tweaks Tailwind sur le conteneur médaillon existant).
+Objectif : transformer le site en plateforme officielle de l'événement du 30 mai 2026 **sans casser la structure existante**, en réutilisant au maximum les médias déjà présents (cathédrale, portraits Mgr Gaglo, sliders).
 
 ---
 
-### B. Module Nominations dynamique
+## 1. Barre institutionnelle flottante (haut du site)
+Nouveau composant `TopAnnouncementBar.tsx` monté au-dessus du `Navbar` dans `Index.tsx` (et pages clés).
+- Fin bandeau bleu profond / blur premium
+- Texte : « Bienvenue sur le nouveau site officiel de l'Archidiocèse de Lomé »
+- Bouton or discret → `/prise-de-possession-canonique`
+- Dismissable (localStorage), apparition douce
 
-**B1. Base de données (1 migration)**
-Nouvelle table `nominations` :
-- `year`, `decree_number`, `title`, `excerpt`, `content`, `cover_image_url`, `pdf_url`, `category`, `status` (draft/published/scheduled), `published_at`
-- RLS : lecture publique des `published` avec `published_at <= now()`, écriture réservée aux `admin` (réutilise `has_role` existant).
-- Bucket storage `nominations-pdfs` (public read) pour les PDF + réutilise bucket images existant.
+## 2. Hero institutionnel premium (homepage)
+Édition **ciblée** de `HeroSlider.tsx` (ou `HeroSection.tsx` selon ce qui est utilisé) :
+- Réduction tailles titres, plus d'air, overlay dégradé plus solennel (navy → transparent)
+- Badge premium « ÉVÉNEMENT OFFICIEL — 30 MAI 2026 » (or sur bleu)
+- Countdown repositionné en bas-droite, semi-transparent, cadre verre
+- Nouveau bouton rouge liturgique **« SUIVRE EN DIRECT »** avec pulse animé
+- CTA secondaire « Lire l'actualité » repris en style outline or
+- Aucun changement de structure ni route
 
-**B2. Admin (`src/components/admin/NominationsAdmin.tsx`)**
-- Copié sur le pattern de `ArticlesAdmin.tsx` / `ArchbishopPostsAdmin.tsx` existants (CRUD, upload image via `ImageUploader`, upload PDF, statut, programmation).
-- Ajout d'un onglet « Nominations » dans `AdminPage.tsx`.
+## 3. Section homepage : « Événement exceptionnel »
+Nouveau composant `EventHighlightSection.tsx` inséré dans `Index.tsx` après `WelcomeSection`.
+- 4 cartes premium (image existante + overlay or, hover doux) :
+  1. Programme officiel → `/prise-de-possession-canonique#programme`
+  2. Qui est Mgr Gaglo ? → `/archeveque-de-lome`
+  3. Suivre le direct → `/prise-de-possession-canonique#live`
+  4. Galerie historique → `/prise-de-possession-canonique#galerie`
 
-**B3. Hook + page publique**
-- `src/hooks/useNominations.tsx` (calqué sur `useArticles`).
-- Refonte minimale de `src/pages/NominationsPage.tsx` :
-  - Données dynamiques depuis Supabase (fallback liste vide → message « Aucune nomination publiée »).
-  - Filtres : année (select), catégorie (select), recherche (input).
-  - Si `pdf_url` absent → boutons remplacés par mention « Document bientôt disponible ».
-  - Conserve le design ivoire/doré actuel.
+## 4. Section homepage : « Lancement officiel du portail »
+Nouveau composant `PortalLaunchSection.tsx` inséré avant `Footer`.
+- Titre, texte institutionnel, 4 icônes (communication, actualités, ressources, retransmissions)
+- Bouton « Découvrir le portail »
 
-**B4. Programmation**
-- Filtre côté requête : `status = 'published' AND published_at <= now()` (les `scheduled` deviennent visibles automatiquement à leur date).
+## 5. Popup premium « Site officiel en ligne »
+Nouveau composant `WelcomeModal.tsx` (Dialog shadcn) monté dans `Index.tsx`.
+- Affiché 1x via localStorage (`adl-welcome-v1`)
+- Apparition après 1.5s, fade doux
+- Boutons : « Découvrir » / « Suivre le direct »
+
+## 6. Nouvelle page `/prise-de-possession-canonique`
+Création de `src/pages/PrisePossessionCanoniquePage.tsx` + route dans `App.tsx`.
+Sections (toutes avec ancres) :
+- **Hero** : portrait existant + cathédrale, titre, sous-titre, 4 boutons (Direct, Programme, Livret, Galerie)
+- **#message** — Mot de l'Archevêque (portrait + texte + signature)
+- **#programme** — Timeline liturgique premium (accueil, procession, messe, installation à la cathèdre, allocutions, bénédiction)
+- **#live** — Section live (embed YouTube via `useLiveStream` existant, fallback élégant, badge LIVE pulse, lien Facebook)
+- **#temps-forts** — Feed « Temps forts de la journée » (réutilise `useArticles` filtré par tag `evenement-30-mai` ou catégorie dédiée — fallback statique si vide)
+- **#galerie** — Grille masonry des images existantes + lightbox léger (Dialog)
+- **#homelie** — Cartes PDF (réutilise `PdfUploader` / pattern Nominations, fallback « Bientôt disponible »)
+- **#presse** — Revue de presse (liens médias + cartes)
+
+SEO via `react-helmet-async` :
+- Title spécifique, meta description, OG, JSON-LD `Event` (startDate 2026-05-30, location Cathédrale Sacré-Cœur Lomé)
+
+## 7. SEO global homepage
+- Mise à jour `index.html` : description enrichie événement, OG renforcé
+- Helmet sur la nouvelle page
+
+## 8. Mobile & performance
+- Tous nouveaux composants mobile-first (testés à 375px / 753px viewport actuel)
+- Images existantes en `loading="lazy"` sauf hero LCP
+- Animations CSS pures (pas de lib supplémentaire) — réutilise `animate-fade-up` existant
+- Variantes Tailwind sur tokens existants (`gold`, `navy`, `--destructive` pour rouge liturgique)
 
 ---
 
-### C. Publications de l'Archevêque — rendu premium
+## Détails techniques
 
-Modification ciblée de la section « publications » dans **`src/pages/ArchbishopCornerPage.tsx`** (ou composant équivalent) :
-- Cartes éditoriales : couverture en **`object-contain`** (plus de coupe), ratio livre préservé, fond ivoire, ombre douce, coins arrondis, hover subtil.
-- Layout : desktop = couverture gauche / contenu droite ; mobile = couverture centrée au-dessus.
-- Affichage : titre, sous-titre, auteur, date, description, maison d'édition (si présente dans le champ existant).
-- Boutons dorés : « Lire un extrait », « Télécharger », « Voir la publication » (n'affiche que ceux dont l'URL existe).
+**Fichiers créés** (~7) :
+- `src/components/TopAnnouncementBar.tsx`
+- `src/components/home/EventHighlightSection.tsx`
+- `src/components/home/PortalLaunchSection.tsx`
+- `src/components/WelcomeModal.tsx`
+- `src/components/event/EventHero.tsx`
+- `src/components/event/EventTimeline.tsx`
+- `src/pages/PrisePossessionCanoniquePage.tsx`
+
+**Fichiers modifiés** (~4, édits ciblés) :
+- `src/App.tsx` — 1 route ajoutée + `HelmetProvider` si pas déjà
+- `src/pages/Index.tsx` — insertion 3 composants
+- `src/components/HeroSlider.tsx` — overlay, badge, countdown repositionné, bouton LIVE
+- `src/components/Navbar.tsx` — décalage si TopBar présente
+- `index.html` — meta description / OG événement
+- `src/main.tsx` — `HelmetProvider` (si nécessaire)
+
+**Dépendance ajoutée** : `react-helmet-async` (pour SEO par route)
+
+**Tokens** : aucun nouveau ; réutilisation `gold`, `navy`, `destructive`. Ajout éventuel d'un keyframe `pulse-live` dans `index.css`.
+
+**Pas touché** : backend, schémas DB, autres pages, menus existants, couleurs principales, RLS, structure routes.
+
+**Aucune nouvelle image générée** — réutilisation de `hero-cathedral.jpg`, portraits Mgr Gaglo déjà présents dans `/src/assets` et photos déjà uploadées (table `articles`/`media`).
 
 ---
 
-### Périmètre exclu (pour économiser)
-- Pas de refonte du Hero ni de la structure globale.
-- Pas de modification des couleurs, menus, routes.
-- Réutilisation maximale : `ImageUploader`, `has_role`, patterns admin existants, design tokens.
+## Estimation
+~7 créations + 5 édits ciblés + 1 dépendance. Pas de migration DB. Pas de refonte.
 
----
-
-### Ordre d'exécution
-1. Migration Supabase (nominations + bucket).
-2. Hook + admin + page publique nominations.
-3. Ajustement logo navbar.
-4. Rendu premium publications.
-
-**Total estimé : ~6 fichiers créés/modifiés + 1 migration.**
-
-Confirmez-vous ce plan ? Je peux aussi commencer uniquement par le module Nominations (B) si vous voulez phaser pour économiser davantage.
+Voulez-vous que je procède sur **l'ensemble** du plan, ou préférez-vous **phaser** (ex : phase 1 = TopBar + Hero amélioré + page événement ; phase 2 = popup + sections homepage ; phase 3 = SEO/JSON-LD) pour mieux maîtriser les crédits ?
