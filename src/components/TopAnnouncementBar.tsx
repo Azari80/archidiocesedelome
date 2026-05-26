@@ -8,8 +8,17 @@ const TopAnnouncementBar = () => {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    setVisible(typeof window !== "undefined" && localStorage.getItem(KEY) !== "dismissed");
+    const dismissed = typeof window !== "undefined" && localStorage.getItem(KEY) === "dismissed";
+    setVisible(!dismissed);
+    document.documentElement.style.setProperty("--topbar-h", dismissed ? "0px" : "40px");
+    return () => { document.documentElement.style.setProperty("--topbar-h", "0px"); };
   }, []);
+
+  const dismiss = () => {
+    localStorage.setItem(KEY, "dismissed");
+    document.documentElement.style.setProperty("--topbar-h", "0px");
+    setVisible(false);
+  };
 
   if (!visible) return null;
 
@@ -31,7 +40,7 @@ const TopAnnouncementBar = () => {
           </Link>
           <button
             aria-label="Fermer"
-            onClick={() => { localStorage.setItem(KEY, "dismissed"); setVisible(false); }}
+            onClick={dismiss}
             className="w-7 h-7 inline-flex items-center justify-center rounded-full hover:bg-primary-foreground/10 transition-colors"
           >
             <X className="w-3.5 h-3.5" />
