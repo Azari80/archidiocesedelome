@@ -8,12 +8,18 @@ import AgendaSection from "@/components/AgendaSection";
 import ParallaxSection from "@/components/ParallaxSection";
 import QuickAccessSection from "@/components/QuickAccessSection";
 import Footer from "@/components/Footer";
+import TopAnnouncementBar from "@/components/TopAnnouncementBar";
+import WelcomeModal from "@/components/WelcomeModal";
+import EventHighlightSection from "@/components/home/EventHighlightSection";
+import PortalLaunchSection from "@/components/home/PortalLaunchSection";
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
+      <TopAnnouncementBar />
       <Navbar />
       <HeroSlider />
+      <EventHighlightSection />
       <ParallaxSection
         quote="Là où deux ou trois sont rassemblés en mon nom, je suis au milieu d'eux."
         reference="— Matthieu 18, 20"
@@ -26,7 +32,9 @@ const Index = () => {
       <AgendaSection />
       <ParallaxSection />
       <QuickAccessSection />
+      <PortalLaunchSection />
       <Footer />
+      <WelcomeModal />
     </div>
   );
 };
