@@ -142,7 +142,7 @@ const ArchbishopPage = () => {
         </div>
       </section>
 
-      {/* Évêques émérites - AVANT galerie */}
+      {/* Archevêques émérites */}
       <section className="py-16 md:py-24 px-4 bg-ivory">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
@@ -150,29 +150,84 @@ const ArchbishopPage = () => {
             <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground mb-3">
               Archevêques émérites
             </h2>
-            <p className="text-muted-foreground text-sm">Ceux qui ont guidé l'Église à Lomé avant Mgr Gaglo</p>
+            <p className="text-muted-foreground text-sm">
+              Ceux qui ont guidé l'Église à Lomé avant Mgr Gaglo
+            </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {bishops.map((bishop, i) => (
-              <div key={i} className="p-6 rounded-xl bg-card border border-border card-hover text-center">
-                <div className="w-32 h-32 mx-auto mb-5 rounded-full overflow-hidden border-2 border-gold-light/30 shadow-lg">
+            {archbishopList.map((b) => (
+              <Link
+                key={b.slug}
+                to={`/${b.basePath}/${b.slug}`}
+                className="group p-6 rounded-xl bg-card border border-border card-hover text-center transition-all hover:border-gold-light/60 hover:shadow-[0_8px_30px_-12px_hsl(var(--gold)/0.35)]"
+              >
+                <div className="w-32 h-32 mx-auto mb-5 rounded-full overflow-hidden border-2 border-gold-light/30 shadow-lg bg-ivory flex items-center justify-center">
                   <img
-                    src={bishop.img}
-                    alt={bishop.name}
-                    className="w-full h-full object-cover"
+                    src={b.img}
+                    alt={b.name}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                     loading="lazy"
                   />
                 </div>
-                <h3 className="font-serif font-bold text-foreground text-base mb-1">{bishop.name}</h3>
+                <h3 className="font-serif font-bold text-foreground text-base mb-1 group-hover:text-gold-dark transition-colors">
+                  {b.name}
+                </h3>
                 <div className="inline-block px-3 py-1 rounded-full bg-gold/10 text-gold-dark text-xs font-bold mb-3">
-                  {bishop.years}
+                  {b.years}
                 </div>
-                <p className="text-muted-foreground text-xs leading-relaxed">{bishop.desc}</p>
-              </div>
+                <p className="text-muted-foreground text-xs leading-relaxed">{b.shortDesc}</p>
+                <span className="block mt-4 text-[11px] font-semibold uppercase tracking-wider text-gold-dark/80 group-hover:text-gold-dark">
+                  Voir la biographie →
+                </span>
+              </Link>
             ))}
           </div>
         </div>
       </section>
+
+      {/* Administrateur apostolique */}
+      <section className="py-16 md:py-20 px-4">
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-10">
+            <div className="w-16 h-0.5 gold-gradient mx-auto mb-6" />
+            <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground mb-3">
+              Administrateur apostolique
+            </h2>
+            <p className="text-muted-foreground text-sm">
+              Période de transition de l'Archidiocèse de Lomé
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-6">
+            {adminList.map((b) => (
+              <Link
+                key={b.slug}
+                to={`/${b.basePath}/${b.slug}`}
+                className="group flex flex-col md:flex-row items-center gap-6 p-6 md:p-8 rounded-2xl bg-card border border-gold-light/30 shadow-[0_4px_24px_-12px_hsl(var(--gold)/0.2)] hover:shadow-[0_8px_32px_-12px_hsl(var(--gold)/0.4)] transition-all"
+              >
+                <div className="w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden border-2 border-gold-light/30 shadow-lg bg-ivory flex-shrink-0 flex items-center justify-center">
+                  <img
+                    src={b.img}
+                    alt={b.name}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="flex-1 text-center md:text-left">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-dark mb-2">
+                    {b.rank}
+                  </p>
+                  <h3 className="font-serif font-bold text-foreground text-lg md:text-xl mb-2 group-hover:text-gold-dark transition-colors">
+                    {b.name}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{b.shortDesc}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+
 
       {/* Gallery */}
       <section className="py-16 md:py-24 px-4">
