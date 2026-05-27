@@ -41,6 +41,7 @@ import SecretariatsGenerauxPage from "./pages/services/SecretariatsGenerauxPage.
 import OeuvresDiocesainesPage from "./pages/services/OeuvresDiocesainesPage.tsx";
 import SacrementsPage from "./pages/SacrementsPage.tsx";
 import ArchbishopCornerPage from "./pages/ArchbishopCornerPage.tsx";
+import EmeritePage from "./pages/EmeritePage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import AuthPage from "./pages/AuthPage.tsx";
 import AdminPage from "./pages/AdminPage.tsx";
@@ -83,6 +84,8 @@ const App = () => (
           <Route path="/prise-de-possession-canonique" element={<PrisePossessionCanoniquePage />} />
           <Route path="/archeveque-de-lome" element={<ArchbishopPage />} />
           <Route path="/archeveque/coin" element={<ArchbishopCornerPage />} />
+          <Route path="/archeveques-emerites/:slug" element={<EmeritePage />} />
+          <Route path="/administrateur-apostolique/:slug" element={<EmeritePage />} />
           <Route path="/sacrements" element={<SacrementsPage />} />
 
           {/* Archidiocèse */}
