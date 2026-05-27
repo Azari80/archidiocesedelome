@@ -3,17 +3,11 @@ import { ArrowLeft, Cross, Mail, Newspaper } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import archbishopImg from "@/assets/gaglo-officiel-portrait.png";
-import coatOfArms from "@/assets/coat-of-arms.jpg";
 import galleryCathedral from "@/assets/gallery-cathedral.jpg";
 import galleryInterior from "@/assets/gallery-interior.jpg";
 import galleryCathedralPalm from "@/assets/gallery-cathedral-palm.jpg";
 import parallaxBg from "@/assets/parallax-spiritual.jpg";
-import bishopBarrigah from "@/assets/bishop-barrigah.jpg";
-import bishopDzakpah from "@/assets/bishop-dzakpah.png";
-import bishopKpodzro from "@/assets/bishop-kpodzro.png";
-import bishopDosseh from "@/assets/bishop-dosseh.png";
-import bishopCessou from "@/assets/bishop-cessou.png";
-import bishopStrebler from "@/assets/bishop-strebler.png";
+import { emerites } from "@/data/emerites";
 
 const timelineItems = [
   { year: "1958", text: "Naissance le 7 octobre 1958" },
@@ -30,44 +24,8 @@ const galleryImages = [
   { src: galleryCathedralPalm, alt: "Clochers de la Cathédrale", caption: "Les clochers de Lomé" },
 ];
 
-const bishops = [
-  {
-    name: "Mgr Nicodème Barrigah-Bénissan",
-    years: "2019 – 2024",
-    desc: "Administrateur apostolique, il a assuré la continuité pastorale de l'Archidiocèse durant une période de transition.",
-    img: bishopBarrigah,
-  },
-  {
-    name: "Mgr Denis Amuzu-Dzakpah",
-    years: "2007 – 2019",
-    desc: "Archevêque engagé dans la modernisation pastorale et le dialogue interreligieux au Togo.",
-    img: bishopDzakpah,
-  },
-  {
-    name: "Mgr Philippe Fanoko Kpodzro",
-    years: "1992 – 2007",
-    desc: "Figure majeure de l'Église togolaise, médiateur de la Conférence nationale souveraine et promoteur de la paix.",
-    img: bishopKpodzro,
-  },
-  {
-    name: "Mgr Robert Casimir Dosseh-Anyron",
-    years: "1962 – 1992",
-    desc: "Premier Archevêque togolais de Lomé, il a incarné l'africanisation de l'Église locale et participé au Concile Vatican II.",
-    img: bishopDosseh,
-  },
-  {
-    name: "Mgr Jean-Marie Cessou",
-    years: "1955 – 1962",
-    desc: "Premier Archevêque de Lomé lors de l'érection du diocèse en archidiocèse métropolitain.",
-    img: bishopCessou,
-  },
-  {
-    name: "Mgr Joseph Strebler",
-    years: "1945 – 1955",
-    desc: "Vicaire apostolique qui a préparé la transition vers l'archidiocèse et développé les structures ecclésiales.",
-    img: bishopStrebler,
-  },
-];
+const archbishopList = emerites.filter((e) => e.basePath === "archeveques-emerites");
+const adminList = emerites.filter((e) => e.basePath === "administrateur-apostolique");
 
 const ArchbishopPage = () => {
   return (
