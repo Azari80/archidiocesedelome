@@ -49,7 +49,7 @@ const galleryImages = [
 ];
 
 const presseLinks = [
-  { source: "Vatican News", title: "Le pape François nomme Mgr Gaglo Archevêque de Lomé", url: "#" },
+  { source: "Vatican News", title: "Le pape Léon XIV nomme Mgr Gaglo Archevêque de Lomé", url: "#" },
   { source: "La Croix Africa", title: "Togo : un nouveau pasteur pour l'Église de Lomé", url: "#" },
   { source: "Radio Maria Togo", title: "Couverture en direct de la prise de possession", url: "#" },
 ];
