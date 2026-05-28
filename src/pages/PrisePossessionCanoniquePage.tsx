@@ -10,13 +10,6 @@ import { useGalleryPhotos } from "@/hooks/useGalleryPhotos";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import cathedral from "@/assets/hero-cathedral.jpg";
 import portrait from "@/assets/gaglo-officiel-portrait.png";
-import portraitAlt from "@/assets/archbishop-portrait.jpg";
-import galleryMass from "@/assets/gallery-mass.jpg";
-import galleryChoir from "@/assets/gallery-choir.jpg";
-import galleryInterior from "@/assets/gallery-interior.jpg";
-import galleryCathedral from "@/assets/gallery-cathedral.jpg";
-import galleryPalm from "@/assets/gallery-cathedral-palm.jpg";
-import galleryOrdination from "@/assets/gallery-ordination.jpg";
 
 const TARGET = "2026-05-30T09:00:00+00:00";
 
