@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import TopAnnouncementBar from "@/components/TopAnnouncementBar";
 import { useCurrentLive } from "@/hooks/useLiveStream";
+import { useGalleryPhotos } from "@/hooks/useGalleryPhotos";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import cathedral from "@/assets/hero-cathedral.jpg";
 import portrait from "@/assets/gaglo-officiel-portrait.png";
@@ -44,8 +45,10 @@ const programme = [
   { time: "12h15", title: "Bénédiction finale", desc: "Bénédiction solennelle et envoi en mission." },
 ];
 
-const galleryImages = [
-  galleryCathedral, galleryMass, galleryInterior, galleryChoir, galleryPalm, galleryOrdination,
+const fallbackGallery = [
+  { src: galleryCathedral, caption: null }, { src: galleryMass, caption: null },
+  { src: galleryInterior, caption: null }, { src: galleryChoir, caption: null },
+  { src: galleryPalm, caption: null }, { src: galleryOrdination, caption: null },
 ];
 
 const presseLinks = [
