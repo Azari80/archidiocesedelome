@@ -38,11 +38,7 @@ const programme = [
   { time: "12h15", title: "Bénédiction finale", desc: "Bénédiction solennelle et envoi en mission." },
 ];
 
-const fallbackGallery = [
-  { src: galleryCathedral, caption: null }, { src: galleryMass, caption: null },
-  { src: galleryInterior, caption: null }, { src: galleryChoir, caption: null },
-  { src: galleryPalm, caption: null }, { src: galleryOrdination, caption: null },
-];
+const fallbackGallery: { src: string; caption: string | null }[] = [];
 
 const presseLinks = [
   { source: "Vatican News", title: "Le pape Léon XIV nomme Mgr Gaglo Archevêque de Lomé", url: "#" },
