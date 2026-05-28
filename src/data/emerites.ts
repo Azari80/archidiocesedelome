@@ -4,7 +4,7 @@ import bishopDosseh from "@/assets/bishop-dosseh.png";
 import bishopKpodzro from "@/assets/bishop-kpodzro.png";
 import bishopDzakpah from "@/assets/bishop-dzakpah.png";
 import bishopBarrigah from "@/assets/bishop-barrigah.jpg";
-import bishopGbikpi from "@/assets/bishop-gbikpi-benissan.jpg";
+import bishopGbikpi from "@/assets/bishop-gbikpi-benissan.png";
 
 export type EmeriteRecord = {
   slug: string;
