@@ -94,6 +94,7 @@ const AdminPage = () => {
       case "events": return <EventsAdmin />;
       case "archbishop": return <ArchbishopPostsAdmin />;
       case "nominations": return <NominationsAdmin />;
+      case "gallery": return <GalleryAdmin />;
       case "media": return <MediaAdmin />;
       case "live": return <LiveAdmin />;
       case "paroisses": return <ParoissesAdmin />;
