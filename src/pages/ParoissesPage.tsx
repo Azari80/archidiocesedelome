@@ -4,44 +4,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useParoissesData, useParoisseDetail, type ParoisseRow } from "@/hooks/useParoisses";
 
-const slug = (s: string) =>
-  s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-
-// Fallback if DB empty
-const fallbackDoyennes: Record<string, string[]> = {
-  "Lomé-Centre": ["Cathédrale Sacré-Cœur de Jésus", "Amoutivé — Saint Augustin", "Bassadji — Saint Pierre Apôtre", "Nyékonakpoè — Immaculée Conception", "Hanoukopé — Saint Antoine de Padoue", "Kodjoviakopé — Christ Roi"],
-  "Lomé-Nord": ["Hedzranawoé — Cristo Risorto", "Hedzranawoé — Notre Dame du Liban", "Hedzranawoé-Djia — Saint Jean Baptiste", "Attiégou — Sainte Famille", "Attiégou II — Notre Dame de la Miséricorde", "Kélékougan-Kégué — Sainte Thérèse de l'Enfant Jésus", "Djagblé — Saint Esprit", "Casablanca — Saint Michel Archange", "Tokoin Ouest — Saints Martyrs de l'Uganda", "Tokoin Novissi — Notre Dame de la Paix", "Tokoin Est — Sacré-Cœur Junior", "Tokoin Nutifafa — Saint Jean Apôtre (Universitaire)", "Tokoin Wuiti — Sainte Rita", "Tokoin Doumassessé — Saint Kisito"],
-  "Lomé-Est": ["Gbényédzi — Maria Auxiliadora", "Bè-Apéyémé — Marie Reine du Monde", "Anfamé — Saint Dominique Savio", "Baguida — Sainte Lucie", "Adakpamé — Saint Antoine de Padoue", "Kagomé — Saints Pierre et Paul", "Bè-Kpota — Sainte Maria Goretti", "Adamavo — Sainte Thérèse de l'Enfant Jésus", "Avépozo — Saint Joseph", "Bè-Adidomé — Notre-Dame de Lourdes"],
-  "Lomé-Ouest": ["Agoényivé — Marie Théotokos", "Agoè-Assiyéyé — Jésus Bon Pasteur", "Kové — Sainte Madeleine de Canossa", "Logopé — Saint Ignace de Loyola", "Agbalépédogan — Notre Dame sous la Croix", "Totsi — Saint Esprit", "Aflao Avénou — Saint Paul", "Klikamé — Notre Dame de la Rédemption", "Adidogomé — Marie Mère du Rédempteur", "Yokoè — Saint Jean Baptiste", "Amadahomé — Jésus Miséricordieux", "Apédokoè — Sancta Maria Regina Pacis", "Avédzi — Notre Dame de Fatima", "Téléssou — Cœur Immaculé de Marie", "Sogbossito — Sainte Joséphine Bakhita", "Vakpossito — Marie Reine des Apôtres", "Sanguéra — Sainte Croix", "Adétikopé — Christ Roi"],
-  "Nord-Est": ["Tsévié — Saint Jean Apôtre", "Tsévié Kpali-Dévé — Notre Dame des Douleurs", "Bolumodzi — Sainte Élisabeth de Hongrie", "Gbatopé — Saint Joseph", "Abobo — Sacré-Cœur", "Kpomé-Akadjamé — Saint Joseph", "Kpogamé-Apéyéyémé — Notre Dame des Douleurs", "Agbélouvé — Sainte Famille", "Gapé-Centre — Saint Antoine de Padoue", "Gapé-Akpakpèdomé — Marie Reine", "Gapé-Atsavé — Notre Dame de Guadeloupe"],
-  "Nord-Ouest": ["Assahoun — Notre Dame de l'Assomption", "Anyron — Notre Dame de la Miséricorde", "Noépé — Saints Pierre et Paul", "Kévé — Sacré-Cœur de Jésus", "Kovié — Saint Boniface"],
-};
-
-const buildFallback = (): ParoisseRow[] =>
-  Object.entries(fallbackDoyennes).flatMap(([doyenne, names]) =>
-    names.map((name) => ({
-      id: slug(name),
-      name,
-      slug: slug(name),
-      type: "paroisse",
-      doyenne_id: null,
-      doyenne_name: doyenne,
-      patron: null,
-      address: `${name}, Archidiocèse de Lomé`,
-      city: "Lomé",
-      phone: null,
-      email: null,
-      latitude: null,
-      longitude: null,
-      google_maps_url: null,
-      image_url: null,
-      description: null,
-    }))
-  );
-
 const ParoissesPage = () => {
-  const { paroisses: dbParoisses, loading } = useParoissesData();
-  const paroisses = !loading && dbParoisses.length === 0 ? buildFallback() : dbParoisses;
+  const { paroisses, loading } = useParoissesData();
 
   const [search, setSearch] = useState("");
   const [activeDoyenne, setActiveDoyenne] = useState<string | null>(null);
