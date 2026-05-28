@@ -128,25 +128,38 @@ const PrisePossessionCanoniquePage = () => {
             </div>
           </div>
 
-          {/* Countdown */}
-          {!cd.done && (
-            <div className="rounded-2xl border border-gold-light/30 bg-navy-dark/60 backdrop-blur-xl p-5 animate-fade-up-delay-2 mx-auto md:mx-0">
-              <p className="text-gold-light text-[10px] font-bold tracking-[0.25em] uppercase text-center mb-3">Compte à rebours</p>
-              <div className="grid grid-cols-4 gap-2">
-                {[
-                  { v: cd.days, l: "Jours" },
-                  { v: cd.hours, l: "Heures" },
-                  { v: cd.minutes, l: "Min" },
-                  { v: cd.seconds, l: "Sec" },
-                ].map((u) => (
-                  <div key={u.l} className="min-w-[58px] text-center">
-                    <div className="font-serif text-2xl md:text-3xl gold-text tabular-nums leading-none">{String(u.v).padStart(2, "0")}</div>
-                    <div className="text-[9px] text-primary-foreground/65 mt-1 tracking-wider uppercase">{u.l}</div>
-                  </div>
-                ))}
+          {/* Countdown / Live CTA */}
+          <div className="rounded-2xl border border-gold-light/30 bg-navy-dark/60 backdrop-blur-xl p-5 animate-fade-up-delay-2 mx-auto md:mx-0 shadow-2xl">
+            {!cd.done ? (
+              <>
+                <p className="text-gold-light text-[10px] font-bold tracking-[0.25em] uppercase text-center mb-3">Compte à rebours</p>
+                <div className="grid grid-cols-4 gap-2" role="timer" aria-label="Compte à rebours jusqu'à la prise de possession canonique">
+                  {[
+                    { v: cd.days, l: "Jours" },
+                    { v: cd.hours, l: "Heures" },
+                    { v: cd.minutes, l: "Min" },
+                    { v: cd.seconds, l: "Sec" },
+                  ].map((u) => (
+                    <div key={u.l} className="min-w-[58px] text-center rounded-lg bg-navy-dark/50 border border-gold-light/20 py-2 transition-transform hover:scale-105">
+                      <div className="font-serif text-2xl md:text-3xl gold-text tabular-nums leading-none animate-fade-in">{String(u.v).padStart(2, "0")}</div>
+                      <div className="text-[9px] text-primary-foreground/65 mt-1 tracking-wider uppercase">{u.l}</div>
+                    </div>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div className="text-center py-2">
+                <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full bg-[hsl(0_70%_42%)]/20 border border-[hsl(0_70%_55%)]/40">
+                  <span className="relative flex h-2 w-2"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[hsl(0_70%_60%)] opacity-75"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-[hsl(0_70%_55%)]"></span></span>
+                  <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-[hsl(0_70%_75%)]">En direct</span>
+                </div>
+                <p className="font-serif gold-text text-lg md:text-xl mb-3">La cérémonie est en direct</p>
+                <a href="https://www.archidiocesedelome.tg" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg gold-gradient text-navy-dark text-sm font-semibold shadow-lg hover:opacity-90 transition-opacity">
+                  Suivre le direct <ArrowRight className="w-4 h-4" />
+                </a>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </section>
 
