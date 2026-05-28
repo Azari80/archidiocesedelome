@@ -10,6 +10,7 @@ import { useGalleryPhotos } from "@/hooks/useGalleryPhotos";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import cathedral from "@/assets/hero-cathedral.jpg";
 import portrait from "@/assets/gaglo-officiel-portrait.png";
+import prisePoster from "@/assets/prise-possession-canonique-hero.png";
 
 const TARGET = "2026-05-30T09:00:00+00:00";
 
