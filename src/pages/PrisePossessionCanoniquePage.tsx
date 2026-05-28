@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import TopAnnouncementBar from "@/components/TopAnnouncementBar";
 import { useCurrentLive } from "@/hooks/useLiveStream";
+import { useGalleryPhotos } from "@/hooks/useGalleryPhotos";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import cathedral from "@/assets/hero-cathedral.jpg";
 import portrait from "@/assets/gaglo-officiel-portrait.png";
@@ -44,8 +45,10 @@ const programme = [
   { time: "12h15", title: "Bénédiction finale", desc: "Bénédiction solennelle et envoi en mission." },
 ];
 
-const galleryImages = [
-  galleryCathedral, galleryMass, galleryInterior, galleryChoir, galleryPalm, galleryOrdination,
+const fallbackGallery = [
+  { src: galleryCathedral, caption: null }, { src: galleryMass, caption: null },
+  { src: galleryInterior, caption: null }, { src: galleryChoir, caption: null },
+  { src: galleryPalm, caption: null }, { src: galleryOrdination, caption: null },
 ];
 
 const presseLinks = [
@@ -58,6 +61,10 @@ const PrisePossessionCanoniquePage = () => {
   const cd = useCountdown();
   const { live } = useCurrentLive();
   const [lightbox, setLightbox] = useState<string | null>(null);
+  const { photos } = useGalleryPhotos("journee-historique");
+  const galleryItems = photos.length > 0
+    ? photos.map((p) => ({ src: p.image_url, caption: p.caption || p.title || null }))
+    : fallbackGallery;
 
   return (
     <div className="min-h-screen bg-background">
@@ -273,9 +280,14 @@ const PrisePossessionCanoniquePage = () => {
             <h2 className="font-serif text-3xl md:text-4xl text-navy-dark">Une journée historique en images</h2>
           </div>
           <div className="columns-2 md:columns-3 gap-4 space-y-4">
-            {galleryImages.map((src, i) => (
-              <button key={i} onClick={() => setLightbox(src)} className="block w-full break-inside-avoid overflow-hidden rounded-xl border border-gold-light/25 shadow-sm hover:shadow-xl transition-all group">
-                <img src={src} alt={`Photo ${i + 1}`} loading="lazy" className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" />
+            {galleryItems.map((item, i) => (
+              <button key={i} onClick={() => setLightbox(item.src)} className="relative block w-full break-inside-avoid overflow-hidden rounded-xl border border-gold-light/25 shadow-sm hover:shadow-xl transition-all group">
+                <img src={item.src} alt={item.caption ?? `Photo ${i + 1}`} loading="lazy" className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" />
+                {item.caption && (
+                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-dark/85 to-transparent text-primary-foreground text-xs font-medium px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity text-left">
+                    {item.caption}
+                  </span>
+                )}
               </button>
             ))}
           </div>
