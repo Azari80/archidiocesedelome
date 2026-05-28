@@ -171,7 +171,7 @@ const PrisePossessionCanoniquePage = () => {
               avançons sur les chemins de la mission, de la sainteté et du service. »
             </p>
             <p className="font-serif italic text-navy-dark mt-6">+ Isaac Jogues Kodjo Agbéménya Gaglo</p>
-            <p className="text-xs text-navy-dark/60 tracking-wide uppercase">Archevêque élu de Lomé</p>
+            <p className="text-xs text-navy-dark/60 tracking-wide uppercase">Archevêque nommé de Lomé</p>
           </div>
         </div>
       </section>
