@@ -229,18 +229,35 @@ const PrisePossessionCanoniquePage = () => {
             Retrouvez ici la retransmission officielle de la messe et de la prise de possession canonique.
           </p>
           <div className="relative rounded-2xl overflow-hidden border border-gold-light/30 shadow-2xl aspect-video bg-black">
-            {live?.youtubeVideoId ? (
+            {cd.done && live?.youtubeVideoId ? (
               <iframe
                 className="absolute inset-0 w-full h-full"
-                src={`https://www.youtube.com/embed/${live.youtubeVideoId}?rel=0`}
+                src={`https://www.youtube.com/embed/${live.youtubeVideoId}?rel=0&autoplay=1`}
                 title={live.title}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               />
             ) : (
-              <div className="absolute inset-0 flex items-center justify-center text-primary-foreground/70">
-                Direct bientôt disponible
-              </div>
+              <>
+                <img
+                  src={prisePoster}
+                  alt="Affiche officielle — Prise de possession canonique de Mgr Isaac Jogues Gaglo"
+                  className="absolute inset-0 w-full h-full object-cover"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/80 via-navy-dark/10 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-4 md:p-6 text-center">
+                  {cd.done ? (
+                    <a href="https://www.archidiocesedelome.tg" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg gold-gradient text-navy-dark text-sm font-semibold shadow-lg hover:opacity-90 transition-opacity">
+                      Suivre le direct <ArrowRight className="w-4 h-4" />
+                    </a>
+                  ) : (
+                    <p className="text-primary-foreground/85 text-xs md:text-sm tracking-wide">
+                      Direct disponible le 30 mai 2026 à 9h00
+                    </p>
+                  )}
+                </div>
+              </>
             )}
           </div>
           <div className="flex flex-wrap gap-3 justify-center mt-6">
