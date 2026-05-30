@@ -1,4 +1,3 @@
-import slidePrise from "@/assets/slide-prise-possession.png";
 import slideNomination from "@/assets/mgr-gaglo-portrait.webp";
 import slideChrismale from "@/assets/slide-messe-chrismale.png";
 import slideCathedral from "@/assets/hero-cathedral.jpg";
