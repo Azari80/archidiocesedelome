@@ -93,6 +93,8 @@ const HeroSlider = () => {
             <img
               src={slide.image}
               alt={slide.title}
+              width={1920}
+              height={1080}
               style={{
                 objectFit: isContain ? "contain" : "cover",
                 objectPosition: slide.objectPosition ?? "center",
@@ -101,7 +103,10 @@ const HeroSlider = () => {
                 active && !isContain ? "scale-110" : "scale-100"
               }`}
               loading={i === 0 ? "eager" : "lazy"}
+              fetchPriority={i === 0 ? "high" : "auto"}
+              decoding={i === 0 ? "async" : undefined}
             />
+
             {/* Overlay — léger quand l'image porte déjà le texte, plus marqué sinon */}
             <div
               className={`absolute inset-0 ${
