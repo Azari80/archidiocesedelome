@@ -33,14 +33,8 @@ const useCountdown = () => {
   };
 };
 
-const programme = [
-  { time: "08h00", title: "Accueil des fidèles", desc: "Rassemblement à la Cathédrale Sacré-Cœur de Lomé." },
-  { time: "08h30", title: "Procession d'entrée", desc: "Cortège épiscopal et clergé diocésain." },
-  { time: "09h00", title: "Messe solennelle", desc: "Célébration eucharistique présidée par Mgr Isaac Jogues Gaglo." },
-  { time: "10h30", title: "Installation à la cathèdre", desc: "Lecture de la bulle pontificale et prise de possession canonique." },
-  { time: "11h30", title: "Allocutions officielles", desc: "Messages des autorités ecclésiastiques et civiles." },
-  { time: "12h15", title: "Bénédiction finale", desc: "Bénédiction solennelle et envoi en mission." },
-];
+
+
 
 const fallbackGallery: { src: string; caption: string | null }[] = [];
 
