@@ -54,6 +54,7 @@ const PrisePossessionCanoniquePage = () => {
   const [lightbox, setLightbox] = useState<string | null>(null);
   const { photos } = useGalleryPhotos("journee-historique");
   const { etapes } = useTempsForts();
+  const { published: photosPublished } = usePhotosPublished();
   const galleryItems = photos.length > 0
     ? photos.map((p) => ({ src: p.image_url, caption: p.caption || p.title || null }))
     : fallbackGallery;
