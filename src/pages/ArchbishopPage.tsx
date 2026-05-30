@@ -41,6 +41,8 @@ const ArchbishopPage = () => {
     },
     ...cathedralGallery,
   ];
+
+  return (
     <div className="min-h-screen bg-background">
       <Seo
         title="Mgr Isaac Jogues Gaglo — Archevêque de Lomé"
