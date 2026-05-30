@@ -13,6 +13,9 @@ type DbArticle = {
   status: string;
   published_at: string | null;
   created_at: string;
+  is_featured?: boolean;
+  is_pinned?: boolean;
+  featured_order?: number;
 };
 
 const formatDate = (iso: string | null) => {
@@ -36,7 +39,11 @@ const toArticle = (row: DbArticle): Article => ({
   title: row.title,
   excerpt: row.excerpt || "",
   date: formatDate(row.published_at || row.created_at),
-  cta: "Lire",
+  publishedAt: row.published_at || row.created_at,
+  cta: "Lire l'article",
+  isFeatured: Boolean(row.is_featured),
+  isPinned: Boolean(row.is_pinned),
+  featuredOrder: row.featured_order ?? 0,
   body: (row.content || "").split(/\n\s*\n/).filter(Boolean),
 });
 
@@ -61,6 +68,61 @@ export const useArticles = (limit?: number) => {
 
       if (!error && data && data.length > 0) {
         setArticles(data.map(toArticle));
+      }
+      setLoading(false);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [limit]);
+
+  return { articles, loading };
+};
+
+/** Articles mis « à la Une » pour la page d'accueil. Repli sur les plus récents. */
+export const useFeaturedArticles = (limit = 6) => {
+  const [articles, setArticles] = useState<Article[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      setLoading(true);
+      const nowIso = new Date().toISOString();
+      // 1) Articles explicitement mis à la une
+      const { data: featured } = await supabase
+        .from("articles")
+        .select("*")
+        .eq("status", "published")
+        .eq("is_featured", true)
+        .lte("published_at", nowIso)
+        .order("featured_order", { ascending: true })
+        .order("published_at", { ascending: false, nullsFirst: false })
+        .limit(limit);
+
+      if (cancelled) return;
+
+      if (featured && featured.length > 0) {
+        setArticles(featured.map(toArticle));
+        setLoading(false);
+        return;
+      }
+
+      // 2) Repli : les plus récents publiés
+      const { data: latest } = await supabase
+        .from("articles")
+        .select("*")
+        .eq("status", "published")
+        .lte("published_at", nowIso)
+        .order("published_at", { ascending: false, nullsFirst: false })
+        .limit(limit);
+
+      if (cancelled) return;
+
+      if (latest && latest.length > 0) {
+        setArticles(latest.map(toArticle));
+      } else {
+        setArticles(fallbackArticles.slice(0, limit));
       }
       setLoading(false);
     })();
