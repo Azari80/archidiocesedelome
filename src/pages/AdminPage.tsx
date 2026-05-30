@@ -103,6 +103,8 @@ const AdminPage = () => {
   const renderSection = () => {
     switch (active) {
       case "articles": return <ArticlesAdmin />;
+      case "featured": return <FeaturedAdmin />;
+      case "categories": return <CategoriesAdmin />;
       case "events": return <EventsAdmin />;
       case "archbishop": return <ArchbishopPostsAdmin />;
       case "nominations": return <NominationsAdmin />;
