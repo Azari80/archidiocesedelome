@@ -30,7 +30,17 @@ const archbishopList = emerites.filter((e) => e.basePath === "archeveques-emerit
 const adminList = emerites.filter((e) => e.basePath === "administrateur-apostolique");
 
 const ArchbishopPage = () => {
-  return (
+  const { published: photosPublished } = usePhotosPublished();
+  const galleryImages = [
+    {
+      src: photosPublished ? archbishopImg : armoiries,
+      alt: photosPublished
+        ? "Portrait officiel de Mgr Gaglo"
+        : "Armoiries épiscopales de Mgr Isaac Jogues Gaglo — In finem dilexit eos",
+      caption: photosPublished ? "Portrait officiel" : "Armoiries épiscopales",
+    },
+    ...cathedralGallery,
+  ];
     <div className="min-h-screen bg-background">
       <Seo
         title="Mgr Isaac Jogues Gaglo — Archevêque de Lomé"
