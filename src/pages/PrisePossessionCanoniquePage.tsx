@@ -171,7 +171,13 @@ const PrisePossessionCanoniquePage = () => {
         <div className="max-w-5xl mx-auto px-4 grid md:grid-cols-[280px_1fr] gap-10 items-start">
           <div className="relative mx-auto md:mx-0 w-56 md:w-full">
             <div className="absolute -inset-2 rounded-full gold-gradient opacity-30 blur-xl" />
-            <img src={portrait} alt="Mgr Isaac Jogues Gaglo" className="relative rounded-2xl shadow-xl border border-gold-light/30 w-full object-cover aspect-[3/4]" />
+            {photosPublished ? (
+              <img src={portrait} alt="Mgr Isaac Jogues Gaglo" className="relative rounded-2xl shadow-xl border border-gold-light/30 w-full object-cover aspect-[3/4]" />
+            ) : (
+              <div className="relative rounded-2xl shadow-xl border border-gold-light/30 w-full aspect-[3/4] bg-ivory flex items-center justify-center p-6">
+                <img src={armoiries} alt="Armoiries épiscopales de Mgr Isaac Jogues Gaglo — In finem dilexit eos" className="w-full h-full object-contain" />
+              </div>
+            )}
           </div>
           <div className="prose-justify">
             <div className="inline-block mb-3 px-3 py-1 rounded-full border border-gold-light/40 bg-gold/10">
