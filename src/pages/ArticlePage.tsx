@@ -25,7 +25,25 @@ const ArticlePage = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title={article.title}
+        description={article.excerpt}
+        type="article"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: article.title,
+          description: article.excerpt,
+          datePublished: article.date,
+          author: { "@type": "Organization", name: "Archidiocèse de Lomé" },
+          publisher: {
+            "@type": "Organization",
+            name: "Archidiocèse de Lomé",
+          },
+        }}
+      />
       <Navbar />
+
 
       {/* Hero */}
       <section className="relative pt-28 md:pt-32 lg:pt-36">
