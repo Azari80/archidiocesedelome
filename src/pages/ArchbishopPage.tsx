@@ -31,7 +31,12 @@ const adminList = emerites.filter((e) => e.basePath === "administrateur-apostoli
 const ArchbishopPage = () => {
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title="Mgr Isaac Jogues Gaglo — Archevêque de Lomé"
+        description="Biographie et mission de Son Excellence Mgr Isaac Jogues Kodjo Agbéménya Gaglo, Archevêque métropolitain de Lomé."
+      />
       <Navbar />
+
       {/* Hero */}
       <section className="relative bg-ivory pt-28 md:pt-32 lg:pt-36">
         <div className="absolute top-0 left-0 right-0 h-1 gold-gradient opacity-80" />
