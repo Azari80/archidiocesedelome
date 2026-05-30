@@ -196,33 +196,6 @@ const PrisePossessionCanoniquePage = () => {
         </div>
       </section>
 
-      {/* PROGRAMME */}
-      <section id="programme" className="py-20 md:py-24 bg-secondary/40">
-        <div className="max-w-4xl mx-auto px-4">
-          <div className="text-center mb-12">
-            <div className="inline-block mb-3 px-3 py-1 rounded-full border border-gold-light/40 bg-gold/10">
-              <span className="text-gold-dark text-[10px] font-bold tracking-[0.2em] uppercase">Programme liturgique</span>
-            </div>
-            <h2 className="font-serif text-3xl md:text-4xl text-navy-dark">Déroulé de la journée</h2>
-          </div>
-          <ol className="relative border-l-2 border-gold-light/40 ml-4 md:ml-0 md:mx-auto md:max-w-2xl space-y-6">
-            {programme.map((p, i) => (
-              <li key={i} className="pl-8 relative">
-                <span className="absolute -left-[11px] top-1 w-5 h-5 rounded-full gold-gradient border-2 border-ivory shadow" />
-                <div className="rounded-xl bg-card border border-gold-light/25 shadow-sm p-5 hover:shadow-md hover:border-gold-light/50 transition-all">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Clock className="w-4 h-4 text-gold-dark" />
-                    <span className="text-xs font-bold tracking-wider uppercase text-gold-dark">{p.time}</span>
-                  </div>
-                  <h3 className="font-serif text-lg text-navy-dark mb-1">{p.title}</h3>
-                  <p className="text-sm text-navy-dark/70 leading-relaxed">{p.desc}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
       {/* LIVE */}
       <section id="live" className="py-20 md:py-24 bg-navy-dark text-primary-foreground">
         <div className="max-w-5xl mx-auto px-4 text-center">
