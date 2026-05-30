@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { Radio, CalendarDays, BookOpen, Images, ArrowRight, Download, ExternalLink, Clock, MapPin, FileText, Newspaper } from "lucide-react";
+import { Radio, CalendarDays, BookOpen, Images, ArrowRight, Download, ExternalLink, Clock, MapPin, FileText, Newspaper, CheckCircle2, Users, DoorOpen, Church, ScrollText, Crown, Handshake, Wine, PenLine, MessageSquareQuote, Sparkles } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import TopAnnouncementBar from "@/components/TopAnnouncementBar";
