@@ -29,8 +29,9 @@ import { ArchbishopPostsAdmin } from "@/components/admin/ArchbishopPostsAdmin";
 import { ResourcesAdmin } from "@/components/admin/ResourcesAdmin";
 import { NominationsAdmin } from "@/components/admin/NominationsAdmin";
 import { GalleryAdmin } from "@/components/admin/GalleryAdmin";
+import { TempsFortsAdmin } from "@/components/admin/TempsFortsAdmin";
 
-type SectionKey = "articles" | "events" | "archbishop" | "nominations" | "gallery" | "media" | "live" | "paroisses" | "resources" | "users";
+type SectionKey = "articles" | "events" | "archbishop" | "nominations" | "gallery" | "tempsforts" | "media" | "live" | "paroisses" | "resources" | "users";
 
 const sections: { key: SectionKey; label: string; icon: typeof Newspaper; adminOnly?: boolean }[] = [
   { key: "articles", label: "Actualités", icon: Newspaper },
