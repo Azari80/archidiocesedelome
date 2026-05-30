@@ -54,7 +54,7 @@ const menuItems: MenuItem[] = [
     ],
   },
   { label: "Agenda", href: "/#agenda" },
-  { label: "Actualités", href: "/#actualites" },
+  { label: "Centre Média", href: "/actualites" },
   { label: "Paroisses", href: "/paroisses" },
   { label: "Ressources", href: "/ressources" },
   { label: "Contribuer à la mission", href: "/contribuer", highlight: true },
