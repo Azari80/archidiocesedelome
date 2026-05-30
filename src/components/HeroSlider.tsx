@@ -122,9 +122,9 @@ const HeroSlider = () => {
                   </div>
                 )}
                 {!slide.hideOverlay && (
-                  <h1 className={`text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-primary-foreground leading-tight mb-3 ${active ? "animate-fade-up-delay" : ""}`}>
+                  <h2 className={`text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-primary-foreground leading-tight mb-3 ${active ? "animate-fade-up-delay" : ""}`}>
                     {slide.title}
-                  </h1>
+                  </h2>
                 )}
                 {!slide.hideOverlay && slide.meta && (
                   <p className={`text-gold-light text-sm md:text-base font-medium tracking-wide mb-5 ${active ? "animate-fade-up-delay" : ""}`}>
