@@ -1,4 +1,3 @@
-import slidePrise from "@/assets/slide-prise-possession.png";
 import slideNomination from "@/assets/mgr-gaglo-portrait.webp";
 import slideChrismale from "@/assets/slide-messe-chrismale.png";
 import slideCathedral from "@/assets/hero-cathedral.jpg";
@@ -27,12 +26,14 @@ export type Article = {
   slideObjectPosition?: string;
   /** object-fit override for the slide ("cover" by default). Use "contain" to show the entire poster image. */
   slideObjectFit?: "cover" | "contain";
+  /** When true, the slide is rendered as an archived historical event (no countdown, archive CTAs). */
+  archive?: boolean;
 };
 
 export const articles: Article[] = [
   {
     slug: "prise-de-possession-canonique-2026",
-    image: slidePrise,
+    image: slideCathedral,
     badge: "Événement majeur",
     category: "Événement",
     title: "Prise de possession canonique de Mgr Isaac Jogues Gaglo",
@@ -40,10 +41,10 @@ export const articles: Article[] = [
       "Le 30 mai 2026, l'Église-Famille de Dieu à Lomé accueillera son nouveau Pasteur en la Cathédrale Sacré-Cœur.",
     date: "30 mai 2026",
     meta: "30 mai 2026 — 9h · Cathédrale Sacré-Cœur de Lomé",
-    countdownTo: "2026-05-30T09:00:00+00:00",
     cta: "Voir les détails",
-    hideSlideOverlay: true,
-    slideObjectFit: "contain",
+    archive: true,
+    slideObjectFit: "cover",
+    slideObjectPosition: "center",
     gallery: [galleryCathedral, galleryMass, galleryInterior],
     body: [
       "Dans une profonde action de grâce et une grande espérance, l'Église-Famille de Dieu à Lomé se prépare à accueillir son nouveau Pasteur.",

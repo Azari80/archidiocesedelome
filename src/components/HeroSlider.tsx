@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ArrowRight, Play, Camera } from "lucide-react";
 import { articles } from "@/data/articles";
 
 const slides = articles.map((a) => ({
@@ -11,32 +11,17 @@ const slides = articles.map((a) => ({
   cta: a.cta,
   href: `/actualites/${a.slug}`,
   countdownTo: a.countdownTo,
+  archive: a.archive,
   hideOverlay: a.hideSlideOverlay,
   objectPosition: a.slideObjectPosition,
   objectFit: a.slideObjectFit ?? "cover",
 }));
 
-const useCountdown = (target?: string) => {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    if (!target) return;
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, [target]);
-  if (!target) return null;
-  const diff = Math.max(0, new Date(target).getTime() - now);
-  const days = Math.floor(diff / 86_400_000);
-  const hours = Math.floor((diff % 86_400_000) / 3_600_000);
-  const minutes = Math.floor((diff % 3_600_000) / 60_000);
-  const seconds = Math.floor((diff % 60_000) / 1000);
-  return { days, hours, minutes, seconds };
-};
-
 const HeroSlider = () => {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
-  const countdown = useCountdown(slides[0].countdownTo);
+
 
   useEffect(() => {
     if (paused) return;
@@ -119,75 +104,79 @@ const HeroSlider = () => {
             {/* Contenu condensé en bas */}
             <div className="relative z-10 h-full flex items-end pb-20 md:pb-24 px-4 sm:px-8">
               <div className="max-w-3xl mx-auto md:mx-0 md:ml-[8%] text-center md:text-left">
-                {!slide.hideOverlay && slide.badge && (
-                  <div className={`inline-block mb-4 px-4 py-1.5 rounded-full border border-gold-light/40 bg-gold/10 backdrop-blur-sm ${active ? "animate-fade-up" : ""}`}>
-                    <span className="text-gold-light text-xs font-semibold tracking-[0.2em] uppercase">
-                      {slide.badge}
-                    </span>
-                  </div>
-                )}
-                {!slide.hideOverlay && (
-                  <h2 className={`text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-primary-foreground leading-tight mb-3 ${active ? "animate-fade-up-delay" : ""}`}>
-                    {slide.title}
-                  </h2>
-                )}
-                {!slide.hideOverlay && slide.meta && (
-                  <p className={`text-gold-light text-sm md:text-base font-medium tracking-wide mb-5 ${active ? "animate-fade-up-delay" : ""}`}>
-                    {slide.meta}
-                  </p>
-                )}
-
-                {slide.countdownTo && countdown && active && (
+                {slide.archive ? (
                   <>
-                    <div className="inline-block mb-3 px-3 py-1 rounded-full border border-gold-light/40 bg-navy-dark/50 backdrop-blur-md animate-fade-up-delay-2">
-                      <span className="text-gold-light text-[10px] sm:text-[11px] font-bold tracking-[0.22em] uppercase">
-                        Événement officiel · 30 mai 2026
+                    <div className={`inline-block mb-4 px-4 py-1.5 rounded-full border border-gold-light/40 bg-gold/10 backdrop-blur-sm ${active ? "animate-fade-up" : ""}`}>
+                      <span className="text-gold-light text-xs font-semibold tracking-[0.2em] uppercase">
+                        Journée historique · 30 mai 2026
                       </span>
                     </div>
-                    <div className="flex justify-center md:justify-start gap-2 sm:gap-3 md:gap-4 mb-6 animate-fade-up-delay-2">
-                      {[
-                        { label: "Jours", value: countdown.days },
-                        { label: "Heures", value: countdown.hours },
-                        { label: "Min", value: countdown.minutes },
-                        { label: "Sec", value: countdown.seconds },
-                      ].map((u) => (
-                        <div
-                          key={u.label}
-                          className="min-w-[56px] sm:min-w-[70px] md:min-w-[80px] px-2 sm:px-3 py-2 rounded-xl border border-gold-light/30 bg-navy-dark/60 backdrop-blur-md text-center transition-transform"
-                        >
-                          <div className="text-lg sm:text-2xl md:text-3xl font-serif font-bold gold-text leading-none tabular-nums">
-                            {String(u.value).padStart(2, "0")}
-                          </div>
-                          <div className="text-[9px] sm:text-[10px] md:text-xs text-primary-foreground/70 mt-1 tracking-wider uppercase">
-                            {u.label}
-                          </div>
-                        </div>
-                      ))}
+                    <h2 className={`text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-primary-foreground leading-tight mb-2 ${active ? "animate-fade-up-delay" : ""}`}>
+                      Revoir la prise de possession canonique
+                    </h2>
+                    <p className={`text-gold-light text-base md:text-xl font-serif font-medium mb-4 ${active ? "animate-fade-up-delay" : ""}`}>
+                      de Monseigneur Isaac Jogues Kodjo Agbéménya Gaglo
+                    </p>
+                    <p className={`text-primary-foreground/80 text-sm md:text-base max-w-2xl mx-auto md:mx-0 leading-relaxed mb-6 ${active ? "animate-fade-up-delay-2" : ""}`}>
+                      Revivez les moments forts de cette célébration historique qui a marqué une
+                      nouvelle étape dans la vie de l'Archidiocèse de Lomé.
+                    </p>
+
+                    <div className={`flex flex-col sm:flex-row gap-3 justify-center md:justify-start ${active ? "animate-fade-up-delay-2" : ""}`}>
+                      <Link
+                        to="/prise-de-possession-canonique#live"
+                        className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg gold-gradient text-navy-dark font-semibold text-sm tracking-wide hover:opacity-90 transition-opacity shadow-lg"
+                      >
+                        <Play className="w-4 h-4" fill="currentColor" />
+                        Revoir la célébration
+                      </Link>
+                      <Link
+                        to={slide.href}
+                        className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg border border-gold-light/40 text-primary-foreground font-medium text-sm tracking-wide hover:bg-gold/10 transition-colors"
+                      >
+                        Lire l'actualité
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                      <Link
+                        to="/prise-de-possession-canonique#galerie"
+                        className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg border border-gold-light/40 text-primary-foreground font-medium text-sm tracking-wide hover:bg-gold/10 transition-colors"
+                      >
+                        <Camera className="w-4 h-4" />
+                        Galerie officielle
+                      </Link>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    {!slide.hideOverlay && slide.badge && (
+                      <div className={`inline-block mb-4 px-4 py-1.5 rounded-full border border-gold-light/40 bg-gold/10 backdrop-blur-sm ${active ? "animate-fade-up" : ""}`}>
+                        <span className="text-gold-light text-xs font-semibold tracking-[0.2em] uppercase">
+                          {slide.badge}
+                        </span>
+                      </div>
+                    )}
+                    {!slide.hideOverlay && (
+                      <h2 className={`text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-primary-foreground leading-tight mb-3 ${active ? "animate-fade-up-delay" : ""}`}>
+                        {slide.title}
+                      </h2>
+                    )}
+                    {!slide.hideOverlay && slide.meta && (
+                      <p className={`text-gold-light text-sm md:text-base font-medium tracking-wide mb-5 ${active ? "animate-fade-up-delay" : ""}`}>
+                        {slide.meta}
+                      </p>
+                    )}
+
+                    <div className={`flex flex-col sm:flex-row gap-3 justify-center md:justify-start ${active ? "animate-fade-up-delay-2" : ""}`}>
+                      <Link
+                        to={slide.href}
+                        className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg gold-gradient text-navy-dark font-semibold text-sm tracking-wide hover:opacity-90 transition-opacity shadow-lg"
+                      >
+                        Lire l'actualité
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
                     </div>
                   </>
                 )}
-
-                <div className={`flex flex-col sm:flex-row gap-3 justify-center md:justify-start ${active ? "animate-fade-up-delay-2" : ""}`}>
-                  {slide.countdownTo && (
-                    <Link
-                      to="/prise-de-possession-canonique#live"
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[hsl(0_70%_42%)] text-white font-semibold text-sm tracking-wide hover:bg-[hsl(0_70%_36%)] transition-colors shadow-lg"
-                    >
-                      <span className="relative flex h-2 w-2">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
-                      </span>
-                      Suivre en direct
-                    </Link>
-                  )}
-                  <Link
-                    to={slide.href}
-                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg gold-gradient text-navy-dark font-semibold text-sm tracking-wide hover:opacity-90 transition-opacity shadow-lg"
-                  >
-                    Lire l'actualité
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
               </div>
             </div>
           </div>
