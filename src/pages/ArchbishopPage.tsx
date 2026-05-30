@@ -20,8 +20,7 @@ const timelineItems = [
   { year: "2026", text: "Archevêque métropolitain de Lomé" },
 ];
 
-const galleryImages = [
-  { src: archbishopImg, alt: "Portrait officiel de Mgr Gaglo", caption: "Portrait officiel" },
+const cathedralGallery = [
   { src: galleryCathedral, alt: "Cathédrale du Sacré-Cœur de Lomé", caption: "Cathédrale du Sacré-Cœur" },
   { src: galleryInterior, alt: "Intérieur de la Cathédrale", caption: "Nef de la Cathédrale" },
   { src: galleryCathedralPalm, alt: "Clochers de la Cathédrale", caption: "Les clochers de Lomé" },
