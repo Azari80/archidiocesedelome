@@ -12,6 +12,8 @@ import TopAnnouncementBar from "@/components/TopAnnouncementBar";
 import WelcomeModal from "@/components/WelcomeModal";
 import EventHighlightSection from "@/components/home/EventHighlightSection";
 import PortalLaunchSection from "@/components/home/PortalLaunchSection";
+import Seo from "@/components/Seo";
+
 
 const Index = () => {
   return (
