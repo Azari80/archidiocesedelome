@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Search, MapPin, Clock, Church, Phone, Mail, Globe, Facebook, MessageCircle, X, ChevronRight, User } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Seo from "@/components/Seo";
 import { useParoissesData, useParoisseDetail, type ParoisseRow } from "@/hooks/useParoisses";
 
 const ParoissesPage = () => {
