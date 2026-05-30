@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { Radio, CalendarDays, BookOpen, Images, ArrowRight, Download, ExternalLink, Clock, MapPin, FileText, Newspaper } from "lucide-react";
+import { Radio, CalendarDays, BookOpen, Images, ArrowRight, Download, ExternalLink, Clock, MapPin, FileText, Newspaper, CheckCircle2, Users, DoorOpen, Church, ScrollText, Crown, Handshake, Wine, PenLine, MessageSquareQuote, Sparkles } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import TopAnnouncementBar from "@/components/TopAnnouncementBar";
 import { useCurrentLive } from "@/hooks/useLiveStream";
 import { useGalleryPhotos } from "@/hooks/useGalleryPhotos";
+import { useTempsForts } from "@/hooks/useTempsForts";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import cathedral from "@/assets/hero-cathedral.jpg";
 import portrait from "@/assets/gaglo-officiel-portrait.png";
@@ -47,11 +48,14 @@ const presseLinks = [
   { source: "Radio Maria Togo", title: "Couverture en direct de la prise de possession", url: "#" },
 ];
 
+const tempsFortsIcons = [Users, DoorOpen, Church, ScrollText, Crown, Handshake, Wine, PenLine, MessageSquareQuote, Sparkles];
+
 const PrisePossessionCanoniquePage = () => {
   const cd = useCountdown();
   const { live } = useCurrentLive();
   const [lightbox, setLightbox] = useState<string | null>(null);
   const { photos } = useGalleryPhotos("journee-historique");
+  const { etapes } = useTempsForts();
   const galleryItems = photos.length > 0
     ? photos.map((p) => ({ src: p.image_url, caption: p.caption || p.title || null }))
     : fallbackGallery;
@@ -265,20 +269,87 @@ const PrisePossessionCanoniquePage = () => {
 
       {/* TEMPS FORTS */}
       <section id="temps-forts" className="py-20 md:py-24 bg-ivory">
-        <div className="max-w-5xl mx-auto px-4">
+        <div className="max-w-3xl mx-auto px-4">
           <div className="text-center mb-12">
             <div className="inline-block mb-3 px-3 py-1 rounded-full border border-gold-light/40 bg-gold/10">
               <span className="text-gold-dark text-[10px] font-bold tracking-[0.2em] uppercase">Le jour J</span>
             </div>
             <h2 className="font-serif text-3xl md:text-4xl text-navy-dark mb-3">Temps forts de la journée</h2>
-            <p className="text-navy-dark/65 text-sm">Les moments clés publiés en direct depuis la cathédrale.</p>
+            <p className="text-navy-dark/65 text-sm">Le déroulé liturgique de la prise de possession canonique.</p>
           </div>
-          <div className="rounded-2xl border border-gold-light/30 bg-card p-10 text-center">
-            <Newspaper className="w-10 h-10 text-gold-dark mx-auto mb-3" />
-            <p className="text-navy-dark/70">Les temps forts seront publiés ici en direct le 30 mai 2026.</p>
-          </div>
+
+          {etapes.length === 0 ? (
+            <div className="rounded-2xl border border-gold-light/30 bg-card p-10 text-center">
+              <Newspaper className="w-10 h-10 text-gold-dark mx-auto mb-3" />
+              <p className="text-navy-dark/70">Les temps forts seront publiés ici en direct le 30 mai 2026.</p>
+            </div>
+          ) : (
+            <ol className="relative ml-5 md:ml-7">
+              {/* Ligne verticale */}
+              <span className="absolute left-0 top-2 bottom-2 w-0.5 bg-gradient-to-b from-gold-light/40 via-gold-light/30 to-gold-light/10" aria-hidden="true" />
+              {etapes.map((e, i) => {
+                const Icon = tempsFortsIcons[i % tempsFortsIcons.length];
+                const isDone = e.status === "done";
+                const isCurrent = e.status === "in_progress";
+                return (
+                  <li
+                    key={e.id}
+                    className="relative pl-10 md:pl-12 pb-7 last:pb-0 animate-fade-in"
+                    style={{ animationDelay: `${i * 70}ms` }}
+                  >
+                    {/* Pastille */}
+                    <span
+                      className={`absolute -left-[14px] md:-left-[18px] top-1 flex items-center justify-center w-9 h-9 rounded-full border-2 shadow-sm transition-all ${
+                        isDone
+                          ? "bg-[hsl(142_55%_45%)] border-[hsl(142_55%_38%)] text-white"
+                          : isCurrent
+                          ? "gold-gradient border-gold-dark text-navy-dark scale-110 ring-4 ring-gold/30 animate-pulse"
+                          : "bg-secondary border-gold-light/40 text-navy-dark/50"
+                      }`}
+                      aria-hidden="true"
+                    >
+                      {isDone ? <CheckCircle2 className="w-5 h-5" /> : <Icon className="w-4 h-4" />}
+                    </span>
+
+                    <div
+                      className={`rounded-xl border p-4 md:p-5 transition-all ${
+                        isCurrent
+                          ? "border-gold-light/60 bg-gold/10 shadow-md"
+                          : isDone
+                          ? "border-gold-light/20 bg-card"
+                          : "border-gold-light/20 bg-card/70"
+                      } ${e.status === "upcoming" ? "opacity-80" : ""}`}
+                    >
+                      <div className="flex flex-wrap items-center gap-2 mb-1">
+                        {e.time_label && (
+                          <span className="inline-flex items-center gap-1 text-xs font-bold tracking-wider uppercase text-gold-dark">
+                            <Clock className="w-3.5 h-3.5" /> {e.time_label}
+                          </span>
+                        )}
+                        {isCurrent && (
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold tracking-[0.15em] uppercase text-gold-dark bg-gold/20 rounded-full px-2 py-0.5">
+                            En cours
+                          </span>
+                        )}
+                        {isDone && (
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold tracking-[0.15em] uppercase text-[hsl(142_45%_35%)] bg-[hsl(142_55%_45%)]/15 rounded-full px-2 py-0.5">
+                            Terminé
+                          </span>
+                        )}
+                      </div>
+                      <h3 className={`font-serif text-lg leading-snug ${isCurrent ? "text-navy-dark" : "text-navy-dark"}`}>{e.title}</h3>
+                      {e.description && (
+                        <p className="text-sm text-navy-dark/70 leading-relaxed mt-1">{e.description}</p>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
         </div>
       </section>
+
 
       {/* GALERIE */}
       <section id="galerie" className="py-20 md:py-24 bg-secondary/40">

@@ -524,6 +524,39 @@ export type Database = {
           },
         ]
       }
+      prise_possession_etapes: {
+        Row: {
+          created_at: string
+          description: string | null
+          display_order: number
+          id: string
+          status: string
+          time_label: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          display_order?: number
+          id?: string
+          status?: string
+          time_label?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          display_order?: number
+          id?: string
+          status?: string
+          time_label?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
