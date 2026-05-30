@@ -17,7 +17,7 @@ import {
   SidebarTrigger,
   SidebarInset,
 } from "@/components/ui/sidebar";
-import { Loader2, LogOut, Home, Newspaper, Calendar, MessageCircle, Image as ImageIcon, Radio, Church, Users, FileText, ScrollText, Images, ListChecks } from "lucide-react";
+import { Loader2, LogOut, Home, Newspaper, Calendar, MessageCircle, Image as ImageIcon, Radio, Church, Users, FileText, ScrollText, Images, ListChecks, ImageOff } from "lucide-react";
 import armoiries from "@/assets/armoiries-gaglo.jpg";
 import { ArticlesAdmin } from "@/components/admin/ArticlesAdmin";
 import { EventsAdmin } from "@/components/admin/EventsAdmin";
@@ -30,8 +30,9 @@ import { ResourcesAdmin } from "@/components/admin/ResourcesAdmin";
 import { NominationsAdmin } from "@/components/admin/NominationsAdmin";
 import { GalleryAdmin } from "@/components/admin/GalleryAdmin";
 import { TempsFortsAdmin } from "@/components/admin/TempsFortsAdmin";
+import { PhotosVisibilityAdmin } from "@/components/admin/PhotosVisibilityAdmin";
 
-type SectionKey = "articles" | "events" | "archbishop" | "nominations" | "gallery" | "tempsforts" | "media" | "live" | "paroisses" | "resources" | "users";
+type SectionKey = "articles" | "events" | "archbishop" | "nominations" | "gallery" | "tempsforts" | "media" | "live" | "paroisses" | "resources" | "photos" | "users";
 
 const sections: { key: SectionKey; label: string; icon: typeof Newspaper; adminOnly?: boolean }[] = [
   { key: "articles", label: "Actualités", icon: Newspaper },
@@ -44,6 +45,7 @@ const sections: { key: SectionKey; label: string; icon: typeof Newspaper; adminO
   { key: "live", label: "Live YouTube", icon: Radio },
   { key: "paroisses", label: "Paroisses", icon: Church },
   { key: "resources", label: "Ressources", icon: FileText },
+  { key: "photos", label: "Affichage photos", icon: ImageOff },
   { key: "users", label: "Utilisateurs", icon: Users, adminOnly: true },
 ];
 
@@ -58,6 +60,7 @@ const sectionTitles: Record<SectionKey, string> = {
   live: "Live YouTube",
   paroisses: "Paroisses",
   resources: "Ressources",
+  photos: "Affichage des photographies",
   users: "Utilisateurs",
 };
 
@@ -103,6 +106,7 @@ const AdminPage = () => {
       case "live": return <LiveAdmin />;
       case "paroisses": return <ParoissesAdmin />;
       case "resources": return <ResourcesAdmin />;
+      case "photos": return <PhotosVisibilityAdmin />;
       case "users": return isAdmin ? <UsersAdmin /> : null;
     }
   };

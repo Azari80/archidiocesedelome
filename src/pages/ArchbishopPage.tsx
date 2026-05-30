@@ -3,7 +3,9 @@ import { ArrowLeft, Cross, Mail, Newspaper } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Seo from "@/components/Seo";
+import { usePhotosPublished } from "@/hooks/usePhotosPublished";
 import archbishopImg from "@/assets/gaglo-officiel-portrait.png";
+import armoiries from "@/assets/armoiries-mgr-gaglo.jpeg";
 import galleryCathedral from "@/assets/gallery-cathedral.jpg";
 import galleryInterior from "@/assets/gallery-interior.jpg";
 import galleryCathedralPalm from "@/assets/gallery-cathedral-palm.jpg";
@@ -18,8 +20,7 @@ const timelineItems = [
   { year: "2026", text: "Archevêque métropolitain de Lomé" },
 ];
 
-const galleryImages = [
-  { src: archbishopImg, alt: "Portrait officiel de Mgr Gaglo", caption: "Portrait officiel" },
+const cathedralGallery = [
   { src: galleryCathedral, alt: "Cathédrale du Sacré-Cœur de Lomé", caption: "Cathédrale du Sacré-Cœur" },
   { src: galleryInterior, alt: "Intérieur de la Cathédrale", caption: "Nef de la Cathédrale" },
   { src: galleryCathedralPalm, alt: "Clochers de la Cathédrale", caption: "Les clochers de Lomé" },
@@ -29,6 +30,19 @@ const archbishopList = emerites.filter((e) => e.basePath === "archeveques-emerit
 const adminList = emerites.filter((e) => e.basePath === "administrateur-apostolique");
 
 const ArchbishopPage = () => {
+  const { published: photosPublished } = usePhotosPublished();
+  const galleryImages = [
+    {
+      src: photosPublished ? archbishopImg : armoiries,
+      alt: photosPublished
+        ? "Portrait officiel de Mgr Gaglo"
+        : "Armoiries épiscopales de Mgr Isaac Jogues Gaglo — In finem dilexit eos",
+      caption: photosPublished ? "Portrait officiel" : "Armoiries épiscopales",
+      contain: !photosPublished,
+    },
+    ...cathedralGallery.map((g) => ({ ...g, contain: false })),
+  ];
+
   return (
     <div className="min-h-screen bg-background">
       <Seo
@@ -44,14 +58,26 @@ const ArchbishopPage = () => {
           <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16">
             <div className="relative w-64 md:w-80 flex-shrink-0">
               <div className="absolute -inset-3 rounded-2xl gold-gradient opacity-20 blur-sm" />
-              <img
-                src={archbishopImg}
-                alt="Son Excellence Mgr Isaac Jogues Kodjo Agbéménya Gaglo"
-                style={{ objectPosition: "center top" }}
-                className="relative w-full rounded-2xl shadow-xl object-cover aspect-[3/4]"
-                loading="eager"
-                decoding="async"
-              />
+              {photosPublished ? (
+                <img
+                  src={archbishopImg}
+                  alt="Son Excellence Mgr Isaac Jogues Kodjo Agbéménya Gaglo"
+                  style={{ objectPosition: "center top" }}
+                  className="relative w-full rounded-2xl shadow-xl object-cover aspect-[3/4]"
+                  loading="eager"
+                  decoding="async"
+                />
+              ) : (
+                <div className="relative w-full rounded-2xl shadow-xl bg-ivory border border-gold-light/30 aspect-[3/4] flex items-center justify-center p-5">
+                  <img
+                    src={armoiries}
+                    alt="Armoiries épiscopales de Mgr Isaac Jogues Kodjo Agbéménya Gaglo — In finem dilexit eos"
+                    className="w-full h-full object-contain"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+              )}
             </div>
             <div className="text-center md:text-left flex-1">
               <div className="inline-flex items-center gap-2 mb-4 px-3 py-1.5 rounded-full border border-gold-light/30 bg-gold/10">
@@ -245,12 +271,12 @@ const ArchbishopPage = () => {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {galleryImages.map((img, index) => (
-              <div key={index} className="group relative overflow-hidden rounded-xl aspect-square">
+              <div key={index} className={`group relative overflow-hidden rounded-xl aspect-square ${img.contain ? "bg-ivory border border-gold-light/30 p-4" : ""}`}>
                 <img
                   src={img.src}
                   alt={img.alt}
                   loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className={`w-full h-full group-hover:scale-105 transition-transform duration-500 ${img.contain ? "object-contain" : "object-cover"}`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
                   <span className="text-primary-foreground text-sm font-medium">{img.caption}</span>
