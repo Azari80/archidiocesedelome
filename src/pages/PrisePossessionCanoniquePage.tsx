@@ -11,10 +11,10 @@ import { useTempsForts } from "@/hooks/useTempsForts";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import cathedral from "@/assets/hero-cathedral.jpg";
 import portrait from "@/assets/gaglo-officiel-portrait.png";
-import prisePoster from "@/assets/prise-possession-canonique-hero.png";
+
 
 const TARGET = "2026-05-30T09:00:00+00:00";
-const LIVE_URL = "https://www.youtube.com/live/FZYc-SaOrZ8?si=1k2urUEvM6VW_22Q";
+
 const LIVE_VIDEO_ID = "FZYc-SaOrZ8";
 
 const useCountdown = () => {
