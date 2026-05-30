@@ -11,10 +11,10 @@ import { useTempsForts } from "@/hooks/useTempsForts";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import cathedral from "@/assets/hero-cathedral.jpg";
 import portrait from "@/assets/gaglo-officiel-portrait.png";
-import prisePoster from "@/assets/prise-possession-canonique-hero.png";
+
 
 const TARGET = "2026-05-30T09:00:00+00:00";
-const LIVE_URL = "https://www.youtube.com/live/FZYc-SaOrZ8?si=1k2urUEvM6VW_22Q";
+
 const LIVE_VIDEO_ID = "FZYc-SaOrZ8";
 
 const useCountdown = () => {
@@ -125,7 +125,7 @@ const PrisePossessionCanoniquePage = () => {
               <a href="#programme" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg gold-gradient text-navy-dark text-sm font-semibold shadow-lg hover:opacity-90 transition-opacity">
                 <CalendarDays className="w-4 h-4" /> Programme officiel
               </a>
-              <a href="#homelie" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-gold-light/50 text-primary-foreground text-sm font-medium backdrop-blur-sm hover:bg-gold/10 transition-colors">
+              <a href="/documents/livret-archidiocese-lome.pdf" download className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-gold-light/50 text-primary-foreground text-sm font-medium backdrop-blur-sm hover:bg-gold/10 transition-colors">
                 <Download className="w-4 h-4" /> Télécharger le livret
               </a>
               <a href="#galerie" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-gold-light/50 text-primary-foreground text-sm font-medium backdrop-blur-sm hover:bg-gold/10 transition-colors">
@@ -160,7 +160,7 @@ const PrisePossessionCanoniquePage = () => {
                   <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-[hsl(0_70%_75%)]">En direct</span>
                 </div>
                 <p className="font-serif gold-text text-lg md:text-xl mb-3">La cérémonie est en direct</p>
-                <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg gold-gradient text-navy-dark text-sm font-semibold shadow-lg hover:opacity-90 transition-opacity">
+                <a href="#live" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg gold-gradient text-navy-dark text-sm font-semibold shadow-lg hover:opacity-90 transition-opacity">
                   Suivre le direct <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
@@ -235,34 +235,17 @@ const PrisePossessionCanoniquePage = () => {
             Retrouvez ici la retransmission officielle de la messe et de la prise de possession canonique.
           </p>
           <div className="relative rounded-2xl overflow-hidden border border-gold-light/30 shadow-2xl aspect-video bg-black">
-            {cd.done ? (
-              <iframe
-                className="absolute inset-0 w-full h-full"
-                src={`https://www.youtube.com/embed/${live?.youtubeVideoId ?? LIVE_VIDEO_ID}?rel=0&autoplay=1`}
-                title={live?.title ?? "Prise de possession canonique de Mgr Isaac Jogues Gaglo"}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            ) : (
-              <>
-                <img
-                  src={prisePoster}
-                  alt="Affiche officielle — Prise de possession canonique de Mgr Isaac Jogues Gaglo"
-                  className="absolute inset-0 w-full h-full object-cover"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/80 via-navy-dark/10 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-4 md:p-6 text-center">
-                  <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg gold-gradient text-navy-dark text-sm font-semibold shadow-lg hover:opacity-90 transition-opacity">
-                    Suivre le direct <ArrowRight className="w-4 h-4" />
-                  </a>
-                  <p className="text-primary-foreground/85 text-xs md:text-sm tracking-wide mt-3">
-                    Direct disponible le 30 mai 2026 à 9h00
-                  </p>
-                </div>
-              </>
-            )}
+            <iframe
+              className="absolute inset-0 w-full h-full"
+              src={`https://www.youtube.com/embed/${live?.youtubeVideoId ?? LIVE_VIDEO_ID}?rel=0`}
+              title={live?.title ?? "Prise de possession canonique de Mgr Isaac Jogues Gaglo"}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
           </div>
+          <p className="text-primary-foreground/70 text-xs md:text-sm tracking-wide mt-4">
+            Direct disponible le 30 mai 2026 à 9h00 — directement ici sur le site.
+          </p>
         </div>
       </section>
 
