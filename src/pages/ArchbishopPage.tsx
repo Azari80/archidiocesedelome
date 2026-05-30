@@ -271,12 +271,12 @@ const ArchbishopPage = () => {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {galleryImages.map((img, index) => (
-              <div key={index} className="group relative overflow-hidden rounded-xl aspect-square">
+              <div key={index} className={`group relative overflow-hidden rounded-xl aspect-square ${img.contain ? "bg-ivory border border-gold-light/30 p-4" : ""}`}>
                 <img
                   src={img.src}
                   alt={img.alt}
                   loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className={`w-full h-full group-hover:scale-105 transition-transform duration-500 ${img.contain ? "object-contain" : "object-cover"}`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
                   <span className="text-primary-foreground text-sm font-medium">{img.caption}</span>
