@@ -318,25 +318,51 @@ const PrisePossessionCanoniquePage = () => {
             </div>
             <h2 className="font-serif text-3xl md:text-4xl text-navy-dark">Une journée historique en images</h2>
           </div>
-          <div className="columns-2 md:columns-3 gap-4 space-y-4">
-            {galleryItems.map((item, i) => (
-              <button key={i} onClick={() => setLightbox(item.src)} className="relative block w-full break-inside-avoid overflow-hidden rounded-xl border border-gold-light/25 shadow-sm hover:shadow-xl transition-all group">
-                <img src={item.src} alt={item.caption ?? `Photo ${i + 1}`} loading="lazy" className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" />
-                {item.caption && (
-                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-dark/85 to-transparent text-primary-foreground text-xs font-medium px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity text-left">
-                    {item.caption}
-                  </span>
-                )}
-              </button>
-            ))}
-          </div>
+
+          {photosPublished ? (
+            <>
+              <div className="columns-2 md:columns-3 gap-4 space-y-4">
+                {galleryItems.map((item, i) => (
+                  <button key={i} onClick={() => setLightbox(item.src)} className="relative block w-full break-inside-avoid overflow-hidden rounded-xl border border-gold-light/25 shadow-sm hover:shadow-xl transition-all group">
+                    <img src={item.src} alt={item.caption ?? `Photo ${i + 1}`} loading="lazy" className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" />
+                    {item.caption && (
+                      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-dark/85 to-transparent text-primary-foreground text-xs font-medium px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity text-left">
+                        {item.caption}
+                      </span>
+                    )}
+                  </button>
+                ))}
+              </div>
+              <Dialog open={!!lightbox} onOpenChange={(v) => { if (!v) setLightbox(null); }}>
+                <DialogContent className="max-w-5xl bg-navy-dark border-gold-light/30 p-2">
+                  {lightbox && <img src={lightbox} alt="" className="w-full h-auto rounded-lg" />}
+                </DialogContent>
+              </Dialog>
+            </>
+          ) : (
+            <div className="max-w-2xl mx-auto">
+              <div className="relative overflow-hidden rounded-2xl border border-gold-light/30 bg-navy-dark text-center shadow-2xl">
+                <div className="absolute top-0 left-0 right-0 h-1 gold-gradient opacity-80" />
+                <div className="px-6 py-12 md:px-12 md:py-16">
+                  <div className="mx-auto mb-8 w-40 md:w-48">
+                    <div className="rounded-2xl bg-ivory p-5 shadow-xl border border-gold-light/30">
+                      <img src={armoiries} alt="Armoiries épiscopales de Mgr Isaac Jogues Gaglo — In finem dilexit eos" className="w-full h-auto object-contain" />
+                    </div>
+                  </div>
+                  <div className="w-12 h-0.5 gold-gradient mx-auto mb-6" />
+                  <p className="font-serif text-xl md:text-2xl gold-text leading-relaxed mb-3">
+                    Photographies officielles en cours de traitement.
+                  </p>
+                  <p className="text-primary-foreground/75 text-base md:text-lg">
+                    Elles seront publiées prochainement.
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
-        <Dialog open={!!lightbox} onOpenChange={(v) => { if (!v) setLightbox(null); }}>
-          <DialogContent className="max-w-5xl bg-navy-dark border-gold-light/30 p-2">
-            {lightbox && <img src={lightbox} alt="" className="w-full h-auto rounded-lg" />}
-          </DialogContent>
-        </Dialog>
       </section>
+
 
       {/* HOMELIE */}
       <section id="homelie" className="py-20 md:py-24 bg-ivory">
