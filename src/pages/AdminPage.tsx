@@ -17,7 +17,7 @@ import {
   SidebarTrigger,
   SidebarInset,
 } from "@/components/ui/sidebar";
-import { Loader2, LogOut, Home, Newspaper, Calendar, MessageCircle, Image as ImageIcon, Radio, Church, Users, FileText, ScrollText, Images } from "lucide-react";
+import { Loader2, LogOut, Home, Newspaper, Calendar, MessageCircle, Image as ImageIcon, Radio, Church, Users, FileText, ScrollText, Images, ListChecks } from "lucide-react";
 import armoiries from "@/assets/armoiries-gaglo.jpg";
 import { ArticlesAdmin } from "@/components/admin/ArticlesAdmin";
 import { EventsAdmin } from "@/components/admin/EventsAdmin";
@@ -39,6 +39,7 @@ const sections: { key: SectionKey; label: string; icon: typeof Newspaper; adminO
   { key: "archbishop", label: "Coin de l'Archevêque", icon: MessageCircle },
   { key: "nominations", label: "Nominations", icon: ScrollText },
   { key: "gallery", label: "Galerie historique", icon: Images },
+  { key: "tempsforts", label: "Temps forts", icon: ListChecks },
   { key: "media", label: "Médias", icon: ImageIcon },
   { key: "live", label: "Live YouTube", icon: Radio },
   { key: "paroisses", label: "Paroisses", icon: Church },
@@ -52,6 +53,7 @@ const sectionTitles: Record<SectionKey, string> = {
   archbishop: "Coin de l'Archevêque",
   nominations: "Nominations diocésaines",
   gallery: "Une journée historique en images",
+  tempsforts: "Temps forts de la journée",
   media: "Médias",
   live: "Live YouTube",
   paroisses: "Paroisses",
@@ -96,6 +98,7 @@ const AdminPage = () => {
       case "archbishop": return <ArchbishopPostsAdmin />;
       case "nominations": return <NominationsAdmin />;
       case "gallery": return <GalleryAdmin />;
+      case "tempsforts": return <TempsFortsAdmin />;
       case "media": return <MediaAdmin />;
       case "live": return <LiveAdmin />;
       case "paroisses": return <ParoissesAdmin />;
