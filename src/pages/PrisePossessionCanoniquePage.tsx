@@ -33,14 +33,8 @@ const useCountdown = () => {
   };
 };
 
-const programme = [
-  { time: "08h00", title: "Accueil des fidèles", desc: "Rassemblement à la Cathédrale Sacré-Cœur de Lomé." },
-  { time: "08h30", title: "Procession d'entrée", desc: "Cortège épiscopal et clergé diocésain." },
-  { time: "09h00", title: "Messe solennelle", desc: "Célébration eucharistique présidée par Mgr Isaac Jogues Gaglo." },
-  { time: "10h30", title: "Installation à la cathèdre", desc: "Lecture de la bulle pontificale et prise de possession canonique." },
-  { time: "11h30", title: "Allocutions officielles", desc: "Messages des autorités ecclésiastiques et civiles." },
-  { time: "12h15", title: "Bénédiction finale", desc: "Bénédiction solennelle et envoi en mission." },
-];
+
+
 
 const fallbackGallery: { src: string; caption: string | null }[] = [];
 
@@ -122,7 +116,7 @@ const PrisePossessionCanoniquePage = () => {
                 <span className="relative flex h-2 w-2"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span></span>
                 Suivre le direct
               </a>
-              <a href="#programme" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg gold-gradient text-navy-dark text-sm font-semibold shadow-lg hover:opacity-90 transition-opacity">
+              <a href="#temps-forts" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg gold-gradient text-navy-dark text-sm font-semibold shadow-lg hover:opacity-90 transition-opacity">
                 <CalendarDays className="w-4 h-4" /> Programme officiel
               </a>
               <a href="/documents/livret-archidiocese-lome.pdf" download className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-gold-light/50 text-primary-foreground text-sm font-medium backdrop-blur-sm hover:bg-gold/10 transition-colors">
@@ -193,33 +187,6 @@ const PrisePossessionCanoniquePage = () => {
             <p className="font-serif italic text-navy-dark mt-6">+ Isaac Jogues Kodjo Agbéménya Gaglo</p>
             <p className="text-xs text-navy-dark/60 tracking-wide uppercase">Archevêque nommé de Lomé</p>
           </div>
-        </div>
-      </section>
-
-      {/* PROGRAMME */}
-      <section id="programme" className="py-20 md:py-24 bg-secondary/40">
-        <div className="max-w-4xl mx-auto px-4">
-          <div className="text-center mb-12">
-            <div className="inline-block mb-3 px-3 py-1 rounded-full border border-gold-light/40 bg-gold/10">
-              <span className="text-gold-dark text-[10px] font-bold tracking-[0.2em] uppercase">Programme liturgique</span>
-            </div>
-            <h2 className="font-serif text-3xl md:text-4xl text-navy-dark">Déroulé de la journée</h2>
-          </div>
-          <ol className="relative border-l-2 border-gold-light/40 ml-4 md:ml-0 md:mx-auto md:max-w-2xl space-y-6">
-            {programme.map((p, i) => (
-              <li key={i} className="pl-8 relative">
-                <span className="absolute -left-[11px] top-1 w-5 h-5 rounded-full gold-gradient border-2 border-ivory shadow" />
-                <div className="rounded-xl bg-card border border-gold-light/25 shadow-sm p-5 hover:shadow-md hover:border-gold-light/50 transition-all">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Clock className="w-4 h-4 text-gold-dark" />
-                    <span className="text-xs font-bold tracking-wider uppercase text-gold-dark">{p.time}</span>
-                  </div>
-                  <h3 className="font-serif text-lg text-navy-dark mb-1">{p.title}</h3>
-                  <p className="text-sm text-navy-dark/70 leading-relaxed">{p.desc}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
