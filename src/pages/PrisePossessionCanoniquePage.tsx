@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import TopAnnouncementBar from "@/components/TopAnnouncementBar";
 import { useCurrentLive } from "@/hooks/useLiveStream";
 import { useGalleryPhotos } from "@/hooks/useGalleryPhotos";
+import { useTempsForts } from "@/hooks/useTempsForts";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import cathedral from "@/assets/hero-cathedral.jpg";
 import portrait from "@/assets/gaglo-officiel-portrait.png";
