@@ -1,0 +1,26 @@
+# Archidiocèse de Lomé
+
+> Portail officiel de l'Archidiocèse de Lomé (Église catholique au Togo) : actualités, prise de possession canonique de Mgr Isaac Jogues Gaglo, paroisses, services diocésains et vie de l'Église.
+
+## Pages
+
+- [Accueil](/): Présentation de l'Archidiocèse de Lomé et dernières actualités.
+- [Prise de possession canonique](/prise-de-possession-canonique): Cérémonie d'installation de Mgr Isaac Jogues Gaglo le 30 mai 2026.
+- [Nomination de l'Archevêque](/nomination-archeveque-lome-2026): Annonce officielle de la nomination de l'Archevêque de Lomé.
+- [L'Archevêque](/archeveque-de-lome): Biographie et mission de Mgr Isaac Jogues Gaglo.
+- [Paroisses](/paroisses): Annuaire des paroisses et doyennés de l'Archidiocèse.
+- [Sacrements](/sacrements): Les sacrements célébrés dans l'Archidiocèse.
+- [Contact](/contact): Coordonnées de l'Archevêché de Lomé.
+
+## Archidiocèse
+
+- [Histoire](/archidiocese/histoire): Histoire de l'Archidiocèse de Lomé.
+- [Organisation](/archidiocese/organisation): Organisation et gouvernance diocésaine.
+- [Nominations](/archidiocese/nominations): Nominations et mouvements du clergé.
+- [Services diocésains](/archidiocese/services): Présentation des services de l'Archidiocèse.
+
+## Optional
+
+- [Ressources](/ressources): Documents et ressources à télécharger.
+- [Contribuer](/contribuer): Soutenir l'Archidiocèse de Lomé.
+- [Œuvres et aumôneries](/oeuvres-aumoneries-institutions): Œuvres, aumôneries et institutions.

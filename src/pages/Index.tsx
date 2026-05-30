@@ -12,13 +12,34 @@ import TopAnnouncementBar from "@/components/TopAnnouncementBar";
 import WelcomeModal from "@/components/WelcomeModal";
 import EventHighlightSection from "@/components/home/EventHighlightSection";
 import PortalLaunchSection from "@/components/home/PortalLaunchSection";
+import Seo from "@/components/Seo";
+
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "Archidiocèse de Lomé",
+          url: "https://archidiocesedelome.tg",
+          description:
+            "Site officiel de l'Archidiocèse de Lomé, Église catholique au Togo.",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Lomé",
+            addressCountry: "TG",
+          },
+        }}
+      />
+      <h1 className="sr-only">
+        Archidiocèse de Lomé – Église catholique au Togo
+      </h1>
       <TopAnnouncementBar />
       <Navbar />
       <HeroSlider />
+
       <EventHighlightSection />
       <ParallaxSection
         quote="Là où deux ou trois sont rassemblés en mon nom, je suis au milieu d'eux."

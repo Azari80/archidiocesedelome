@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Calendar } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Seo from "@/components/Seo";
 import { useArticleBySlug, useArticles } from "@/hooks/useArticles";
 import NotFound from "./NotFound";
 
@@ -24,7 +25,25 @@ const ArticlePage = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title={article.title}
+        description={article.excerpt}
+        type="article"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: article.title,
+          description: article.excerpt,
+          datePublished: article.date,
+          author: { "@type": "Organization", name: "Archidiocèse de Lomé" },
+          publisher: {
+            "@type": "Organization",
+            name: "Archidiocèse de Lomé",
+          },
+        }}
+      />
       <Navbar />
+
 
       {/* Hero */}
       <section className="relative pt-28 md:pt-32 lg:pt-36">

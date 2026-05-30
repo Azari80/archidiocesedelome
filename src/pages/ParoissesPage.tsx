@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Search, MapPin, Clock, Church, Phone, Mail, Globe, Facebook, MessageCircle, X, ChevronRight, User } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Seo from "@/components/Seo";
 import { useParoissesData, useParoisseDetail, type ParoisseRow } from "@/hooks/useParoisses";
 
 const ParoissesPage = () => {
@@ -32,7 +33,20 @@ const ParoissesPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title="Paroisses et doyennés — Archidiocèse de Lomé"
+        description="Annuaire des paroisses et doyennés de l'Archidiocèse de Lomé : recherchez votre paroisse et accédez à sa fiche détaillée."
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "Paroisses de l'Archidiocèse de Lomé",
+          description:
+            "Annuaire des paroisses et doyennés de l'Archidiocèse de Lomé.",
+          url: "https://archidiocesedelome.tg/paroisses",
+        }}
+      />
       <Navbar />
+
 
       {/* Hero */}
       <section className="bg-navy-dark pt-32 md:pt-36 pb-12 px-4">

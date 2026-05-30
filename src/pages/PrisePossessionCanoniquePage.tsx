@@ -63,7 +63,7 @@ const PrisePossessionCanoniquePage = () => {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Prise de possession canonique de Mgr Isaac Jogues Gaglo | Archidiocèse de Lomé</title>
+        <title>Prise de possession canonique – Mgr Gaglo</title>
         <meta name="description" content="Suivez en direct la prise de possession canonique de Monseigneur Isaac Jogues Gaglo et découvrez le nouveau portail officiel de l'Archidiocèse de Lomé." />
         <link rel="canonical" href="https://archidiocesedelome.tg/prise-de-possession-canonique" />
         <meta property="og:type" content="article" />

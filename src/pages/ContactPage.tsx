@@ -1,11 +1,35 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Seo from "@/components/Seo";
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
 
 const ContactPage = () => {
   return (
     <div className="min-h-screen bg-background">
+      <Seo
+        title="Contact — Archidiocèse de Lomé"
+        description="Contactez l'Archevêché de Lomé : adresse, téléphone et courriel pour vos demandes pastorales, administratives ou d'information."
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          name: "Contact — Archidiocèse de Lomé",
+          url: "https://archidiocesedelome.tg/contact",
+          mainEntity: {
+            "@type": "Organization",
+            name: "Archidiocèse de Lomé",
+            telephone: "+228 22 21 22 02",
+            email: "contact@archidiocesedelome.tg",
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "Archevêché de Lomé, BP 348",
+              addressLocality: "Lomé",
+              addressCountry: "TG",
+            },
+          },
+        }}
+      />
       <Navbar />
+
 
       <section className="relative pt-32 md:pt-36 pb-12 md:pb-16 px-4 bg-navy-dark text-primary-foreground">
         <div className="max-w-4xl mx-auto text-center">
