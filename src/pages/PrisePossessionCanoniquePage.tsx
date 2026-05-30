@@ -48,11 +48,14 @@ const presseLinks = [
   { source: "Radio Maria Togo", title: "Couverture en direct de la prise de possession", url: "#" },
 ];
 
+const tempsFortsIcons = [Users, DoorOpen, Church, ScrollText, Crown, Handshake, Wine, PenLine, MessageSquareQuote, Sparkles];
+
 const PrisePossessionCanoniquePage = () => {
   const cd = useCountdown();
   const { live } = useCurrentLive();
   const [lightbox, setLightbox] = useState<string | null>(null);
   const { photos } = useGalleryPhotos("journee-historique");
+  const { etapes } = useTempsForts();
   const galleryItems = photos.length > 0
     ? photos.map((p) => ({ src: p.image_url, caption: p.caption || p.title || null }))
     : fallbackGallery;
