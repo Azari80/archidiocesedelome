@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 import TopAnnouncementBar from "@/components/TopAnnouncementBar";
 import WelcomeModal from "@/components/WelcomeModal";
 import EventHighlightSection from "@/components/home/EventHighlightSection";
+import FeaturedNewsSection from "@/components/home/FeaturedNewsSection";
 import PortalLaunchSection from "@/components/home/PortalLaunchSection";
 import Seo from "@/components/Seo";
 
