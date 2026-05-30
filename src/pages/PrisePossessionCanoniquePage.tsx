@@ -8,9 +8,11 @@ import TopAnnouncementBar from "@/components/TopAnnouncementBar";
 import { useCurrentLive } from "@/hooks/useLiveStream";
 import { useGalleryPhotos } from "@/hooks/useGalleryPhotos";
 import { useTempsForts } from "@/hooks/useTempsForts";
+import { usePhotosPublished } from "@/hooks/usePhotosPublished";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import cathedral from "@/assets/hero-cathedral.jpg";
 import portrait from "@/assets/gaglo-officiel-portrait.png";
+import armoiries from "@/assets/armoiries-mgr-gaglo.jpeg";
 
 
 const TARGET = "2026-05-30T09:00:00+00:00";
