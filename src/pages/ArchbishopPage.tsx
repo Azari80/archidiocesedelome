@@ -38,8 +38,9 @@ const ArchbishopPage = () => {
         ? "Portrait officiel de Mgr Gaglo"
         : "Armoiries épiscopales de Mgr Isaac Jogues Gaglo — In finem dilexit eos",
       caption: photosPublished ? "Portrait officiel" : "Armoiries épiscopales",
+      contain: !photosPublished,
     },
-    ...cathedralGallery,
+    ...cathedralGallery.map((g) => ({ ...g, contain: false })),
   ];
 
   return (
