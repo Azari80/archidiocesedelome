@@ -11,6 +11,7 @@ const slides = articles.map((a) => ({
   cta: a.cta,
   href: `/actualites/${a.slug}`,
   countdownTo: a.countdownTo,
+  archive: a.archive,
   hideOverlay: a.hideSlideOverlay,
   objectPosition: a.slideObjectPosition,
   objectFit: a.slideObjectFit ?? "cover",
