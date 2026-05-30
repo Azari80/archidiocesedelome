@@ -27,6 +27,8 @@ export type Article = {
   slideObjectPosition?: string;
   /** object-fit override for the slide ("cover" by default). Use "contain" to show the entire poster image. */
   slideObjectFit?: "cover" | "contain";
+  /** When true, the slide is rendered as an archived historical event (no countdown, archive CTAs). */
+  archive?: boolean;
 };
 
 export const articles: Article[] = [
