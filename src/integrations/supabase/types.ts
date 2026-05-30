@@ -70,7 +70,10 @@ export type Database = {
           cover_image_url: string | null
           created_at: string
           excerpt: string | null
+          featured_order: number
           id: string
+          is_featured: boolean
+          is_pinned: boolean
           published_at: string | null
           slug: string
           status: string
@@ -84,7 +87,10 @@ export type Database = {
           cover_image_url?: string | null
           created_at?: string
           excerpt?: string | null
+          featured_order?: number
           id?: string
+          is_featured?: boolean
+          is_pinned?: boolean
           published_at?: string | null
           slug: string
           status?: string
@@ -98,7 +104,10 @@ export type Database = {
           cover_image_url?: string | null
           created_at?: string
           excerpt?: string | null
+          featured_order?: number
           id?: string
+          is_featured?: boolean
+          is_pinned?: boolean
           published_at?: string | null
           slug?: string
           status?: string
@@ -308,6 +317,36 @@ export type Database = {
           updated_at?: string
           uploaded_by?: string | null
           url?: string
+        }
+        Relationships: []
+      }
+      news_categories: {
+        Row: {
+          created_at: string
+          display_order: number
+          id: string
+          is_active: boolean
+          name: string
+          slug: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          display_order?: number
+          id?: string
+          is_active?: boolean
+          name: string
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          display_order?: number
+          id?: string
+          is_active?: boolean
+          name?: string
+          slug?: string
+          updated_at?: string
         }
         Relationships: []
       }

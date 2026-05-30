@@ -10,6 +10,7 @@ import ArchbishopPage from "./pages/ArchbishopPage.tsx";
 import PrisePossessionCanoniquePage from "./pages/PrisePossessionCanoniquePage.tsx";
 import ParoissesPage from "./pages/ParoissesPage.tsx";
 import ArticlePage from "./pages/ArticlePage.tsx";
+import CentreMediaPage from "./pages/CentreMediaPage.tsx";
 import HistoirePage from "./pages/HistoirePage.tsx";
 import OrganisationPage from "./pages/OrganisationPage.tsx";
 import NominationsPage from "./pages/NominationsPage.tsx";
@@ -129,6 +130,8 @@ const App = () => (
           <Route path="/paroisses/:slug" element={<ParoissesPage />} />
 
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/actualites" element={<CentreMediaPage />} />
+          <Route path="/centre-media" element={<CentreMediaPage />} />
           <Route path="/actualites/:slug" element={<ArticlePage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

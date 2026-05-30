@@ -17,7 +17,7 @@ import {
   SidebarTrigger,
   SidebarInset,
 } from "@/components/ui/sidebar";
-import { Loader2, LogOut, Home, Newspaper, Calendar, MessageCircle, Image as ImageIcon, Radio, Church, Users, FileText, ScrollText, Images, ListChecks, ImageOff } from "lucide-react";
+import { Loader2, LogOut, Home, Newspaper, Calendar, MessageCircle, Image as ImageIcon, Radio, Church, Users, FileText, ScrollText, Images, ListChecks, ImageOff, Star, Tag } from "lucide-react";
 import armoiries from "@/assets/armoiries-gaglo.jpg";
 import { ArticlesAdmin } from "@/components/admin/ArticlesAdmin";
 import { EventsAdmin } from "@/components/admin/EventsAdmin";
@@ -31,11 +31,15 @@ import { NominationsAdmin } from "@/components/admin/NominationsAdmin";
 import { GalleryAdmin } from "@/components/admin/GalleryAdmin";
 import { TempsFortsAdmin } from "@/components/admin/TempsFortsAdmin";
 import { PhotosVisibilityAdmin } from "@/components/admin/PhotosVisibilityAdmin";
+import { FeaturedAdmin } from "@/components/admin/FeaturedAdmin";
+import { CategoriesAdmin } from "@/components/admin/CategoriesAdmin";
 
-type SectionKey = "articles" | "events" | "archbishop" | "nominations" | "gallery" | "tempsforts" | "media" | "live" | "paroisses" | "resources" | "photos" | "users";
+type SectionKey = "articles" | "featured" | "categories" | "events" | "archbishop" | "nominations" | "gallery" | "tempsforts" | "media" | "live" | "paroisses" | "resources" | "photos" | "users";
 
 const sections: { key: SectionKey; label: string; icon: typeof Newspaper; adminOnly?: boolean }[] = [
   { key: "articles", label: "Actualités", icon: Newspaper },
+  { key: "featured", label: "À la Une", icon: Star },
+  { key: "categories", label: "Catégories", icon: Tag },
   { key: "events", label: "Agenda", icon: Calendar },
   { key: "archbishop", label: "Coin de l'Archevêque", icon: MessageCircle },
   { key: "nominations", label: "Nominations", icon: ScrollText },
@@ -51,6 +55,8 @@ const sections: { key: SectionKey; label: string; icon: typeof Newspaper; adminO
 
 const sectionTitles: Record<SectionKey, string> = {
   articles: "Actualités",
+  featured: "À la Une de l'accueil",
+  categories: "Catégories du Centre Média",
   events: "Agenda",
   archbishop: "Coin de l'Archevêque",
   nominations: "Nominations diocésaines",
@@ -97,6 +103,8 @@ const AdminPage = () => {
   const renderSection = () => {
     switch (active) {
       case "articles": return <ArticlesAdmin />;
+      case "featured": return <FeaturedAdmin />;
+      case "categories": return <CategoriesAdmin />;
       case "events": return <EventsAdmin />;
       case "archbishop": return <ArchbishopPostsAdmin />;
       case "nominations": return <NominationsAdmin />;

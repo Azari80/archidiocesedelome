@@ -59,7 +59,7 @@ const Footer = () => {
               { l: "Paroisses", h: "/paroisses" },
               { l: "Sacrements", h: "/sacrements" },
               { l: "Services diocésains", h: "/archidiocese/services" },
-              { l: "Actualités", h: "/#actualites" },
+              { l: "Centre Média", h: "/actualites" },
               { l: "Contact", h: "/contact" },
             ].map((it) => (
               <li key={it.h}>

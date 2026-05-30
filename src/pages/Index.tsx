@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 import TopAnnouncementBar from "@/components/TopAnnouncementBar";
 import WelcomeModal from "@/components/WelcomeModal";
 import EventHighlightSection from "@/components/home/EventHighlightSection";
+import FeaturedNewsSection from "@/components/home/FeaturedNewsSection";
 import PortalLaunchSection from "@/components/home/PortalLaunchSection";
 import Seo from "@/components/Seo";
 
@@ -40,6 +41,7 @@ const Index = () => {
       <Navbar />
       <HeroSlider />
 
+      <FeaturedNewsSection />
       <EventHighlightSection />
       <ParallaxSection
         quote="Là où deux ou trois sont rassemblés en mon nom, je suis au milieu d'eux."

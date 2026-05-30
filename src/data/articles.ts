@@ -28,6 +28,14 @@ export type Article = {
   slideObjectFit?: "cover" | "contain";
   /** When true, the slide is rendered as an archived historical event (no countdown, archive CTAs). */
   archive?: boolean;
+  /** ISO date of publication (used for sorting in the Centre Média). */
+  publishedAt?: string;
+  /** Mise en avant « À la Une » sur l'accueil. */
+  isFeatured?: boolean;
+  /** Contenu épinglé (priorité d'affichage). */
+  isPinned?: boolean;
+  /** Ordre de mise en avant à la Une. */
+  featuredOrder?: number;
 };
 
 export const articles: Article[] = [
