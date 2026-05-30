@@ -160,7 +160,7 @@ const PrisePossessionCanoniquePage = () => {
                   <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-[hsl(0_70%_75%)]">En direct</span>
                 </div>
                 <p className="font-serif gold-text text-lg md:text-xl mb-3">La cérémonie est en direct</p>
-                <a href="https://www.archidiocesedelome.tg" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg gold-gradient text-navy-dark text-sm font-semibold shadow-lg hover:opacity-90 transition-opacity">
+                <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg gold-gradient text-navy-dark text-sm font-semibold shadow-lg hover:opacity-90 transition-opacity">
                   Suivre le direct <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
