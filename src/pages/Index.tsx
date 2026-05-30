@@ -41,6 +41,7 @@ const Index = () => {
       <Navbar />
       <HeroSlider />
 
+      <FeaturedNewsSection />
       <EventHighlightSection />
       <ParallaxSection
         quote="Là où deux ou trois sont rassemblés en mon nom, je suis au milieu d'eux."
