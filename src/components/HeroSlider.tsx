@@ -17,27 +17,11 @@ const slides = articles.map((a) => ({
   objectFit: a.slideObjectFit ?? "cover",
 }));
 
-const useCountdown = (target?: string) => {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    if (!target) return;
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, [target]);
-  if (!target) return null;
-  const diff = Math.max(0, new Date(target).getTime() - now);
-  const days = Math.floor(diff / 86_400_000);
-  const hours = Math.floor((diff % 86_400_000) / 3_600_000);
-  const minutes = Math.floor((diff % 3_600_000) / 60_000);
-  const seconds = Math.floor((diff % 60_000) / 1000);
-  return { days, hours, minutes, seconds };
-};
-
 const HeroSlider = () => {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
-  const countdown = useCountdown(slides[0].countdownTo);
+
 
   useEffect(() => {
     if (paused) return;
