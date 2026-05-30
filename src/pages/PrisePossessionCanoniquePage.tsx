@@ -116,7 +116,7 @@ const PrisePossessionCanoniquePage = () => {
                 <span className="relative flex h-2 w-2"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span></span>
                 Suivre le direct
               </a>
-              <a href="#programme" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg gold-gradient text-navy-dark text-sm font-semibold shadow-lg hover:opacity-90 transition-opacity">
+              <a href="#temps-forts" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg gold-gradient text-navy-dark text-sm font-semibold shadow-lg hover:opacity-90 transition-opacity">
                 <CalendarDays className="w-4 h-4" /> Programme officiel
               </a>
               <a href="/documents/livret-archidiocese-lome.pdf" download className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-gold-light/50 text-primary-foreground text-sm font-medium backdrop-blur-sm hover:bg-gold/10 transition-colors">
