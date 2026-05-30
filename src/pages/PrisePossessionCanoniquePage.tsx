@@ -260,16 +260,6 @@ const PrisePossessionCanoniquePage = () => {
               </>
             )}
           </div>
-          <div className="flex flex-wrap gap-3 justify-center mt-6">
-            {live?.youtubeUrl && (
-              <a href={live.youtubeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg gold-gradient text-navy-dark text-sm font-semibold hover:opacity-90 transition-opacity">
-                <ExternalLink className="w-4 h-4" /> Ouvrir sur YouTube
-              </a>
-            )}
-            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-gold-light/40 text-primary-foreground text-sm font-medium hover:bg-gold/10 transition-colors">
-              <ExternalLink className="w-4 h-4" /> Facebook Live
-            </a>
-          </div>
         </div>
       </section>
 
