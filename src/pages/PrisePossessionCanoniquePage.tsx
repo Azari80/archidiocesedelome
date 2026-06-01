@@ -152,13 +152,14 @@ const PrisePossessionCanoniquePage = () => {
               </>
             ) : (
               <div className="text-center py-2">
-                <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full bg-[hsl(0_70%_42%)]/20 border border-[hsl(0_70%_55%)]/40">
-                  <span className="relative flex h-2 w-2"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[hsl(0_70%_60%)] opacity-75"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-[hsl(0_70%_55%)]"></span></span>
-                  <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-[hsl(0_70%_75%)]">En direct</span>
+                <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full border border-gold-light/40 bg-gold/10">
+                  <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-gold-dark">JOURNÉE HISTORIQUE</span>
                 </div>
-                <p className="font-serif gold-text text-lg md:text-xl mb-3">La cérémonie est en direct</p>
+                <p className="font-serif gold-text text-lg md:text-xl mb-4 max-w-2xl mx-auto leading-relaxed">
+                  La prise de possession canonique de Mgr Isaac Jogues Kodjo Agbéménya Gaglo s'est déroulée le 30 mai 2026 à la Cathédrale Sacré-Cœur de Lomé.
+                </p>
                 <a href="#live" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg gold-gradient text-navy-dark text-sm font-semibold shadow-lg hover:opacity-90 transition-opacity">
-                  Suivre le direct <ArrowRight className="w-4 h-4" />
+                  Revoir la célébration <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
             )}
