@@ -16,7 +16,7 @@ export const MediaAdmin = () => {
   const [items, setItems] = useState<M[]>([]);
   const [loading, setLoading] = useState(true);
   const [open, setOpen] = useState(false);
-  const [form, setForm] = useState({ title: "", description: "", media_type: "image", url: "", thumbnail_url: "", category: "", status: "published" });
+  const [form, setForm] = useState({ title: "", description: "", media_type: "photo", url: "", thumbnail_url: "", category: "", status: "published" });
   const [uploading, setUploading] = useState(false);
 
   const load = async () => {
@@ -42,7 +42,7 @@ export const MediaAdmin = () => {
     if (error) return toast({ title: "Erreur", description: error.message, variant: "destructive" });
     toast({ title: "Média ajouté" });
     setOpen(false);
-    setForm({ title: "", description: "", media_type: "image", url: "", thumbnail_url: "", category: "", status: "published" });
+    setForm({ title: "", description: "", media_type: "photo", url: "", thumbnail_url: "", category: "", status: "published" });
     load();
   };
 
@@ -67,7 +67,7 @@ export const MediaAdmin = () => {
               <div>
                 <Label>Type</Label>
                 <select className="w-full h-10 rounded-md border border-input bg-background px-3" value={form.media_type} onChange={(e) => setForm({ ...form, media_type: e.target.value })}>
-                  <option value="image">Image</option>
+                  <option value="photo">Image</option>
                   <option value="video">Vidéo</option>
                   <option value="document">Document</option>
                   <option value="audio">Audio</option>
@@ -93,7 +93,7 @@ export const MediaAdmin = () => {
           {items.map((m) => (
             <div key={m.id} className="border border-border rounded-lg overflow-hidden group">
               <div className="aspect-square bg-muted flex items-center justify-center overflow-hidden">
-                {m.media_type === "image" ? (
+                {m.media_type === "photo" || m.media_type === "image" ? (
                   <img src={m.thumbnail_url || m.url} alt={m.title} className="w-full h-full object-cover" />
                 ) : (
                   <Icon t={m.media_type} />
