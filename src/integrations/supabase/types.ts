@@ -85,6 +85,7 @@ export type Database = {
           pull_quote: string | null
           show_in_slider: boolean
           slider_order: number
+          slider_position: string | null
           slug: string
           status: string
           title: string
@@ -110,6 +111,7 @@ export type Database = {
           pull_quote?: string | null
           show_in_slider?: boolean
           slider_order?: number
+          slider_position?: string | null
           slug: string
           status?: string
           title: string
@@ -135,6 +137,7 @@ export type Database = {
           pull_quote?: string | null
           show_in_slider?: boolean
           slider_order?: number
+          slider_position?: string | null
           slug?: string
           status?: string
           title?: string
