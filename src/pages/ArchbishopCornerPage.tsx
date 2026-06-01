@@ -1,7 +1,8 @@
+import { Link } from "react-router-dom";
 import SectionPage from "@/components/SectionPage";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useArchbishopPosts, type ArchbishopCategory, type ArchbishopPost } from "@/hooks/useArchbishopPosts";
-import { CalendarDays, BookOpen, Mic, ScrollText, FileText, MessageCircle, Download, ExternalLink } from "lucide-react";
+import { CalendarDays, BookOpen, Mic, ScrollText, FileText, MessageCircle, Download, ArrowRight } from "lucide-react";
 import archbishopImg from "@/assets/gaglo-officiel-portrait.png";
 
 const TABS: { key: ArchbishopCategory; label: string; Icon: typeof CalendarDays }[] = [
