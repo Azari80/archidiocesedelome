@@ -60,9 +60,9 @@ export const MediaAdmin = () => {
       action={
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild><Button size="sm"><Plus className="w-4 h-4 mr-1" /> Ajouter</Button></DialogTrigger>
-          <DialogContent className="max-w-xl">
-            <DialogHeader><DialogTitle>Nouveau média</DialogTitle></DialogHeader>
-            <div className="space-y-3">
+          <DialogContent className="max-w-xl max-h-[90vh] flex flex-col p-0 gap-0">
+            <DialogHeader className="px-6 pt-6 pb-3 border-b border-border shrink-0"><DialogTitle>Nouveau média</DialogTitle></DialogHeader>
+            <div className="space-y-3 overflow-y-auto px-6 py-4 flex-1">
               <div><Label>Titre</Label><Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></div>
               <div>
                 <Label>Type</Label>
@@ -82,7 +82,10 @@ export const MediaAdmin = () => {
               <div><Label>Vignette (optionnel)</Label><Input value={form.thumbnail_url} onChange={(e) => setForm({ ...form, thumbnail_url: e.target.value })} /></div>
               <div><Label>Catégorie</Label><Input value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} /></div>
               <div><Label>Description</Label><Textarea rows={2} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></div>
-              <Button className="w-full" onClick={save} disabled={!form.url || !form.title}>Enregistrer</Button>
+            </div>
+            <div className="flex justify-end gap-2 px-6 py-4 border-t border-border bg-background shrink-0">
+              <Button variant="outline" onClick={() => setOpen(false)}>Annuler</Button>
+              <Button onClick={save} disabled={!form.url || !form.title}>Enregistrer</Button>
             </div>
           </DialogContent>
         </Dialog>
