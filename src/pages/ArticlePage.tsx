@@ -84,16 +84,44 @@ const ArticlePage = () => {
       {/* Body */}
       <section className="py-12 md:py-16 px-4 bg-ivory">
         <div className="max-w-3xl mx-auto">
-          {article.body.map((p, i) => (
-            <p
-              key={i}
-              className="text-base md:text-lg text-foreground/85 leading-relaxed mb-5 font-light"
-            >
-              {p}
-            </p>
-          ))}
+          {article.caption && (
+            <p className="text-xs text-muted-foreground italic mb-6 -mt-4">{article.caption}</p>
+          )}
+          {article.content && article.content.trim()
+            ? renderRichText(article.content)
+            : article.body.map((p, i) => (
+                <p key={i} className="text-base md:text-lg text-foreground/85 leading-relaxed mb-5 font-light">
+                  {p}
+                </p>
+              ))}
+
+          {article.pullQuote && (
+            <blockquote className="border-l-4 border-gold pl-5 my-8 italic font-serif text-xl md:text-2xl text-foreground/80">
+              {article.pullQuote}
+            </blockquote>
+          )}
+
+          {article.videoUrl && youtubeId(article.videoUrl) && (
+            <div className="aspect-video my-8 rounded-xl overflow-hidden border border-border">
+              <iframe
+                src={`https://www.youtube.com/embed/${youtubeId(article.videoUrl)}`}
+                title="Vidéo associée"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="w-full h-full"
+              />
+            </div>
+          )}
+
+          {article.pdfUrl && (
+            <a href={article.pdfUrl} target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 mt-4 px-5 py-3 rounded-lg gold-gradient text-navy-dark font-semibold text-sm hover:opacity-90 transition-opacity">
+              Télécharger le document (PDF)
+            </a>
+          )}
         </div>
       </section>
+
 
       {/* Galerie */}
       {article.gallery && article.gallery.length > 0 && (
