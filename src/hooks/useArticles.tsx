@@ -187,3 +187,31 @@ export const useArticleBySlug = (slug: string | undefined) => {
 
   return { article, loading };
 };
+
+/** Articles à afficher dans le slider principal (cochés « Afficher dans le slider »). */
+export const useSliderArticles = () => {
+  const [articles, setArticles] = useState<Article[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const { data } = await supabase
+        .from("articles")
+        .select("*")
+        .eq("status", "published")
+        .eq("show_in_slider", true)
+        .lte("published_at", new Date().toISOString())
+        .order("slider_order", { ascending: true })
+        .order("published_at", { ascending: false, nullsFirst: false });
+      if (cancelled) return;
+      setArticles((data ?? []).map((r) => toArticle(r as DbArticle)));
+      setLoading(false);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  return { articles, loading };
+};
