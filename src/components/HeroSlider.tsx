@@ -69,7 +69,7 @@ const HeroSlider = () => {
 
   return (
     <section
-      className="relative w-full h-[92vh] min-h-[560px] overflow-hidden pt-28 md:pt-32 lg:pt-36 bg-navy-dark"
+      className="relative w-full h-[55vh] min-h-[450px] md:h-[75vh] md:min-h-[650px] md:max-h-[850px] overflow-hidden pt-28 md:pt-32 lg:pt-36 bg-navy-dark"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={onTouchStart}
@@ -105,17 +105,19 @@ const HeroSlider = () => {
               height={1080}
               style={{
                 objectFit: isContain ? "contain" : "cover",
-                objectPosition: slide.objectPosition ?? "center",
+                objectPosition: slide.objectPosition ?? "center center",
               }}
-              className={`absolute inset-0 w-full h-full transition-transform duration-[9000ms] ease-out ${
-                active && !isContain ? "scale-110" : "scale-100"
+              className={`absolute inset-0 w-full h-full transition-transform duration-[8000ms] ease-out ${
+                active && !isContain ? "scale-105" : "scale-100"
               }`}
               loading={i === 0 ? "eager" : "lazy"}
               fetchPriority={i === 0 ? "high" : "auto"}
               decoding={i === 0 ? "async" : undefined}
             />
 
-            <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/85 via-navy-dark/25 to-navy-dark/40" />
+            {/* Dégradé institutionnel : latéral (lisibilité du texte) + bas (ancrage du contenu) */}
+            <div className="absolute inset-0 bg-gradient-to-r from-navy-dark/70 via-navy-dark/30 to-navy-dark/10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/85 via-transparent to-navy-dark/20" />
 
             <div className="relative z-10 h-full flex items-end pb-20 md:pb-24 px-4 sm:px-8">
               <div className="max-w-3xl mx-auto md:mx-0 md:ml-[8%] text-center md:text-left">

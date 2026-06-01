@@ -32,7 +32,17 @@ type Article = {
   pdf_url?: string | null;
   video_url?: string | null;
   gallery_urls?: unknown;
+  slider_position?: string | null;
 };
+
+const SLIDER_POSITIONS = [
+  { v: "center center", l: "Centre" },
+  { v: "center top", l: "Haut (visages)" },
+  { v: "center bottom", l: "Bas" },
+  { v: "left center", l: "Gauche" },
+  { v: "right center", l: "Droite" },
+  { v: "custom", l: "Personnalisée" },
+];
 
 const ARTICLE_TYPES = [
   { v: "", l: "—" },
@@ -64,6 +74,7 @@ export const ArticlesAdmin = () => {
     cover_image_url: "", status: "draft", published_at: "",
     show_in_slider: false, slider_order: 0, article_type: "",
     pull_quote: "", caption: "", pdf_url: "", video_url: "", gallery: [] as string[],
+    slider_position: "center center", slider_position_custom: "",
   });
 
   const load = async () => {
@@ -80,12 +91,15 @@ export const ArticlesAdmin = () => {
     setForm({
       title: "", slug: "", excerpt: "", content: "", category: "", cover_image_url: "", status: "draft", published_at: "",
       show_in_slider: false, slider_order: 0, article_type: "", pull_quote: "", caption: "", pdf_url: "", video_url: "", gallery: [],
+      slider_position: "center center", slider_position_custom: "",
     });
   };
 
   const openEdit = (a: Article) => {
     setEditing(a);
     setPreview(false);
+    const pos = a.slider_position ?? "center center";
+    const isPreset = SLIDER_POSITIONS.some((p) => p.v === pos && p.v !== "custom");
     setForm({
       title: a.title, slug: a.slug, excerpt: a.excerpt ?? "", content: a.content,
       category: a.category ?? "", cover_image_url: a.cover_image_url ?? "", status: a.status,
@@ -94,6 +108,8 @@ export const ArticlesAdmin = () => {
       article_type: a.article_type ?? "", pull_quote: a.pull_quote ?? "", caption: a.caption ?? "",
       pdf_url: a.pdf_url ?? "", video_url: a.video_url ?? "",
       gallery: Array.isArray(a.gallery_urls) ? (a.gallery_urls as string[]) : [],
+      slider_position: isPreset ? pos : "custom",
+      slider_position_custom: isPreset ? "" : pos,
     });
     setOpen(true);
   };
@@ -128,6 +144,9 @@ export const ArticlesAdmin = () => {
       pdf_url: form.pdf_url || null,
       video_url: form.video_url || null,
       gallery_urls: form.gallery,
+      slider_position: (form.slider_position === "custom"
+        ? form.slider_position_custom.trim() || null
+        : form.slider_position) || null,
     };
     const { error } = editing
       ? await supabase.from("articles").update(payload).eq("id", editing.id)
@@ -188,9 +207,23 @@ export const ArticlesAdmin = () => {
                   <span className="text-sm font-medium">Afficher dans le slider principal</span>
                 </label>
                 {form.show_in_slider && (
-                  <div className="flex items-center gap-2 pl-6">
-                    <Label className="text-xs">Ordre dans le slider</Label>
-                    <Input type="number" className="w-24 h-8" value={form.slider_order} onChange={(e) => setForm({ ...form, slider_order: Number(e.target.value) })} />
+                  <div className="space-y-2 pl-6">
+                    <div className="flex items-center gap-2">
+                      <Label className="text-xs">Ordre dans le slider</Label>
+                      <Input type="number" className="w-24 h-8" value={form.slider_order} onChange={(e) => setForm({ ...form, slider_order: Number(e.target.value) })} />
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Label className="text-xs whitespace-nowrap">Position de l'image</Label>
+                      <select className="h-8 rounded-md border border-input bg-background px-2 text-sm" value={form.slider_position} onChange={(e) => setForm({ ...form, slider_position: e.target.value })}>
+                        {SLIDER_POSITIONS.map((p) => <option key={p.v} value={p.v}>{p.l}</option>)}
+                      </select>
+                    </div>
+                    {form.slider_position === "custom" && (
+                      <div className="flex items-center gap-2">
+                        <Input className="h-8 text-sm" value={form.slider_position_custom} onChange={(e) => setForm({ ...form, slider_position_custom: e.target.value })} placeholder="ex : 50% 30%" />
+                      </div>
+                    )}
+                    <p className="text-xs text-muted-foreground">Choisissez « Haut (visages) » pour les portraits et photos de groupe afin d'éviter de couper les visages.</p>
                   </div>
                 )}
               </div>

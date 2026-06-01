@@ -24,6 +24,7 @@ type DbArticle = {
   pdf_url?: string | null;
   video_url?: string | null;
   gallery_urls?: unknown;
+  slider_position?: string | null;
 };
 
 const toGallery = (g: unknown): string[] | undefined => {
@@ -65,6 +66,7 @@ const toArticle = (row: DbArticle): Article => ({
   pdfUrl: row.pdf_url ?? undefined,
   videoUrl: row.video_url ?? undefined,
   gallery: toGallery(row.gallery_urls),
+  slideObjectPosition: row.slider_position || undefined,
   content: row.content || "",
   body: (row.content || "").split(/\n\s*\n/).filter(Boolean),
 });
