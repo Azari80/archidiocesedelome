@@ -53,6 +53,7 @@ const toLocalInput = (iso: string | null) => {
 
 export const ArticlesAdmin = () => {
   const { toast } = useToast();
+  const { categories } = useCategories();
   const [items, setItems] = useState<Article[]>([]);
   const [loading, setLoading] = useState(true);
   const [open, setOpen] = useState(false);
