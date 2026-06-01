@@ -98,6 +98,8 @@ export const ArticlesAdmin = () => {
   const openEdit = (a: Article) => {
     setEditing(a);
     setPreview(false);
+    const pos = a.slider_position ?? "center center";
+    const isPreset = SLIDER_POSITIONS.some((p) => p.v === pos && p.v !== "custom");
     setForm({
       title: a.title, slug: a.slug, excerpt: a.excerpt ?? "", content: a.content,
       category: a.category ?? "", cover_image_url: a.cover_image_url ?? "", status: a.status,
@@ -106,6 +108,8 @@ export const ArticlesAdmin = () => {
       article_type: a.article_type ?? "", pull_quote: a.pull_quote ?? "", caption: a.caption ?? "",
       pdf_url: a.pdf_url ?? "", video_url: a.video_url ?? "",
       gallery: Array.isArray(a.gallery_urls) ? (a.gallery_urls as string[]) : [],
+      slider_position: isPreset ? pos : "custom",
+      slider_position_custom: isPreset ? "" : pos,
     });
     setOpen(true);
   };
