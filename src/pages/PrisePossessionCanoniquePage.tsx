@@ -186,16 +186,24 @@ const PrisePossessionCanoniquePage = () => {
             </div>
             <h2 className="font-serif text-3xl md:text-4xl text-navy-dark mb-5">À l'Église-Famille de Dieu à Lomé</h2>
             <p className="text-navy-dark/80 leading-relaxed mb-4">
-              « Bien-aimés frères et sœurs, c'est dans un esprit de profonde action de grâce et de
-              communion fraternelle que je m'apprête à recevoir la charge pastorale de cette
-              Église particulière de Lomé. »
+              « Bien-aimés frères et sœurs, c'est dans un cœur débordant d'action de grâce que
+              je m'adresse à vous au lendemain de la prise de possession canonique de ce siège
+              métropolitain. Je rends grâce à Dieu pour le don de cette Église particulière et
+              pour la ferveur de votre foi. »
             </p>
             <p className="text-navy-dark/80 leading-relaxed mb-4">
               « Ensemble, sous le regard de la Vierge Marie et à l'école du Sacré-Cœur de Jésus,
-              avançons sur les chemins de la mission, de la sainteté et du service. »
+              avançons sur les chemins de la mission, de la sainteté et du service, pour être un
+              signe vivant d'espérance et de communion. »
             </p>
             <p className="font-serif italic text-navy-dark mt-6">+ Isaac Jogues Kodjo Agbéménya Gaglo</p>
-            <p className="text-xs text-navy-dark/60 tracking-wide uppercase">Archevêque nommé de Lomé</p>
+            <p className="text-xs text-navy-dark/60 tracking-wide uppercase">Archevêque métropolitain de Lomé</p>
+            <Link
+              to="/archeveque/message"
+              className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 rounded-lg gold-gradient text-navy-dark text-sm font-semibold shadow-lg hover:opacity-90 transition-opacity"
+            >
+              <BookOpen className="w-4 h-4" /> Lire le message complet
+            </Link>
           </div>
         </div>
       </section>

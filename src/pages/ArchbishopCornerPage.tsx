@@ -1,7 +1,8 @@
+import { Link } from "react-router-dom";
 import SectionPage from "@/components/SectionPage";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useArchbishopPosts, type ArchbishopCategory, type ArchbishopPost } from "@/hooks/useArchbishopPosts";
-import { CalendarDays, BookOpen, Mic, ScrollText, FileText, MessageCircle, Download, ExternalLink } from "lucide-react";
+import { CalendarDays, BookOpen, Mic, ScrollText, FileText, MessageCircle, Download, ArrowRight } from "lucide-react";
 import archbishopImg from "@/assets/gaglo-officiel-portrait.png";
 
 const TABS: { key: ArchbishopCategory; label: string; Icon: typeof CalendarDays }[] = [
@@ -55,35 +56,22 @@ const PublicationCard = ({ p }: { p: ArchbishopPost }) => (
         )}
 
         <div className="flex flex-wrap gap-2 md:gap-3 justify-center md:justify-start">
-          {p.content && (
-            <button
-              type="button"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg gold-gradient text-navy-dark font-semibold text-xs md:text-sm hover:opacity-90 transition-opacity"
-              onClick={() => {
-                const w = window.open("", "_blank");
-                if (w) {
-                  w.document.write(`<title>${p.title}</title><div style="max-width:720px;margin:48px auto;padding:0 24px;font-family:Georgia,serif;line-height:1.7;"><h1>${p.title}</h1><div>${(p.content ?? "").replace(/\n/g, "<br/>")}</div></div>`);
-                }
-              }}
-            >
-              <BookOpen className="w-4 h-4" /> Lire un extrait
-            </button>
-          )}
-          {p.cover_image_url && (
+          <Link
+            to={`/archeveque/coin/${p.slug}`}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg gold-gradient text-navy-dark font-semibold text-xs md:text-sm hover:opacity-90 transition-opacity"
+          >
+            <BookOpen className="w-4 h-4" /> Lire la suite
+          </Link>
+          {p.pdf_url && (
             <a
-              href={p.cover_image_url}
-              download
+              href={p.pdf_url}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border-2 border-gold-dark text-navy-dark font-semibold text-xs md:text-sm hover:bg-gold/10 transition-colors"
             >
-              <Download className="w-4 h-4" /> Télécharger
+              <Download className="w-4 h-4" /> Télécharger (PDF)
             </a>
           )}
-          <a
-            href={`#${p.slug}`}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-navy-dark font-semibold text-xs md:text-sm hover:bg-gold/10 transition-colors"
-          >
-            <ExternalLink className="w-4 h-4" /> Voir la publication
-          </a>
         </div>
       </div>
     </div>
@@ -112,18 +100,30 @@ const PostList = ({ category }: { category: ArchbishopCategory }) => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
       {posts.map((p: ArchbishopPost) => (
-        <article key={p.id} className="rounded-2xl bg-card border border-border overflow-hidden card-hover">
-          {p.cover_image_url && (
-            <img src={p.cover_image_url} alt={p.title} className="w-full h-44 object-cover" loading="lazy" />
-          )}
-          <div className="p-6">
+        <article key={p.id} className="rounded-2xl bg-card border border-border overflow-hidden card-hover flex flex-col">
+          <Link to={`/archeveque/coin/${p.slug}`} className="block">
+            {p.cover_image_url && (
+              <img src={p.cover_image_url} alt={p.title} className="w-full h-44 object-cover" loading="lazy" />
+            )}
+          </Link>
+          <div className="p-6 flex flex-col flex-1">
             {p.display_date && (
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-dark mb-2">
                 {formatDate(p.display_date)}
               </p>
             )}
-            <h3 className="font-serif text-lg font-bold text-foreground mb-2">{p.title}</h3>
-            {p.excerpt && <p className="text-sm text-muted-foreground leading-relaxed text-justify hyphens-auto">{p.excerpt}</p>}
+            <h3 className="font-serif text-lg font-bold text-foreground mb-2">
+              <Link to={`/archeveque/coin/${p.slug}`} className="hover:text-gold-dark transition-colors">
+                {p.title}
+              </Link>
+            </h3>
+            {p.excerpt && <p className="text-sm text-muted-foreground leading-relaxed text-justify hyphens-auto mb-4 flex-1">{p.excerpt}</p>}
+            <Link
+              to={`/archeveque/coin/${p.slug}`}
+              className="self-start inline-flex items-center gap-1.5 text-sm font-semibold text-navy-dark hover:text-gold-dark transition-colors mt-auto"
+            >
+              <BookOpen className="w-4 h-4" /> Lire la suite <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </article>
       ))}

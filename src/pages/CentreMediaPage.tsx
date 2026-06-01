@@ -3,23 +3,29 @@ import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Seo from "@/components/Seo";
-import { ArrowRight, Search, Newspaper, ChevronLeft, ChevronRight, Pin } from "lucide-react";
-import { useArticles } from "@/hooks/useArticles";
+import { ArrowRight, Search, Newspaper, ChevronLeft, ChevronRight, Pin, Star } from "lucide-react";
+import { useArticles, useFeaturedArticles } from "@/hooks/useArticles";
 import { useCategories, normalizeCat } from "@/hooks/useCategories";
 
 const PAGE_SIZE = 9;
 
 const CentreMediaPage = () => {
   const { articles, loading } = useArticles();
+  const { articles: featuredList } = useFeaturedArticles(1);
   const { categories } = useCategories();
   const [active, setActive] = useState<string>("all");
   const [q, setQ] = useState("");
   const [page, setPage] = useState(1);
 
+  const featured = featuredList[0];
+  const showFeatured = active === "all" && !q.trim() && Boolean(featured);
+
+
   const filtered = useMemo(() => {
     const term = q.trim().toLowerCase();
     return articles
       .filter((a) => {
+        if (showFeatured && featured && a.slug === featured.slug) return false;
         if (active !== "all" && normalizeCat(a.category) !== active) return false;
         if (term) {
           const hay = `${a.title} ${a.excerpt} ${a.category} ${a.body?.join(" ") ?? ""}`.toLowerCase();
@@ -31,7 +37,7 @@ const CentreMediaPage = () => {
         if (Boolean(a.isPinned) !== Boolean(b.isPinned)) return a.isPinned ? -1 : 1;
         return (b.publishedAt ?? "").localeCompare(a.publishedAt ?? "");
       });
-  }, [articles, active, q]);
+  }, [articles, active, q, showFeatured, featured]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
@@ -64,6 +70,54 @@ const CentreMediaPage = () => {
           <div className="w-16 h-0.5 gold-gradient mx-auto mt-6" />
         </div>
       </section>
+
+      {/* Actualité vedette */}
+      {showFeatured && featured && (
+        <section className="pt-10 md:pt-14 px-4 bg-ivory">
+          <div className="max-w-6xl mx-auto">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 mb-5 rounded-full border border-gold-light/40 bg-gold/10 text-gold-dark text-xs font-semibold tracking-[0.2em] uppercase">
+              <Star className="w-3.5 h-3.5" fill="currentColor" /> Actualité vedette
+            </span>
+            <article className="grid md:grid-cols-2 gap-0 rounded-2xl overflow-hidden border border-gold-light/30 bg-card shadow-lg group">
+              <Link to={`/actualites/${featured.slug}`} className="block overflow-hidden h-60 md:h-full min-h-[280px] bg-ivory">
+                {featured.image ? (
+                  <img
+                    src={featured.image}
+                    alt={featured.title}
+                    loading="lazy"
+                    style={{ objectPosition: featured.slideObjectPosition ?? "center center" }}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                ) : (
+                  <div className="w-full h-full grid place-items-center text-muted-foreground text-sm">
+                    Archidiocèse de Lomé
+                  </div>
+                )}
+              </Link>
+              <div className="p-7 md:p-10 flex flex-col justify-center">
+                <div className="flex items-center gap-2 mb-3 flex-wrap">
+                  <span className="px-2 py-0.5 text-xs font-medium rounded-full bg-gold/15 text-gold-dark">
+                    {featured.category}
+                  </span>
+                  {featured.date && <span className="text-xs text-muted-foreground">{featured.date}</span>}
+                </div>
+                <h2 className="font-serif text-2xl md:text-3xl font-bold text-foreground mb-4 leading-tight group-hover:text-gold-dark transition-colors">
+                  {featured.title}
+                </h2>
+                <p className="text-muted-foreground leading-relaxed mb-6 line-clamp-4">
+                  {featured.excerpt}
+                </p>
+                <Link
+                  to={`/actualites/${featured.slug}`}
+                  className="self-start inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-navy-dark text-primary-foreground font-semibold text-sm hover:bg-navy transition-colors"
+                >
+                  Lire l'article <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </article>
+          </div>
+        </section>
+      )}
 
       {/* Filtres + recherche */}
       <section className="py-8 md:py-12 px-4 bg-ivory">
