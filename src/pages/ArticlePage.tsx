@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Seo from "@/components/Seo";
 import { useArticleBySlug, useArticles } from "@/hooks/useArticles";
+import { renderRichText, youtubeId } from "@/lib/richText";
 import NotFound from "./NotFound";
 
 const ArticlePage = () => {
