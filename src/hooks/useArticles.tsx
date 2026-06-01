@@ -16,6 +16,14 @@ type DbArticle = {
   is_featured?: boolean;
   is_pinned?: boolean;
   featured_order?: number;
+  show_in_slider?: boolean;
+  slider_order?: number;
+  article_type?: string | null;
+  pull_quote?: string | null;
+  caption?: string | null;
+  pdf_url?: string | null;
+  video_url?: string | null;
+  gallery_urls?: string[] | null;
 };
 
 const formatDate = (iso: string | null) => {
@@ -44,6 +52,14 @@ const toArticle = (row: DbArticle): Article => ({
   isFeatured: Boolean(row.is_featured),
   isPinned: Boolean(row.is_pinned),
   featuredOrder: row.featured_order ?? 0,
+  showInSlider: Boolean(row.show_in_slider),
+  sliderOrder: row.slider_order ?? 0,
+  articleType: row.article_type ?? undefined,
+  pullQuote: row.pull_quote ?? undefined,
+  caption: row.caption ?? undefined,
+  pdfUrl: row.pdf_url ?? undefined,
+  videoUrl: row.video_url ?? undefined,
+  gallery: Array.isArray(row.gallery_urls) && row.gallery_urls.length ? row.gallery_urls : undefined,
   body: (row.content || "").split(/\n\s*\n/).filter(Boolean),
 });
 
