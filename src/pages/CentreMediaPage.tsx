@@ -25,6 +25,7 @@ const CentreMediaPage = () => {
     const term = q.trim().toLowerCase();
     return articles
       .filter((a) => {
+        if (showFeatured && featured && a.slug === featured.slug) return false;
         if (active !== "all" && normalizeCat(a.category) !== active) return false;
         if (term) {
           const hay = `${a.title} ${a.excerpt} ${a.category} ${a.body?.join(" ") ?? ""}`.toLowerCase();
@@ -36,7 +37,7 @@ const CentreMediaPage = () => {
         if (Boolean(a.isPinned) !== Boolean(b.isPinned)) return a.isPinned ? -1 : 1;
         return (b.publishedAt ?? "").localeCompare(a.publishedAt ?? "");
       });
-  }, [articles, active, q]);
+  }, [articles, active, q, showFeatured, featured]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
