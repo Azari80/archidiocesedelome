@@ -51,6 +51,16 @@ const NewsSection = () => {
             </article>
           ))}
         </div>
+
+        <div className="text-center mt-12">
+          <Link
+            to="/actualites"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-navy-dark text-primary-foreground font-semibold text-sm tracking-wide hover:bg-navy transition-colors shadow-lg"
+          >
+            Voir toutes les actualités
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
       </div>
     </section>
   );
