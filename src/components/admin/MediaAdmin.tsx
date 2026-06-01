@@ -42,7 +42,7 @@ export const MediaAdmin = () => {
     if (error) return toast({ title: "Erreur", description: error.message, variant: "destructive" });
     toast({ title: "Média ajouté" });
     setOpen(false);
-    setForm({ title: "", description: "", media_type: "image", url: "", thumbnail_url: "", category: "", status: "published" });
+    setForm({ title: "", description: "", media_type: "photo", url: "", thumbnail_url: "", category: "", status: "published" });
     load();
   };
 
