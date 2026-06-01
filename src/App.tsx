@@ -87,6 +87,8 @@ const App = () => (
           <Route path="/prise-de-possession-canonique" element={<PrisePossessionCanoniquePage />} />
           <Route path="/archeveque-de-lome" element={<ArchbishopPage />} />
           <Route path="/archeveque/coin" element={<ArchbishopCornerPage />} />
+          <Route path="/archeveque/coin/:slug" element={<ArchbishopPostPage />} />
+          <Route path="/archeveque/message" element={<ArchbishopMessagePage />} />
           <Route path="/archeveques-emerites/:slug" element={<EmeritePage />} />
           <Route path="/administrateur-apostolique/:slug" element={<EmeritePage />} />
           <Route path="/sacrements" element={<SacrementsPage />} />
