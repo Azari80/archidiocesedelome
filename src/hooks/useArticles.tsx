@@ -23,7 +23,12 @@ type DbArticle = {
   caption?: string | null;
   pdf_url?: string | null;
   video_url?: string | null;
-  gallery_urls?: string[] | null;
+  gallery_urls?: unknown;
+};
+
+const toGallery = (g: unknown): string[] | undefined => {
+  const arr = Array.isArray(g) ? g.filter((x): x is string => typeof x === "string") : [];
+  return arr.length ? arr : undefined;
 };
 
 const formatDate = (iso: string | null) => {
