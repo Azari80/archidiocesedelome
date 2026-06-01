@@ -11,10 +11,15 @@ const PAGE_SIZE = 9;
 
 const CentreMediaPage = () => {
   const { articles, loading } = useArticles();
+  const { articles: featuredList } = useFeaturedArticles(1);
   const { categories } = useCategories();
   const [active, setActive] = useState<string>("all");
   const [q, setQ] = useState("");
   const [page, setPage] = useState(1);
+
+  const featured = featuredList[0];
+  const showFeatured = active === "all" && !q.trim() && Boolean(featured);
+
 
   const filtered = useMemo(() => {
     const term = q.trim().toLowerCase();
