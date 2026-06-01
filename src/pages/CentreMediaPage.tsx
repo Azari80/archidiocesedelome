@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Seo from "@/components/Seo";
-import { ArrowRight, Search, Newspaper, ChevronLeft, ChevronRight, Pin } from "lucide-react";
-import { useArticles } from "@/hooks/useArticles";
+import { ArrowRight, Search, Newspaper, ChevronLeft, ChevronRight, Pin, Star } from "lucide-react";
+import { useArticles, useFeaturedArticles } from "@/hooks/useArticles";
 import { useCategories, normalizeCat } from "@/hooks/useCategories";
 
 const PAGE_SIZE = 9;
