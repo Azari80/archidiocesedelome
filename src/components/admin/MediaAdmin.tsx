@@ -16,7 +16,7 @@ export const MediaAdmin = () => {
   const [items, setItems] = useState<M[]>([]);
   const [loading, setLoading] = useState(true);
   const [open, setOpen] = useState(false);
-  const [form, setForm] = useState({ title: "", description: "", media_type: "image", url: "", thumbnail_url: "", category: "", status: "published" });
+  const [form, setForm] = useState({ title: "", description: "", media_type: "photo", url: "", thumbnail_url: "", category: "", status: "published" });
   const [uploading, setUploading] = useState(false);
 
   const load = async () => {
