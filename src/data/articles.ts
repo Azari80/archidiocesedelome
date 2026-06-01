@@ -20,6 +20,8 @@ export type Article = {
   cta: string;
   gallery?: string[];
   body: string[];
+  /** Contenu brut (Markdown léger) pour le rendu enrichi. */
+  content?: string;
   /** When true, the slider does not render text overlay (badge/title/meta) — used when the image already contains the text. */
   hideSlideOverlay?: boolean;
   /** CSS object-position for the hero slide image (e.g. "top", "center", "50% 20%"). */
@@ -36,6 +38,20 @@ export type Article = {
   isPinned?: boolean;
   /** Ordre de mise en avant à la Une. */
   featuredOrder?: number;
+  /** Affiché dans le slider principal de l'accueil. */
+  showInSlider?: boolean;
+  /** Ordre d'affichage dans le slider. */
+  sliderOrder?: number;
+  /** Type d'actualité : major | communique | historique. */
+  articleType?: string;
+  /** Citation mise en valeur dans l'article. */
+  pullQuote?: string;
+  /** Légende de l'image de couverture. */
+  caption?: string;
+  /** Document PDF associé. */
+  pdfUrl?: string;
+  /** Vidéo associée (URL YouTube ou autre). */
+  videoUrl?: string;
 };
 
 export const articles: Article[] = [

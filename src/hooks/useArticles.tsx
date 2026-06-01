@@ -16,6 +16,19 @@ type DbArticle = {
   is_featured?: boolean;
   is_pinned?: boolean;
   featured_order?: number;
+  show_in_slider?: boolean;
+  slider_order?: number;
+  article_type?: string | null;
+  pull_quote?: string | null;
+  caption?: string | null;
+  pdf_url?: string | null;
+  video_url?: string | null;
+  gallery_urls?: unknown;
+};
+
+const toGallery = (g: unknown): string[] | undefined => {
+  const arr = Array.isArray(g) ? g.filter((x): x is string => typeof x === "string") : [];
+  return arr.length ? arr : undefined;
 };
 
 const formatDate = (iso: string | null) => {
@@ -44,6 +57,15 @@ const toArticle = (row: DbArticle): Article => ({
   isFeatured: Boolean(row.is_featured),
   isPinned: Boolean(row.is_pinned),
   featuredOrder: row.featured_order ?? 0,
+  showInSlider: Boolean(row.show_in_slider),
+  sliderOrder: row.slider_order ?? 0,
+  articleType: row.article_type ?? undefined,
+  pullQuote: row.pull_quote ?? undefined,
+  caption: row.caption ?? undefined,
+  pdfUrl: row.pdf_url ?? undefined,
+  videoUrl: row.video_url ?? undefined,
+  gallery: toGallery(row.gallery_urls),
+  content: row.content || "",
   body: (row.content || "").split(/\n\s*\n/).filter(Boolean),
 });
 
@@ -165,4 +187,32 @@ export const useArticleBySlug = (slug: string | undefined) => {
   }, [slug]);
 
   return { article, loading };
+};
+
+/** Articles à afficher dans le slider principal (cochés « Afficher dans le slider »). */
+export const useSliderArticles = () => {
+  const [articles, setArticles] = useState<Article[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const { data } = await supabase
+        .from("articles")
+        .select("*")
+        .eq("status", "published")
+        .eq("show_in_slider", true)
+        .lte("published_at", new Date().toISOString())
+        .order("slider_order", { ascending: true })
+        .order("published_at", { ascending: false, nullsFirst: false });
+      if (cancelled) return;
+      setArticles((data ?? []).map((r) => toArticle(r as DbArticle)));
+      setLoading(false);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  return { articles, loading };
 };

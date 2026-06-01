@@ -24,6 +24,7 @@ export type Database = {
           display_date: string | null
           excerpt: string | null
           id: string
+          pdf_url: string | null
           published_at: string | null
           slug: string
           status: string
@@ -39,6 +40,7 @@ export type Database = {
           display_date?: string | null
           excerpt?: string | null
           id?: string
+          pdf_url?: string | null
           published_at?: string | null
           slug: string
           status?: string
@@ -54,6 +56,7 @@ export type Database = {
           display_date?: string | null
           excerpt?: string | null
           id?: string
+          pdf_url?: string | null
           published_at?: string | null
           slug?: string
           status?: string
@@ -64,55 +67,79 @@ export type Database = {
       }
       articles: {
         Row: {
+          article_type: string | null
           author_id: string | null
+          caption: string | null
           category: string | null
           content: string
           cover_image_url: string | null
           created_at: string
           excerpt: string | null
           featured_order: number
+          gallery_urls: Json
           id: string
           is_featured: boolean
           is_pinned: boolean
+          pdf_url: string | null
           published_at: string | null
+          pull_quote: string | null
+          show_in_slider: boolean
+          slider_order: number
           slug: string
           status: string
           title: string
           updated_at: string
+          video_url: string | null
         }
         Insert: {
+          article_type?: string | null
           author_id?: string | null
+          caption?: string | null
           category?: string | null
           content: string
           cover_image_url?: string | null
           created_at?: string
           excerpt?: string | null
           featured_order?: number
+          gallery_urls?: Json
           id?: string
           is_featured?: boolean
           is_pinned?: boolean
+          pdf_url?: string | null
           published_at?: string | null
+          pull_quote?: string | null
+          show_in_slider?: boolean
+          slider_order?: number
           slug: string
           status?: string
           title: string
           updated_at?: string
+          video_url?: string | null
         }
         Update: {
+          article_type?: string | null
           author_id?: string | null
+          caption?: string | null
           category?: string | null
           content?: string
           cover_image_url?: string | null
           created_at?: string
           excerpt?: string | null
           featured_order?: number
+          gallery_urls?: Json
           id?: string
           is_featured?: boolean
           is_pinned?: boolean
+          pdf_url?: string | null
           published_at?: string | null
+          pull_quote?: string | null
+          show_in_slider?: boolean
+          slider_order?: number
           slug?: string
           status?: string
           title?: string
           updated_at?: string
+          video_url?: string | null
         }
         Relationships: []
       }
@@ -670,18 +697,21 @@ export type Database = {
           bool_value: boolean
           created_at: string
           key: string
+          text_value: string | null
           updated_at: string
         }
         Insert: {
           bool_value?: boolean
           created_at?: string
           key: string
+          text_value?: string | null
           updated_at?: string
         }
         Update: {
           bool_value?: boolean
           created_at?: string
           key?: string
+          text_value?: string | null
           updated_at?: string
         }
         Relationships: []

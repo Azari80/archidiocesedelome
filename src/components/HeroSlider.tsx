@@ -1,33 +1,58 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronLeft, ChevronRight, ArrowRight, Play, Camera } from "lucide-react";
-import { articles } from "@/data/articles";
+import { ChevronLeft, ChevronRight, ArrowRight, Play, Camera, Newspaper } from "lucide-react";
+import { useSliderArticles } from "@/hooks/useArticles";
+import heroCathedral from "@/assets/hero-cathedral.jpg";
 
-const slides = articles.map((a) => ({
-  image: a.image,
-  badge: a.badge,
-  title: a.title,
-  meta: a.meta,
-  cta: a.cta,
-  href: `/actualites/${a.slug}`,
-  countdownTo: a.countdownTo,
-  archive: a.archive,
-  hideOverlay: a.hideSlideOverlay,
-  objectPosition: a.slideObjectPosition,
-  objectFit: a.slideObjectFit ?? "cover",
-}));
+type Slide = {
+  image: string;
+  badge?: string;
+  title: string;
+  meta?: string;
+  href: string;
+  archive?: boolean;
+  objectPosition?: string;
+  objectFit?: "cover" | "contain";
+};
+
+/** Slide historique permanent — mémoire institutionnelle du 30 mai 2026. */
+const historicalSlide: Slide = {
+  image: heroCathedral,
+  title: "Revoir la prise de possession canonique",
+  href: "/actualites/prise-de-possession-canonique-2026",
+  archive: true,
+  objectFit: "cover",
+  objectPosition: "center",
+};
 
 const HeroSlider = () => {
+  const { articles } = useSliderArticles();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
+  const slides: Slide[] = [
+    historicalSlide,
+    ...articles.map((a) => ({
+      image: a.image,
+      badge: a.badge,
+      title: a.title,
+      meta: a.meta ?? a.date,
+      href: `/actualites/${a.slug}`,
+      objectPosition: a.slideObjectPosition,
+      objectFit: a.slideObjectFit ?? ("cover" as const),
+    })),
+  ];
 
   useEffect(() => {
-    if (paused) return;
+    if (index > slides.length - 1) setIndex(0);
+  }, [slides.length, index]);
+
+  useEffect(() => {
+    if (paused || slides.length <= 1) return;
     const id = setInterval(() => setIndex((i) => (i + 1) % slides.length), 7000);
     return () => clearInterval(id);
-  }, [paused]);
+  }, [paused, slides.length]);
 
   const go = (dir: 1 | -1) =>
     setIndex((i) => (i + dir + slides.length) % slides.length);
@@ -54,7 +79,6 @@ const HeroSlider = () => {
       {/* Gold top line */}
       <div className="absolute top-0 left-0 right-0 h-1 gold-gradient opacity-80 z-30" />
 
-      {/* Slides — photos en exergue */}
       {slides.map((slide, i) => {
         const active = i === index;
         const isContain = slide.objectFit === "contain";
@@ -66,7 +90,6 @@ const HeroSlider = () => {
             }`}
             aria-hidden={!active}
           >
-            {/* Background blurred fill (only useful when image is "contain" — keeps the design premium without cropping the poster) */}
             {isContain && (
               <div
                 className="absolute inset-0 bg-center bg-cover scale-110 blur-2xl opacity-60"
@@ -92,16 +115,8 @@ const HeroSlider = () => {
               decoding={i === 0 ? "async" : undefined}
             />
 
-            {/* Overlay — léger quand l'image porte déjà le texte, plus marqué sinon */}
-            <div
-              className={`absolute inset-0 ${
-                slide.hideOverlay
-                  ? "bg-gradient-to-t from-navy-dark/55 via-navy-dark/0 to-navy-dark/10"
-                  : "bg-gradient-to-t from-navy-dark/85 via-navy-dark/25 to-navy-dark/40"
-              }`}
-            />
+            <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/85 via-navy-dark/25 to-navy-dark/40" />
 
-            {/* Contenu condensé en bas */}
             <div className="relative z-10 h-full flex items-end pb-20 md:pb-24 px-4 sm:px-8">
               <div className="max-w-3xl mx-auto md:mx-0 md:ml-[8%] text-center md:text-left">
                 {slide.archive ? (
@@ -114,15 +129,11 @@ const HeroSlider = () => {
                     <h2 className={`text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-primary-foreground leading-tight mb-2 ${active ? "animate-fade-up-delay" : ""}`}>
                       Revoir la prise de possession canonique
                     </h2>
-                    <p className={`text-gold-light text-base md:text-xl font-serif font-medium mb-4 ${active ? "animate-fade-up-delay" : ""}`}>
+                    <p className={`text-gold-light text-base md:text-xl font-serif font-medium mb-6 ${active ? "animate-fade-up-delay" : ""}`}>
                       de Monseigneur Isaac Jogues Kodjo Agbéménya Gaglo
                     </p>
-                    <p className={`text-primary-foreground/80 text-sm md:text-base max-w-2xl mx-auto md:mx-0 leading-relaxed mb-6 ${active ? "animate-fade-up-delay-2" : ""}`}>
-                      Revivez les moments forts de cette célébration historique qui a marqué une
-                      nouvelle étape dans la vie de l'Archidiocèse de Lomé.
-                    </p>
 
-                    <div className={`flex flex-col sm:flex-row gap-3 justify-center md:justify-start ${active ? "animate-fade-up-delay-2" : ""}`}>
+                    <div className={`flex flex-col sm:flex-row flex-wrap gap-3 justify-center md:justify-start ${active ? "animate-fade-up-delay-2" : ""}`}>
                       <Link
                         to="/prise-de-possession-canonique#live"
                         className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg gold-gradient text-navy-dark font-semibold text-sm tracking-wide hover:opacity-90 transition-opacity shadow-lg"
@@ -131,11 +142,11 @@ const HeroSlider = () => {
                         Revoir la célébration
                       </Link>
                       <Link
-                        to={slide.href}
+                        to="/actualites/prise-de-possession-canonique-2026"
                         className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg border border-gold-light/40 text-primary-foreground font-medium text-sm tracking-wide hover:bg-gold/10 transition-colors"
                       >
-                        Lire l'actualité
-                        <ArrowRight className="w-4 h-4" />
+                        <Newspaper className="w-4 h-4" />
+                        Lire le compte rendu officiel
                       </Link>
                       <Link
                         to="/prise-de-possession-canonique#galerie"
@@ -148,19 +159,17 @@ const HeroSlider = () => {
                   </>
                 ) : (
                   <>
-                    {!slide.hideOverlay && slide.badge && (
+                    {slide.badge && (
                       <div className={`inline-block mb-4 px-4 py-1.5 rounded-full border border-gold-light/40 bg-gold/10 backdrop-blur-sm ${active ? "animate-fade-up" : ""}`}>
                         <span className="text-gold-light text-xs font-semibold tracking-[0.2em] uppercase">
                           {slide.badge}
                         </span>
                       </div>
                     )}
-                    {!slide.hideOverlay && (
-                      <h2 className={`text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-primary-foreground leading-tight mb-3 ${active ? "animate-fade-up-delay" : ""}`}>
-                        {slide.title}
-                      </h2>
-                    )}
-                    {!slide.hideOverlay && slide.meta && (
+                    <h2 className={`text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-primary-foreground leading-tight mb-3 ${active ? "animate-fade-up-delay" : ""}`}>
+                      {slide.title}
+                    </h2>
+                    {slide.meta && (
                       <p className={`text-gold-light text-sm md:text-base font-medium tracking-wide mb-5 ${active ? "animate-fade-up-delay" : ""}`}>
                         {slide.meta}
                       </p>
@@ -183,35 +192,37 @@ const HeroSlider = () => {
         );
       })}
 
-      {/* Arrows */}
-      <button
-        onClick={() => go(-1)}
-        className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 items-center justify-center rounded-full bg-navy-dark/50 backdrop-blur-sm border border-gold-light/30 text-primary-foreground hover:bg-gold/20 transition-colors"
-        aria-label="Précédent"
-      >
-        <ChevronLeft className="w-5 h-5" />
-      </button>
-      <button
-        onClick={() => go(1)}
-        className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 items-center justify-center rounded-full bg-navy-dark/50 backdrop-blur-sm border border-gold-light/30 text-primary-foreground hover:bg-gold/20 transition-colors"
-        aria-label="Suivant"
-      >
-        <ChevronRight className="w-5 h-5" />
-      </button>
-
-      {/* Dots */}
-      <div className="absolute bottom-6 left-0 right-0 z-20 flex justify-center gap-2">
-        {slides.map((_, i) => (
+      {slides.length > 1 && (
+        <>
           <button
-            key={i}
-            onClick={() => setIndex(i)}
-            aria-label={`Aller au slide ${i + 1}`}
-            className={`h-1.5 rounded-full transition-all duration-300 ${
-              i === index ? "w-10 gold-gradient" : "w-2 bg-primary-foreground/40 hover:bg-primary-foreground/70"
-            }`}
-          />
-        ))}
-      </div>
+            onClick={() => go(-1)}
+            className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 items-center justify-center rounded-full bg-navy-dark/50 backdrop-blur-sm border border-gold-light/30 text-primary-foreground hover:bg-gold/20 transition-colors"
+            aria-label="Précédent"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <button
+            onClick={() => go(1)}
+            className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 items-center justify-center rounded-full bg-navy-dark/50 backdrop-blur-sm border border-gold-light/30 text-primary-foreground hover:bg-gold/20 transition-colors"
+            aria-label="Suivant"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+
+          <div className="absolute bottom-6 left-0 right-0 z-20 flex justify-center gap-2">
+            {slides.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setIndex(i)}
+                aria-label={`Aller au slide ${i + 1}`}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  i === index ? "w-10 gold-gradient" : "w-2 bg-primary-foreground/40 hover:bg-primary-foreground/70"
+                }`}
+              />
+            ))}
+          </div>
+        </>
+      )}
     </section>
   );
 };
