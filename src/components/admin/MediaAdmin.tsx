@@ -93,7 +93,7 @@ export const MediaAdmin = () => {
           {items.map((m) => (
             <div key={m.id} className="border border-border rounded-lg overflow-hidden group">
               <div className="aspect-square bg-muted flex items-center justify-center overflow-hidden">
-                {m.media_type === "image" ? (
+                {m.media_type === "photo" || m.media_type === "image" ? (
                   <img src={m.thumbnail_url || m.url} alt={m.title} className="w-full h-full object-cover" />
                 ) : (
                   <Icon t={m.media_type} />
