@@ -67,7 +67,7 @@ export const MediaAdmin = () => {
               <div>
                 <Label>Type</Label>
                 <select className="w-full h-10 rounded-md border border-input bg-background px-3" value={form.media_type} onChange={(e) => setForm({ ...form, media_type: e.target.value })}>
-                  <option value="image">Image</option>
+                  <option value="photo">Image</option>
                   <option value="video">Vidéo</option>
                   <option value="document">Document</option>
                   <option value="audio">Audio</option>
