@@ -91,6 +91,7 @@ export const ArticlesAdmin = () => {
     setForm({
       title: "", slug: "", excerpt: "", content: "", category: "", cover_image_url: "", status: "draft", published_at: "",
       show_in_slider: false, slider_order: 0, article_type: "", pull_quote: "", caption: "", pdf_url: "", video_url: "", gallery: [],
+      slider_position: "center center", slider_position_custom: "",
     });
   };
 
