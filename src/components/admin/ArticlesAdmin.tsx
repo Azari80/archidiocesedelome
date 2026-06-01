@@ -156,12 +156,64 @@ export const ArticlesAdmin = () => {
           <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
             <DialogHeader><DialogTitle>{editing ? "Modifier" : "Nouvel"} article</DialogTitle></DialogHeader>
             <div className="space-y-3">
-              <ImageUploader label="Image principale" value={form.cover_image_url} onChange={(u) => setForm({ ...form, cover_image_url: u })} />
+              <ImageUploader label="Image de couverture" value={form.cover_image_url} onChange={(u) => setForm({ ...form, cover_image_url: u })} />
+              <div><Label>Légende de l'image</Label><Input value={form.caption} onChange={(e) => setForm({ ...form, caption: e.target.value })} placeholder="Crédit ou description courte" /></div>
               <div><Label>Titre</Label><Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></div>
               <div><Label>Slug (auto si vide)</Label><Input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} /></div>
-              <div><Label>Catégorie</Label><Input value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} /></div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <Label>Catégorie</Label>
+                  <select className="w-full h-10 rounded-md border border-input bg-background px-3" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
+                    <option value="">— Choisir —</option>
+                    {categories.map((c) => <option key={c.id} value={c.name}>{c.name}</option>)}
+                    {form.category && !categories.some((c) => c.name === form.category) && (
+                      <option value={form.category}>{form.category}</option>
+                    )}
+                  </select>
+                </div>
+                <div>
+                  <Label>Type d'actualité</Label>
+                  <select className="w-full h-10 rounded-md border border-input bg-background px-3" value={form.article_type} onChange={(e) => setForm({ ...form, article_type: e.target.value })}>
+                    {ARTICLE_TYPES.map((t) => <option key={t.v} value={t.v}>{t.l}</option>)}
+                  </select>
+                </div>
+              </div>
               <div><Label>Résumé</Label><Textarea rows={2} value={form.excerpt} onChange={(e) => setForm({ ...form, excerpt: e.target.value })} /></div>
-              <div><Label>Contenu</Label><Textarea rows={10} value={form.content} onChange={(e) => setForm({ ...form, content: e.target.value })} /></div>
+              <RichTextEditor value={form.content} onChange={(v) => setForm({ ...form, content: v })} />
+              <div><Label>Citation mise en valeur (optionnel)</Label><Textarea rows={2} value={form.pull_quote} onChange={(e) => setForm({ ...form, pull_quote: e.target.value })} placeholder="Une phrase forte à mettre en exergue" /></div>
+
+              <div className="rounded-lg border border-gold-light/40 bg-gold/5 p-3 space-y-2">
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" className="w-4 h-4 accent-[hsl(var(--gold-dark))]" checked={form.show_in_slider} onChange={(e) => setForm({ ...form, show_in_slider: e.target.checked })} />
+                  <span className="text-sm font-medium">Afficher dans le slider principal</span>
+                </label>
+                {form.show_in_slider && (
+                  <div className="flex items-center gap-2 pl-6">
+                    <Label className="text-xs">Ordre dans le slider</Label>
+                    <Input type="number" className="w-24 h-8" value={form.slider_order} onChange={(e) => setForm({ ...form, slider_order: Number(e.target.value) })} />
+                  </div>
+                )}
+              </div>
+
+              <PdfUploader label="Document PDF associé (optionnel)" value={form.pdf_url} onChange={(u) => setForm({ ...form, pdf_url: u })} />
+              <div><Label>Vidéo associée (URL YouTube, optionnel)</Label><Input value={form.video_url} onChange={(e) => setForm({ ...form, video_url: e.target.value })} placeholder="https://youtu.be/…" /></div>
+
+              <div>
+                <Label>Galerie d'images (optionnel)</Label>
+                <div className="grid grid-cols-3 gap-2 mb-2">
+                  {form.gallery.map((url, i) => (
+                    <div key={i} className="relative group rounded-md overflow-hidden border border-border">
+                      <img src={url} alt="" className="w-full h-20 object-cover" />
+                      <button type="button" onClick={() => setForm({ ...form, gallery: form.gallery.filter((_, idx) => idx !== i) })}
+                        className="absolute top-1 right-1 bg-background/80 rounded-full p-0.5 opacity-0 group-hover:opacity-100 transition">
+                        <X className="w-3.5 h-3.5 text-destructive" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                <ImageUploader label="Ajouter une image à la galerie" value="" onChange={(u) => u && setForm({ ...form, gallery: [...form.gallery, u] })} />
+              </div>
+
               <div>
                 <Label>Date / heure de publication (optionnel — programmation)</Label>
                 <Input type="datetime-local" value={form.published_at} onChange={(e) => setForm({ ...form, published_at: e.target.value })} />
