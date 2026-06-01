@@ -144,6 +144,9 @@ export const ArticlesAdmin = () => {
       pdf_url: form.pdf_url || null,
       video_url: form.video_url || null,
       gallery_urls: form.gallery,
+      slider_position: (form.slider_position === "custom"
+        ? form.slider_position_custom.trim() || null
+        : form.slider_position) || null,
     };
     const { error } = editing
       ? await supabase.from("articles").update(payload).eq("id", editing.id)
