@@ -20,6 +20,7 @@ export type ArchbishopPost = {
   display_date: string | null;
   status: string;
   published_at: string | null;
+  pdf_url: string | null;
 };
 
 export const useArchbishopPosts = (category?: ArchbishopCategory) => {
