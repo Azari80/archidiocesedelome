@@ -42,6 +42,8 @@ import SecretariatsGenerauxPage from "./pages/services/SecretariatsGenerauxPage.
 import OeuvresDiocesainesPage from "./pages/services/OeuvresDiocesainesPage.tsx";
 import SacrementsPage from "./pages/SacrementsPage.tsx";
 import ArchbishopCornerPage from "./pages/ArchbishopCornerPage.tsx";
+import ArchbishopPostPage from "./pages/ArchbishopPostPage.tsx";
+import ArchbishopMessagePage from "./pages/ArchbishopMessagePage.tsx";
 import EmeritePage from "./pages/EmeritePage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import AuthPage from "./pages/AuthPage.tsx";
