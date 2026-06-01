@@ -32,7 +32,17 @@ type Article = {
   pdf_url?: string | null;
   video_url?: string | null;
   gallery_urls?: unknown;
+  slider_position?: string | null;
 };
+
+const SLIDER_POSITIONS = [
+  { v: "center center", l: "Centre" },
+  { v: "center top", l: "Haut (visages)" },
+  { v: "center bottom", l: "Bas" },
+  { v: "left center", l: "Gauche" },
+  { v: "right center", l: "Droite" },
+  { v: "custom", l: "Personnalisée" },
+];
 
 const ARTICLE_TYPES = [
   { v: "", l: "—" },
