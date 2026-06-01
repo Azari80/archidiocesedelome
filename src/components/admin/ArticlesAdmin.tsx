@@ -21,7 +21,22 @@ type Article = {
   cover_image_url: string | null;
   status: string;
   published_at: string | null;
+  show_in_slider?: boolean;
+  slider_order?: number;
+  article_type?: string | null;
+  pull_quote?: string | null;
+  caption?: string | null;
+  pdf_url?: string | null;
+  video_url?: string | null;
+  gallery_urls?: unknown;
 };
+
+const ARTICLE_TYPES = [
+  { v: "", l: "—" },
+  { v: "majeure", l: "Actualité majeure" },
+  { v: "communique", l: "Communiqué officiel" },
+  { v: "historique", l: "Actualité historique" },
+];
 
 const slugify = (s: string) =>
   s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
