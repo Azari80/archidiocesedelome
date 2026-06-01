@@ -36,6 +36,20 @@ export type Article = {
   isPinned?: boolean;
   /** Ordre de mise en avant à la Une. */
   featuredOrder?: number;
+  /** Affiché dans le slider principal de l'accueil. */
+  showInSlider?: boolean;
+  /** Ordre d'affichage dans le slider. */
+  sliderOrder?: number;
+  /** Type d'actualité : major | communique | historique. */
+  articleType?: string;
+  /** Citation mise en valeur dans l'article. */
+  pullQuote?: string;
+  /** Légende de l'image de couverture. */
+  caption?: string;
+  /** Document PDF associé. */
+  pdfUrl?: string;
+  /** Vidéo associée (URL YouTube ou autre). */
+  videoUrl?: string;
 };
 
 export const articles: Article[] = [
