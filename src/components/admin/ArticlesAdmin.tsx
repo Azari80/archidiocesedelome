@@ -207,9 +207,23 @@ export const ArticlesAdmin = () => {
                   <span className="text-sm font-medium">Afficher dans le slider principal</span>
                 </label>
                 {form.show_in_slider && (
-                  <div className="flex items-center gap-2 pl-6">
-                    <Label className="text-xs">Ordre dans le slider</Label>
-                    <Input type="number" className="w-24 h-8" value={form.slider_order} onChange={(e) => setForm({ ...form, slider_order: Number(e.target.value) })} />
+                  <div className="space-y-2 pl-6">
+                    <div className="flex items-center gap-2">
+                      <Label className="text-xs">Ordre dans le slider</Label>
+                      <Input type="number" className="w-24 h-8" value={form.slider_order} onChange={(e) => setForm({ ...form, slider_order: Number(e.target.value) })} />
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Label className="text-xs whitespace-nowrap">Position de l'image</Label>
+                      <select className="h-8 rounded-md border border-input bg-background px-2 text-sm" value={form.slider_position} onChange={(e) => setForm({ ...form, slider_position: e.target.value })}>
+                        {SLIDER_POSITIONS.map((p) => <option key={p.v} value={p.v}>{p.l}</option>)}
+                      </select>
+                    </div>
+                    {form.slider_position === "custom" && (
+                      <div className="flex items-center gap-2">
+                        <Input className="h-8 text-sm" value={form.slider_position_custom} onChange={(e) => setForm({ ...form, slider_position_custom: e.target.value })} placeholder="ex : 50% 30%" />
+                      </div>
+                    )}
+                    <p className="text-xs text-muted-foreground">Choisissez « Haut (visages) » pour les portraits et photos de groupe afin d'éviter de couper les visages.</p>
                   </div>
                 )}
               </div>
