@@ -64,7 +64,7 @@ const toArticle = (row: DbArticle): Article => ({
   caption: row.caption ?? undefined,
   pdfUrl: row.pdf_url ?? undefined,
   videoUrl: row.video_url ?? undefined,
-  gallery: Array.isArray(row.gallery_urls) && row.gallery_urls.length ? row.gallery_urls : undefined,
+  gallery: toGallery(row.gallery_urls),
   body: (row.content || "").split(/\n\s*\n/).filter(Boolean),
 });
 
