@@ -152,13 +152,14 @@ const PrisePossessionCanoniquePage = () => {
               </>
             ) : (
               <div className="text-center py-2">
-                <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full bg-[hsl(0_70%_42%)]/20 border border-[hsl(0_70%_55%)]/40">
-                  <span className="relative flex h-2 w-2"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[hsl(0_70%_60%)] opacity-75"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-[hsl(0_70%_55%)]"></span></span>
-                  <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-[hsl(0_70%_75%)]">En direct</span>
+                <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full border border-gold-light/40 bg-gold/10">
+                  <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-gold-dark">JOURNÉE HISTORIQUE</span>
                 </div>
-                <p className="font-serif gold-text text-lg md:text-xl mb-3">La cérémonie est en direct</p>
+                <p className="font-serif gold-text text-lg md:text-xl mb-4 max-w-2xl mx-auto leading-relaxed">
+                  La prise de possession canonique de Mgr Isaac Jogues Kodjo Agbéménya Gaglo s'est déroulée le 30 mai 2026 à la Cathédrale Sacré-Cœur de Lomé.
+                </p>
                 <a href="#live" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg gold-gradient text-navy-dark text-sm font-semibold shadow-lg hover:opacity-90 transition-opacity">
-                  Suivre le direct <ArrowRight className="w-4 h-4" />
+                  Revoir la célébration <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
             )}
@@ -202,13 +203,12 @@ const PrisePossessionCanoniquePage = () => {
       {/* LIVE */}
       <section id="live" className="py-20 md:py-24 bg-navy-dark text-primary-foreground">
         <div className="max-w-5xl mx-auto px-4 text-center">
-          <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full bg-[hsl(0_70%_42%)]/20 border border-[hsl(0_70%_55%)]/40">
-            <span className="relative flex h-2 w-2"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[hsl(0_70%_60%)] opacity-75"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-[hsl(0_70%_55%)]"></span></span>
-            <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-[hsl(0_70%_75%)]">En direct</span>
+          <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full border border-gold-light/40 bg-gold/10">
+            <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-gold">JOURNÉE HISTORIQUE</span>
           </div>
-          <h2 className="font-serif text-3xl md:text-4xl mb-3">Suivre la célébration en direct</h2>
+          <h2 className="font-serif text-3xl md:text-4xl mb-3">Revoir la célébration</h2>
           <p className="text-primary-foreground/70 max-w-2xl mx-auto mb-10">
-            Retrouvez ici la retransmission officielle de la messe et de la prise de possession canonique.
+            Retrouvez la retransmission officielle de la messe et de la prise de possession canonique du 30 mai 2026.
           </p>
           <div className="relative rounded-2xl overflow-hidden border border-gold-light/30 shadow-2xl aspect-video bg-black">
             <iframe

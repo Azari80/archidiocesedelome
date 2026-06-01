@@ -23,14 +23,13 @@ const LiveSection = () => {
 
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 mb-4 px-3 py-1.5 rounded-full border border-red-500/40 bg-red-500/10">
-            <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-            <span className="text-red-400 text-xs font-semibold tracking-[0.2em] uppercase">
-              En direct
+          <div className="inline-flex items-center gap-2 mb-4 px-3 py-1.5 rounded-full border border-gold-light/40 bg-gold/10">
+            <span className="text-gold text-xs font-semibold tracking-[0.2em] uppercase">
+              JOURNÉE HISTORIQUE
             </span>
           </div>
           <h2 className="text-2xl md:text-4xl font-serif font-bold text-primary-foreground mb-4">
-            Suivez nos célébrations <span className="gold-text">en direct</span>
+            Revoir nos célébrations <span className="gold-text">historiques</span>
           </h2>
           <p className="text-primary-foreground/60 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
             Rejoignez-nous pour vivre la liturgie et les grands moments de l'Archidiocèse de Lomé,
