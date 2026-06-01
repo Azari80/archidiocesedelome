@@ -54,30 +54,42 @@ export const ArticlesAdmin = () => {
   const [loading, setLoading] = useState(true);
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Article | null>(null);
+  const [preview, setPreview] = useState(false);
   const [form, setForm] = useState({
     title: "", slug: "", excerpt: "", content: "", category: "",
     cover_image_url: "", status: "draft", published_at: "",
+    show_in_slider: false, slider_order: 0, article_type: "",
+    pull_quote: "", caption: "", pdf_url: "", video_url: "", gallery: [] as string[],
   });
 
   const load = async () => {
     setLoading(true);
     const { data } = await supabase.from("articles").select("*").order("created_at", { ascending: false });
-    setItems(data ?? []);
+    setItems((data ?? []) as Article[]);
     setLoading(false);
   };
   useEffect(() => { load(); }, []);
 
   const reset = () => {
     setEditing(null);
-    setForm({ title: "", slug: "", excerpt: "", content: "", category: "", cover_image_url: "", status: "draft", published_at: "" });
+    setPreview(false);
+    setForm({
+      title: "", slug: "", excerpt: "", content: "", category: "", cover_image_url: "", status: "draft", published_at: "",
+      show_in_slider: false, slider_order: 0, article_type: "", pull_quote: "", caption: "", pdf_url: "", video_url: "", gallery: [],
+    });
   };
 
   const openEdit = (a: Article) => {
     setEditing(a);
+    setPreview(false);
     setForm({
       title: a.title, slug: a.slug, excerpt: a.excerpt ?? "", content: a.content,
       category: a.category ?? "", cover_image_url: a.cover_image_url ?? "", status: a.status,
       published_at: toLocalInput(a.published_at),
+      show_in_slider: Boolean(a.show_in_slider), slider_order: a.slider_order ?? 0,
+      article_type: a.article_type ?? "", pull_quote: a.pull_quote ?? "", caption: a.caption ?? "",
+      pdf_url: a.pdf_url ?? "", video_url: a.video_url ?? "",
+      gallery: Array.isArray(a.gallery_urls) ? (a.gallery_urls as string[]) : [],
     });
     setOpen(true);
   };
@@ -104,6 +116,14 @@ export const ArticlesAdmin = () => {
       cover_image_url: form.cover_image_url || null,
       status,
       published_at: publishedIso,
+      show_in_slider: form.show_in_slider,
+      slider_order: Number(form.slider_order) || 0,
+      article_type: form.article_type || null,
+      pull_quote: form.pull_quote || null,
+      caption: form.caption || null,
+      pdf_url: form.pdf_url || null,
+      video_url: form.video_url || null,
+      gallery_urls: form.gallery,
     };
     const { error } = editing
       ? await supabase.from("articles").update(payload).eq("id", editing.id)
@@ -112,6 +132,7 @@ export const ArticlesAdmin = () => {
     toast({ title: editing ? "Article modifié" : "Article créé" });
     setOpen(false); reset(); load();
   };
+
 
   const remove = async (id: string) => {
     if (!confirm("Supprimer cet article ?")) return;
