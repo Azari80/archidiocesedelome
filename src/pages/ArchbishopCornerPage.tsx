@@ -100,18 +100,30 @@ const PostList = ({ category }: { category: ArchbishopCategory }) => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
       {posts.map((p: ArchbishopPost) => (
-        <article key={p.id} className="rounded-2xl bg-card border border-border overflow-hidden card-hover">
-          {p.cover_image_url && (
-            <img src={p.cover_image_url} alt={p.title} className="w-full h-44 object-cover" loading="lazy" />
-          )}
-          <div className="p-6">
+        <article key={p.id} className="rounded-2xl bg-card border border-border overflow-hidden card-hover flex flex-col">
+          <Link to={`/archeveque/coin/${p.slug}`} className="block">
+            {p.cover_image_url && (
+              <img src={p.cover_image_url} alt={p.title} className="w-full h-44 object-cover" loading="lazy" />
+            )}
+          </Link>
+          <div className="p-6 flex flex-col flex-1">
             {p.display_date && (
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-dark mb-2">
                 {formatDate(p.display_date)}
               </p>
             )}
-            <h3 className="font-serif text-lg font-bold text-foreground mb-2">{p.title}</h3>
-            {p.excerpt && <p className="text-sm text-muted-foreground leading-relaxed text-justify hyphens-auto">{p.excerpt}</p>}
+            <h3 className="font-serif text-lg font-bold text-foreground mb-2">
+              <Link to={`/archeveque/coin/${p.slug}`} className="hover:text-gold-dark transition-colors">
+                {p.title}
+              </Link>
+            </h3>
+            {p.excerpt && <p className="text-sm text-muted-foreground leading-relaxed text-justify hyphens-auto mb-4 flex-1">{p.excerpt}</p>}
+            <Link
+              to={`/archeveque/coin/${p.slug}`}
+              className="self-start inline-flex items-center gap-1.5 text-sm font-semibold text-navy-dark hover:text-gold-dark transition-colors mt-auto"
+            >
+              <BookOpen className="w-4 h-4" /> Lire la suite <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </article>
       ))}
