@@ -93,6 +93,7 @@ const App = () => (
           <Route path="/archeveques-emerites/:slug" element={<EmeritePage />} />
           <Route path="/administrateur-apostolique/:slug" element={<EmeritePage />} />
           <Route path="/sacrements" element={<SacrementsPage />} />
+          <Route path="/agenda/:id" element={<EventPage />} />
 
           {/* Archidiocèse */}
           <Route path="/archidiocese/histoire" element={<HistoirePage />} />
