@@ -45,6 +45,7 @@ import ArchbishopCornerPage from "./pages/ArchbishopCornerPage.tsx";
 import ArchbishopPostPage from "./pages/ArchbishopPostPage.tsx";
 import ArchbishopMessagePage from "./pages/ArchbishopMessagePage.tsx";
 import EmeritePage from "./pages/EmeritePage.tsx";
+import EventPage from "./pages/EventPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import AuthPage from "./pages/AuthPage.tsx";
 import AdminPage from "./pages/AdminPage.tsx";
@@ -92,6 +93,7 @@ const App = () => (
           <Route path="/archeveques-emerites/:slug" element={<EmeritePage />} />
           <Route path="/administrateur-apostolique/:slug" element={<EmeritePage />} />
           <Route path="/sacrements" element={<SacrementsPage />} />
+          <Route path="/agenda/:id" element={<EventPage />} />
 
           {/* Archidiocèse */}
           <Route path="/archidiocese/histoire" element={<HistoirePage />} />

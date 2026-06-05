@@ -10,6 +10,11 @@ export type AppEvent = {
   endDate?: Date;
   eventType: string;
   imageUrl?: string;
+  galleryImages: string[];
+  pdfUrl?: string;
+  externalUrl?: string;
+  featured: boolean;
+  displayOrder: number;
   // Display helpers
   date: string;   // day number "31"
   month: string;  // "Mar"
@@ -28,6 +33,9 @@ const fallbackEvents: AppEvent[] = [
     location: "Cathédrale du Sacré-Cœur de Lomé",
     startDate: new Date("2026-03-31T10:00:00Z"),
     eventType: "Liturgie",
+    galleryImages: [],
+    featured: false,
+    displayOrder: 0,
     date: "31",
     month: "Mar",
     time: "10h00",
@@ -41,6 +49,9 @@ const fallbackEvents: AppEvent[] = [
     location: "Cathédrale du Sacré-Cœur de Lomé",
     startDate: new Date("2026-05-30T09:00:00Z"),
     eventType: "Événement majeur",
+    galleryImages: [],
+    featured: false,
+    displayOrder: 0,
     date: "30",
     month: "Mai",
     time: "9h00",
@@ -55,6 +66,9 @@ const fallbackEvents: AppEvent[] = [
     startDate: new Date("2026-07-30T08:00:00Z"),
     endDate: new Date("2026-08-02T20:00:00Z"),
     eventType: "Rassemblement",
+    galleryImages: [],
+    featured: false,
+    displayOrder: 0,
     date: "30",
     month: "Juil",
     time: "Du 30 juillet au 2 août 2026",
@@ -73,6 +87,33 @@ const formatFullDate = (start: Date, end?: Date | null) => {
   return `${start.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })} — ${end.toLocaleDateString("fr-FR", opts)}`;
 };
 
+export const mapEvent = (e: any): AppEvent => {
+  const start = new Date(e.start_date);
+  const end = e.end_date ? new Date(e.end_date) : undefined;
+  return {
+    id: e.id,
+    title: e.title,
+    description: e.description ?? "",
+    location: e.location ?? "",
+    startDate: start,
+    endDate: end,
+    eventType: e.event_type ?? "Événement",
+    imageUrl: e.image_url ?? undefined,
+    galleryImages: Array.isArray(e.gallery_images) ? e.gallery_images : [],
+    pdfUrl: e.pdf_url ?? undefined,
+    externalUrl: e.external_url ?? undefined,
+    featured: e.featured ?? false,
+    displayOrder: e.display_order ?? 0,
+    date: String(start.getDate()),
+    month: monthsShort[start.getMonth()],
+    time:
+      end && end.toDateString() !== start.toDateString()
+        ? `Du ${start.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })} au ${end.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}`
+        : formatTime(start),
+    fullDate: formatFullDate(start, end),
+  };
+};
+
 export const useEvents = (limit = 6) => {
   const [events, setEvents] = useState<AppEvent[]>(fallbackEvents);
   const [loading, setLoading] = useState(true);
@@ -87,33 +128,14 @@ export const useEvents = (limit = 6) => {
         .eq("status", "published")
         .or(`publish_at.is.null,publish_at.lte.${nowIso}`)
         .gte("start_date", new Date(Date.now() - 24 * 3600 * 1000).toISOString())
+        .order("featured", { ascending: false })
+        .order("display_order", { ascending: true })
         .order("start_date", { ascending: true })
         .limit(limit);
 
       if (cancelled) return;
       if (!error && data && data.length > 0) {
-        setEvents(
-          data.map((e: any) => {
-            const start = new Date(e.start_date);
-            const end = e.end_date ? new Date(e.end_date) : undefined;
-            return {
-              id: e.id,
-              title: e.title,
-              description: e.description ?? "",
-              location: e.location ?? "",
-              startDate: start,
-              endDate: end,
-              eventType: e.event_type ?? "Événement",
-              imageUrl: e.image_url ?? undefined,
-              date: String(start.getDate()),
-              month: monthsShort[start.getMonth()],
-              time: end && end.toDateString() !== start.toDateString()
-                ? `Du ${start.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })} au ${end.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}`
-                : formatTime(start),
-              fullDate: formatFullDate(start, end),
-            };
-          })
-        );
+        setEvents(data.map(mapEvent));
       }
       setLoading(false);
     })();
@@ -123,4 +145,46 @@ export const useEvents = (limit = 6) => {
   }, [limit]);
 
   return { events, loading };
+};
+
+export const useEvent = (id?: string) => {
+  const [event, setEvent] = useState<AppEvent | null>(null);
+  const [similar, setSimilar] = useState<AppEvent[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!id) {
+      setLoading(false);
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      setLoading(true);
+      const { data, error } = await supabase.from("events").select("*").eq("id", id).maybeSingle();
+      if (cancelled) return;
+      if (error || !data) {
+        setEvent(null);
+        setLoading(false);
+        return;
+      }
+      const mapped = mapEvent(data);
+      setEvent(mapped);
+
+      const { data: sim } = await supabase
+        .from("events")
+        .select("*")
+        .eq("status", "published")
+        .neq("id", id)
+        .eq("event_type", data.event_type ?? "")
+        .order("start_date", { ascending: true })
+        .limit(3);
+      if (!cancelled) setSimilar((sim ?? []).map(mapEvent));
+      setLoading(false);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
+
+  return { event, similar, loading };
 };
