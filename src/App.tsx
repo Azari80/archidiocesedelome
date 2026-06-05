@@ -45,6 +45,7 @@ import ArchbishopCornerPage from "./pages/ArchbishopCornerPage.tsx";
 import ArchbishopPostPage from "./pages/ArchbishopPostPage.tsx";
 import ArchbishopMessagePage from "./pages/ArchbishopMessagePage.tsx";
 import EmeritePage from "./pages/EmeritePage.tsx";
+import EventPage from "./pages/EventPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import AuthPage from "./pages/AuthPage.tsx";
 import AdminPage from "./pages/AdminPage.tsx";
