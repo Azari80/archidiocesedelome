@@ -49,7 +49,7 @@ export const renderRichText = (content: string): React.ReactNode => {
     if (para.length) {
       const text = para.join(" ");
       blocks.push(
-        <p key={`p-${k++}`} className="text-base md:text-lg text-foreground/85 leading-relaxed mb-5 font-light">
+        <p key={`p-${k++}`} className="text-base md:text-lg text-foreground/85 leading-relaxed mb-5 font-light text-justify hyphens-auto">
           {inline(text, `p${k}`)}
         </p>
       );
