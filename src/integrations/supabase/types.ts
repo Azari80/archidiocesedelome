@@ -181,11 +181,16 @@ export type Database = {
           created_at: string
           created_by: string | null
           description: string | null
+          display_order: number
           end_date: string | null
           event_type: string | null
+          external_url: string | null
+          featured: boolean
+          gallery_images: string[]
           id: string
           image_url: string | null
           location: string | null
+          pdf_url: string | null
           publish_at: string | null
           start_date: string
           status: string
@@ -196,11 +201,16 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           description?: string | null
+          display_order?: number
           end_date?: string | null
           event_type?: string | null
+          external_url?: string | null
+          featured?: boolean
+          gallery_images?: string[]
           id?: string
           image_url?: string | null
           location?: string | null
+          pdf_url?: string | null
           publish_at?: string | null
           start_date: string
           status?: string
@@ -211,11 +221,16 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           description?: string | null
+          display_order?: number
           end_date?: string | null
           event_type?: string | null
+          external_url?: string | null
+          featured?: boolean
+          gallery_images?: string[]
           id?: string
           image_url?: string | null
           location?: string | null
+          pdf_url?: string | null
           publish_at?: string | null
           start_date?: string
           status?: string
