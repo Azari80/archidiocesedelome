@@ -84,7 +84,7 @@ const ArticlePage = () => {
 
       {/* Body */}
       <section className="py-12 md:py-16 px-4 bg-ivory">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-3xl mx-auto prose-justify">
           {article.caption && (
             <p className="text-xs text-muted-foreground italic mb-6 -mt-4">{article.caption}</p>
           )}

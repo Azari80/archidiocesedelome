@@ -91,7 +91,7 @@ const ArchbishopPostPage = () => {
 
       {/* Body */}
       <section className="py-12 md:py-16 px-4 bg-ivory">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-3xl mx-auto prose-justify">
           {post.excerpt && (
             <p className="text-lg md:text-xl text-foreground/80 font-serif italic leading-relaxed mb-8 pb-8 border-b border-border">
               {post.excerpt}
