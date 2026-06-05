@@ -37,18 +37,23 @@ export const EventsAdmin = () => {
   const [form, setForm] = useState({
     title: "", description: "", location: "", start_date: "", end_date: "",
     event_type: "celebration", image_url: "", status: "published", publish_at: "",
+    gallery_images: [] as string[], pdf_url: "", external_url: "", featured: false, display_order: 0,
   });
 
   const load = async () => {
     setLoading(true);
-    const { data } = await supabase.from("events").select("*").order("start_date", { ascending: true });
+    const { data } = await supabase
+      .from("events")
+      .select("*")
+      .order("display_order", { ascending: true })
+      .order("start_date", { ascending: true });
     setItems((data ?? []) as Ev[]); setLoading(false);
   };
   useEffect(() => { load(); }, []);
 
   const reset = () => {
     setEditing(null);
-    setForm({ title: "", description: "", location: "", start_date: "", end_date: "", event_type: "celebration", image_url: "", status: "published", publish_at: "" });
+    setForm({ title: "", description: "", location: "", start_date: "", end_date: "", event_type: "celebration", image_url: "", status: "published", publish_at: "", gallery_images: [], pdf_url: "", external_url: "", featured: false, display_order: 0 });
   };
 
   const openEdit = (e: Ev) => {
@@ -58,6 +63,9 @@ export const EventsAdmin = () => {
       start_date: toLocalInput(e.start_date), end_date: toLocalInput(e.end_date),
       event_type: e.event_type ?? "celebration", image_url: e.image_url ?? "",
       status: e.status, publish_at: toLocalInput(e.publish_at),
+      gallery_images: e.gallery_images ?? [], pdf_url: e.pdf_url ?? "",
+      external_url: e.external_url ?? "", featured: e.featured ?? false,
+      display_order: e.display_order ?? 0,
     });
     setOpen(true);
   };
@@ -80,6 +88,11 @@ export const EventsAdmin = () => {
       image_url: form.image_url || null,
       status,
       publish_at: publishIso,
+      gallery_images: form.gallery_images,
+      pdf_url: form.pdf_url || null,
+      external_url: form.external_url || null,
+      featured: form.featured,
+      display_order: Number(form.display_order) || 0,
     };
     const { error } = editing
       ? await supabase.from("events").update(payload).eq("id", editing.id)
