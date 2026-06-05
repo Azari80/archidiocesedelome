@@ -2,19 +2,24 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { AdminSection } from "./AdminSection";
 import { ImageUploader } from "./ImageUploader";
+import { GalleryUploader } from "./GalleryUploader";
+import { PdfUploader } from "./PdfUploader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
-import { Plus, Pencil, Trash2 } from "lucide-react";
+import { Plus, Pencil, Trash2, Star } from "lucide-react";
 
 type Ev = {
   id: string; title: string; description: string | null; location: string | null;
   start_date: string; end_date: string | null; event_type: string | null;
   image_url: string | null; status: string; publish_at: string | null;
+  gallery_images: string[]; pdf_url: string | null; external_url: string | null;
+  featured: boolean; display_order: number;
 };
 
 const toLocalInput = (iso: string | null) => {
