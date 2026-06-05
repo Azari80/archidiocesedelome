@@ -128,6 +128,7 @@ export const useEvents = (limit = 6) => {
         .eq("status", "published")
         .or(`publish_at.is.null,publish_at.lte.${nowIso}`)
         .gte("start_date", new Date(Date.now() - 24 * 3600 * 1000).toISOString())
+        .order("featured", { ascending: false })
         .order("display_order", { ascending: true })
         .order("start_date", { ascending: true })
         .limit(limit);
