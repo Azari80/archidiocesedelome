@@ -185,6 +185,9 @@ export const EventsAdmin = () => {
                   </div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
+                  {e.featured && (
+                    <Badge variant="outline" className="gap-1"><Star className="w-3 h-3 text-gold-dark" /> À la une</Badge>
+                  )}
                   <Badge variant={scheduled ? "outline" : e.status === "published" ? "default" : "secondary"}>
                     {scheduled ? "Programmé" : e.status}
                   </Badge>
