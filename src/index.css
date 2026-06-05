@@ -96,6 +96,22 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Playfair Display', serif;
   }
+
+  /* Justified body paragraphs site-wide for a refined reading experience.
+     Tailwind alignment utilities (text-center, text-left, text-right) still
+     override this, and single-line text is visually unaffected. */
+  p {
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+
+  @media (max-width: 640px) {
+    p {
+      text-align: left;
+      hyphens: manual;
+    }
+  }
 }
 
 @layer components {
