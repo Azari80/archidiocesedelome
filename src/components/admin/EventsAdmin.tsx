@@ -136,6 +136,20 @@ export const EventsAdmin = () => {
                   <option value="autre">Autre</option>
                 </select>
               </div>
+              <GalleryUploader value={form.gallery_images} onChange={(g) => setForm({ ...form, gallery_images: g })} />
+              <PdfUploader label="Affiche PDF (optionnel)" value={form.pdf_url} onChange={(u) => setForm({ ...form, pdf_url: u })} />
+              <div><Label>Lien externe (optionnel)</Label><Input type="url" placeholder="https://…" value={form.external_url} onChange={(e) => setForm({ ...form, external_url: e.target.value })} /></div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <Label>Ordre d'affichage</Label>
+                  <Input type="number" value={form.display_order} onChange={(e) => setForm({ ...form, display_order: Number(e.target.value) })} />
+                  <p className="text-xs text-muted-foreground mt-1">Plus petit = affiché en premier.</p>
+                </div>
+                <div className="flex items-center justify-between rounded-md border border-input px-3 h-10 mt-6">
+                  <Label className="cursor-pointer">À la une</Label>
+                  <Switch checked={form.featured} onCheckedChange={(v) => setForm({ ...form, featured: v })} />
+                </div>
+              </div>
               <div>
                 <Label>Programmer la publication (optionnel)</Label>
                 <Input type="datetime-local" value={form.publish_at} onChange={(e) => setForm({ ...form, publish_at: e.target.value })} />
