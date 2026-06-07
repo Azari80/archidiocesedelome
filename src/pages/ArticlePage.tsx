@@ -49,6 +49,13 @@ const ArticlePage = () => {
       {/* Hero */}
       <section className="relative pt-28 md:pt-32 lg:pt-36">
         <div className="relative h-[60vh] min-h-[420px] overflow-hidden bg-navy-dark">
+          {/* Fond flouté : préserve l'effet hero plein cadre */}
+          <div
+            className="absolute inset-0 bg-center bg-cover scale-110 blur-2xl opacity-60"
+            style={{ backgroundImage: `url(${article.image})` }}
+            aria-hidden
+          />
+          {/* Image complète : visages entièrement visibles, sans recadrage agressif */}
           <img
             src={article.image}
             alt={article.title}
@@ -56,8 +63,8 @@ const ArticlePage = () => {
             decoding="async"
             fetchPriority="high"
             sizes="100vw"
-            style={{ objectPosition: article.slideObjectPosition ?? "center top" }}
-            className="absolute inset-0 w-full h-full object-cover"
+            style={{ objectPosition: article.slideObjectPosition ?? "center center" }}
+            className="absolute inset-0 w-full h-full object-contain"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-navy-dark via-navy-dark/40 to-navy-dark/10" />
           <div className="absolute inset-0 flex items-end">
