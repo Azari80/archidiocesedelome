@@ -32,7 +32,6 @@ const HeroSlider = () => {
   const touchStartX = useRef<number | null>(null);
 
   const slides: Slide[] = [
-    historicalSlide,
     ...articles.map((a) => ({
       image: a.image,
       badge: a.badge,
@@ -42,6 +41,7 @@ const HeroSlider = () => {
       objectPosition: a.slideObjectPosition,
       objectFit: a.slideObjectFit ?? ("cover" as const),
     })),
+    historicalSlide,
   ];
 
   useEffect(() => {
