@@ -13,6 +13,13 @@ const ParoissesPage = () => {
   const [selected, setSelected] = useState<ParoisseRow | null>(null);
   const { clergy, horaires } = useParoisseDetail(selected?.doyenne_id ? selected.id : null);
 
+  const hasMassSchedule = Boolean(
+    selected?.messes_semaine ||
+      selected?.messes_samedi ||
+      selected?.messes_dimanche ||
+      selected?.langues_messes
+  );
+
   const filtered = useMemo(() => {
     let list = paroisses;
     if (activeDoyenne) list = list.filter((p) => p.doyenne_name === activeDoyenne);
@@ -214,7 +221,7 @@ const ParoissesPage = () => {
               )}
 
               {/* Horaires des messes */}
-              {(selected.messes_semaine || selected.messes_samedi || selected.messes_dimanche || selected.langues_messes) && (
+              {hasMassSchedule && (
                 <section>
                   <h3 className="font-serif text-base font-bold text-foreground mb-3">🕐 Horaires des messes</h3>
                   <div className="rounded-lg border border-border overflow-hidden">
