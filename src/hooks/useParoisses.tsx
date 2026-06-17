@@ -49,6 +49,35 @@ export type HoraireRow = {
   notes: string | null;
 };
 
+const PAROISSE_SELECT = `
+  id,
+  name,
+  slug,
+  type,
+  doyenne_id,
+  patron,
+  address,
+  city,
+  phone,
+  email,
+  latitude,
+  longitude,
+  google_maps_url,
+  image_url,
+  description,
+  messes_semaine,
+  messes_samedi,
+  messes_dimanche,
+  adoration,
+  langues_messes,
+  facebook,
+  youtube,
+  tiktok,
+  instagram,
+  whatsapp,
+  site_web
+`;
+
 export const useParoissesData = () => {
   const [doyennes, setDoyennes] = useState<{ id: string; name: string }[]>([]);
   const [paroisses, setParoisses] = useState<ParoisseRow[]>([]);
@@ -59,7 +88,7 @@ export const useParoissesData = () => {
     (async () => {
       const [{ data: doyenneData }, { data: paroisseData }] = await Promise.all([
         supabase.from("doyennes").select("id, name, display_order").order("display_order"),
-        supabase.from("paroisses").select("*").eq("status", "published").order("name"),
+        supabase.from("paroisses").select(PAROISSE_SELECT).eq("status", "published").order("name"),
       ]);
 
       if (cancelled) return;
