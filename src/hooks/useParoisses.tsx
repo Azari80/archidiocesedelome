@@ -18,6 +18,17 @@ export type ParoisseRow = {
   google_maps_url: string | null;
   image_url: string | null;
   description: string | null;
+  messes_semaine: string | null;
+  messes_samedi: string | null;
+  messes_dimanche: string | null;
+  adoration: string | null;
+  langues_messes: string | null;
+  facebook: string | null;
+  youtube: string | null;
+  tiktok: string | null;
+  instagram: string | null;
+  whatsapp: string | null;
+  site_web: string | null;
 };
 
 export type ClergyRow = {
