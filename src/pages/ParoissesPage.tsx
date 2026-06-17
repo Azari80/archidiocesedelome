@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Search, MapPin, Clock, Church, Phone, Mail, Globe, Facebook, MessageCircle, X, ChevronRight, User, Youtube, Instagram, Music2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -11,13 +11,29 @@ const ParoissesPage = () => {
   const [search, setSearch] = useState("");
   const [activeDoyenne, setActiveDoyenne] = useState<string | null>(null);
   const [selected, setSelected] = useState<ParoisseRow | null>(null);
-  const { clergy, horaires } = useParoisseDetail(selected?.doyenne_id ? selected.id : null);
+  const { clergy } = useParoisseDetail(selected?.id ?? null);
 
+  useEffect(() => {
+    if (selected) {
+      console.log("Paroisse ouverte", {
+        id: selected.id,
+        name: selected.name,
+        messes_semaine: selected.messes_semaine,
+        messes_samedi: selected.messes_samedi,
+        messes_dimanche: selected.messes_dimanche,
+        adoration: selected.adoration,
+        langues_messes: selected.langues_messes,
+      });
+    }
+  }, [selected]);
+
+  const hasValue = (value: string | null | undefined) => Boolean(value?.trim());
   const hasMassSchedule = Boolean(
-    selected?.messes_semaine ||
-      selected?.messes_samedi ||
-      selected?.messes_dimanche ||
-      selected?.langues_messes
+    hasValue(selected?.messes_semaine) ||
+      hasValue(selected?.messes_samedi) ||
+      hasValue(selected?.messes_dimanche) ||
+      hasValue(selected?.adoration) ||
+      hasValue(selected?.langues_messes)
   );
 
   const filtered = useMemo(() => {
