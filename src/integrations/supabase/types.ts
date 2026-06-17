@@ -278,6 +278,54 @@ export type Database = {
         }
         Relationships: []
       }
+      horaires_messes: {
+        Row: {
+          created_at: string | null
+          heure: string | null
+          id: string
+          jour: string | null
+          langue: string | null
+          notes: string | null
+          paroisse_id: string | null
+          type_celebration: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          heure?: string | null
+          id?: string
+          jour?: string | null
+          langue?: string | null
+          notes?: string | null
+          paroisse_id?: string | null
+          type_celebration?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          heure?: string | null
+          id?: string
+          jour?: string | null
+          langue?: string | null
+          notes?: string | null
+          paroisse_id?: string | null
+          type_celebration?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "horaires_messes_paroisse_id_fkey"
+            columns: ["paroisse_id"]
+            isOneToOne: false
+            referencedRelation: "paroisses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "horaires_messes_paroisse_id_fkey"
+            columns: ["paroisse_id"]
+            isOneToOne: false
+            referencedRelation: "v_paroisses_horaires"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       live_streams: {
         Row: {
           created_at: string
@@ -482,6 +530,13 @@ export type Database = {
             referencedRelation: "paroisses"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "paroisse_clergy_paroisse_id_fkey"
+            columns: ["paroisse_id"]
+            isOneToOne: false
+            referencedRelation: "v_paroisses_horaires"
+            referencedColumns: ["id"]
+          },
         ]
       }
       paroisse_horaires: {
@@ -532,71 +587,120 @@ export type Database = {
             referencedRelation: "paroisses"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "paroisse_horaires_paroisse_id_fkey"
+            columns: ["paroisse_id"]
+            isOneToOne: false
+            referencedRelation: "v_paroisses_horaires"
+            referencedColumns: ["id"]
+          },
         ]
       }
       paroisses: {
         Row: {
           address: string | null
+          adoration: string | null
+          autres_horaires: string | null
           city: string | null
           created_at: string
           description: string | null
           doyenne_id: string | null
           email: string | null
+          facebook: string | null
           founded_year: number | null
           google_maps_url: string | null
+          horaires_dominicales: string | null
+          horaires_semaine: string | null
           id: string
           image_url: string | null
+          instagram: string | null
+          langues_messes: string | null
           latitude: number | null
           longitude: number | null
+          messes_dimanche: string | null
+          messes_samedi: string | null
+          messes_semaine: string | null
           name: string
           patron: string | null
           phone: string | null
+          site_web: string | null
           slug: string
           status: string
+          tiktok: string | null
           type: string
           updated_at: string
+          whatsapp: string | null
+          youtube: string | null
         }
         Insert: {
           address?: string | null
+          adoration?: string | null
+          autres_horaires?: string | null
           city?: string | null
           created_at?: string
           description?: string | null
           doyenne_id?: string | null
           email?: string | null
+          facebook?: string | null
           founded_year?: number | null
           google_maps_url?: string | null
+          horaires_dominicales?: string | null
+          horaires_semaine?: string | null
           id?: string
           image_url?: string | null
+          instagram?: string | null
+          langues_messes?: string | null
           latitude?: number | null
           longitude?: number | null
+          messes_dimanche?: string | null
+          messes_samedi?: string | null
+          messes_semaine?: string | null
           name: string
           patron?: string | null
           phone?: string | null
+          site_web?: string | null
           slug: string
           status?: string
+          tiktok?: string | null
           type?: string
           updated_at?: string
+          whatsapp?: string | null
+          youtube?: string | null
         }
         Update: {
           address?: string | null
+          adoration?: string | null
+          autres_horaires?: string | null
           city?: string | null
           created_at?: string
           description?: string | null
           doyenne_id?: string | null
           email?: string | null
+          facebook?: string | null
           founded_year?: number | null
           google_maps_url?: string | null
+          horaires_dominicales?: string | null
+          horaires_semaine?: string | null
           id?: string
           image_url?: string | null
+          instagram?: string | null
+          langues_messes?: string | null
           latitude?: number | null
           longitude?: number | null
+          messes_dimanche?: string | null
+          messes_samedi?: string | null
+          messes_semaine?: string | null
           name?: string
           patron?: string | null
           phone?: string | null
+          site_web?: string | null
           slug?: string
           status?: string
+          tiktok?: string | null
           type?: string
           updated_at?: string
+          whatsapp?: string | null
+          youtube?: string | null
         }
         Relationships: [
           {
@@ -607,6 +711,60 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      paroisses_infos_complementaires: {
+        Row: {
+          autres_horaires: string | null
+          created_at: string | null
+          doyenne: string | null
+          email: string | null
+          facebook: string | null
+          horaires_dominicales: string | null
+          horaires_semaine: string | null
+          id: string
+          instagram: string | null
+          nom_paroisse: string
+          source: string | null
+          telephone: string | null
+          tiktok: string | null
+          updated_at: string | null
+          youtube: string | null
+        }
+        Insert: {
+          autres_horaires?: string | null
+          created_at?: string | null
+          doyenne?: string | null
+          email?: string | null
+          facebook?: string | null
+          horaires_dominicales?: string | null
+          horaires_semaine?: string | null
+          id?: string
+          instagram?: string | null
+          nom_paroisse: string
+          source?: string | null
+          telephone?: string | null
+          tiktok?: string | null
+          updated_at?: string | null
+          youtube?: string | null
+        }
+        Update: {
+          autres_horaires?: string | null
+          created_at?: string | null
+          doyenne?: string | null
+          email?: string | null
+          facebook?: string | null
+          horaires_dominicales?: string | null
+          horaires_semaine?: string | null
+          id?: string
+          instagram?: string | null
+          nom_paroisse?: string
+          source?: string | null
+          telephone?: string | null
+          tiktok?: string | null
+          updated_at?: string | null
+          youtube?: string | null
+        }
+        Relationships: []
       }
       prise_possession_etapes: {
         Row: {
@@ -757,7 +915,26 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      v_paroisses_horaires: {
+        Row: {
+          city: string | null
+          email: string | null
+          facebook: string | null
+          heure: string | null
+          id: string | null
+          instagram: string | null
+          jour: string | null
+          langue: string | null
+          name: string | null
+          notes: string | null
+          phone: string | null
+          slug: string | null
+          tiktok: string | null
+          type_celebration: string | null
+          youtube: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       [_ in never]: never
