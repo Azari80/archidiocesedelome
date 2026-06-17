@@ -186,50 +186,99 @@ const ParoissesPage = () => {
                 </div>
               </section>
 
-              {/* Horaires */}
-              <section>
-                <h3 className="font-serif text-base font-bold text-foreground mb-3">Horaires des messes</h3>
-                {horaires.length === 0 ? (
-                  <p className="text-sm text-muted-foreground italic">À venir</p>
-                ) : (
-                  <div className="rounded-lg border border-border overflow-hidden">
-                    {horaires.map((h) => (
-                      <div key={h.id} className="flex items-center justify-between gap-4 px-4 py-3 odd:bg-card even:bg-ivory border-b last:border-b-0 border-border">
-                        <span className="text-sm font-medium text-foreground">
-                          {h.day_of_week}
-                          {h.language ? ` · ${h.language}` : ""}
-                        </span>
-                        <span className="text-sm text-gold-dark font-semibold tabular-nums">
-                          {h.time_start ? h.time_start.slice(0, 5).replace(":", "h") : ""}
-                          {h.time_end ? ` — ${h.time_end.slice(0, 5).replace(":", "h")}` : ""}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </section>
-
               {/* Contacts */}
-              <section>
-                <h3 className="font-serif text-base font-bold text-foreground mb-3">Contacts</h3>
-                <ul className="space-y-2 text-sm">
-                  {selected.address && <li className="flex items-start gap-2"><MapPin className="w-4 h-4 text-gold-dark mt-0.5 flex-shrink-0" /><span>{selected.address}</span></li>}
-                  <li className="flex items-start gap-2">
-                    <Phone className="w-4 h-4 text-gold-dark mt-0.5 flex-shrink-0" />
-                    {selected.phone ? <a href={`tel:${selected.phone}`} className="text-foreground hover:text-gold-dark">{selected.phone}</a> : <span className="text-muted-foreground italic">à venir</span>}
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Mail className="w-4 h-4 text-gold-dark mt-0.5 flex-shrink-0" />
-                    {selected.email ? <a href={`mailto:${selected.email}`} className="text-foreground hover:text-gold-dark">{selected.email}</a> : <span className="text-muted-foreground italic">à venir</span>}
-                  </li>
-                </ul>
+              {(selected.address || selected.phone || selected.email) && (
+                <section>
+                  <h3 className="font-serif text-base font-bold text-foreground mb-3">Contacts</h3>
+                  <ul className="space-y-2 text-sm">
+                    {selected.address && (
+                      <li className="flex items-start gap-2">
+                        <MapPin className="w-4 h-4 text-gold-dark mt-0.5 flex-shrink-0" />
+                        <span>{selected.address}</span>
+                      </li>
+                    )}
+                    {selected.phone && (
+                      <li className="flex items-start gap-2">
+                        <Phone className="w-4 h-4 text-gold-dark mt-0.5 flex-shrink-0" />
+                        <a href={`tel:${selected.phone}`} className="text-foreground hover:text-gold-dark">{selected.phone}</a>
+                      </li>
+                    )}
+                    {selected.email && (
+                      <li className="flex items-start gap-2">
+                        <Mail className="w-4 h-4 text-gold-dark mt-0.5 flex-shrink-0" />
+                        <a href={`mailto:${selected.email}`} className="text-foreground hover:text-gold-dark break-all">{selected.email}</a>
+                      </li>
+                    )}
+                  </ul>
+                </section>
+              )}
 
-                <div className="flex items-center gap-2 mt-4">
-                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-card border border-border text-muted-foreground" aria-label="Site web (à venir)"><Globe className="w-4 h-4" /></span>
-                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-card border border-border text-muted-foreground" aria-label="Facebook (à venir)"><Facebook className="w-4 h-4" /></span>
-                  <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-card border border-border text-muted-foreground" aria-label="WhatsApp (à venir)"><MessageCircle className="w-4 h-4" /></span>
-                </div>
-              </section>
+              {/* Horaires des messes */}
+              {(selected.messes_semaine || selected.messes_samedi || selected.messes_dimanche || selected.langues_messes) && (
+                <section>
+                  <h3 className="font-serif text-base font-bold text-foreground mb-3">🕐 Horaires des messes</h3>
+                  <div className="rounded-lg border border-border overflow-hidden">
+                    {selected.messes_semaine && (
+                      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 px-4 py-3 odd:bg-card even:bg-ivory border-b last:border-b-0 border-border">
+                        <span className="text-sm font-semibold text-foreground shrink-0">Semaine</span>
+                        <span className="text-sm text-gold-dark sm:text-right">{selected.messes_semaine}</span>
+                      </div>
+                    )}
+                    {selected.messes_samedi && (
+                      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 px-4 py-3 odd:bg-card even:bg-ivory border-b last:border-b-0 border-border">
+                        <span className="text-sm font-semibold text-foreground shrink-0">Samedi</span>
+                        <span className="text-sm text-gold-dark sm:text-right">{selected.messes_samedi}</span>
+                      </div>
+                    )}
+                    {selected.messes_dimanche && (
+                      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 px-4 py-3 odd:bg-card even:bg-ivory border-b last:border-b-0 border-border">
+                        <span className="text-sm font-semibold text-foreground shrink-0">Dimanche</span>
+                        <span className="text-sm text-gold-dark sm:text-right">{selected.messes_dimanche}</span>
+                      </div>
+                    )}
+                  </div>
+                  {selected.langues_messes && (
+                    <p className="text-xs text-muted-foreground mt-2">
+                      <span className="font-semibold">Langues :</span> {selected.langues_messes}
+                    </p>
+                  )}
+                </section>
+              )}
+
+              {/* Adoration / Confessions */}
+              {selected.adoration && (
+                <section>
+                  <h3 className="font-serif text-base font-bold text-foreground mb-3">🙏 Adoration / Confessions</h3>
+                  <p className="text-sm text-foreground">{selected.adoration}</p>
+                </section>
+              )}
+
+              {/* Réseaux sociaux */}
+              {(selected.facebook || selected.youtube || selected.tiktok || selected.instagram || selected.whatsapp || selected.site_web) && (
+                <section>
+                  <h3 className="font-serif text-base font-bold text-foreground mb-3">🌐 Réseaux sociaux</h3>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {selected.site_web && (
+                      <a href={selected.site_web} target="_blank" rel="noopener noreferrer" aria-label="Site web" className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-card border border-border text-gold-dark hover:bg-gold/10 transition-colors"><Globe className="w-4 h-4" /></a>
+                    )}
+                    {selected.facebook && (
+                      <a href={selected.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-card border border-border text-gold-dark hover:bg-gold/10 transition-colors"><Facebook className="w-4 h-4" /></a>
+                    )}
+                    {selected.youtube && (
+                      <a href={selected.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-card border border-border text-gold-dark hover:bg-gold/10 transition-colors"><Youtube className="w-4 h-4" /></a>
+                    )}
+                    {selected.instagram && (
+                      <a href={selected.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-card border border-border text-gold-dark hover:bg-gold/10 transition-colors"><Instagram className="w-4 h-4" /></a>
+                    )}
+                    {selected.tiktok && (
+                      <a href={selected.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-card border border-border text-gold-dark hover:bg-gold/10 transition-colors"><Music2 className="w-4 h-4" /></a>
+                    )}
+                    {selected.whatsapp && (
+                      <a href={`https://wa.me/${selected.whatsapp.replace(/[^0-9]/g, "")}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-card border border-border text-gold-dark hover:bg-gold/10 transition-colors"><MessageCircle className="w-4 h-4" /></a>
+                    )}
+                  </div>
+                </section>
+              )}
 
               {/* Map */}
               {(selected.google_maps_url || mapsQuery) && (
