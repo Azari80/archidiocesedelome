@@ -11,6 +11,10 @@ import PrisePossessionCanoniquePage from "./pages/PrisePossessionCanoniquePage.t
 import ParoissesPage from "./pages/ParoissesPage.tsx";
 import ArticlePage from "./pages/ArticlePage.tsx";
 import CentreMediaPage from "./pages/CentreMediaPage.tsx";
+import GaleriePage from "./pages/GaleriePage.tsx";
+import VideosPage from "./pages/VideosPage.tsx";
+import DocumentsPage from "./pages/DocumentsPage.tsx";
+import MediathequePage from "./pages/MediathequePage.tsx";
 import HistoirePage from "./pages/HistoirePage.tsx";
 import OrganisationPage from "./pages/OrganisationPage.tsx";
 import NominationsPage from "./pages/NominationsPage.tsx";
@@ -137,7 +141,11 @@ const App = () => (
 
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/actualites" element={<CentreMediaPage />} />
-          <Route path="/centre-media" element={<CentreMediaPage />} />
+          <Route path="/centre-media" element={<MediathequePage />} />
+          <Route path="/mediatheque" element={<MediathequePage />} />
+          <Route path="/galerie" element={<GaleriePage />} />
+          <Route path="/videos" element={<VideosPage />} />
+          <Route path="/documents" element={<DocumentsPage />} />
           <Route path="/actualites/:slug" element={<ArticlePage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

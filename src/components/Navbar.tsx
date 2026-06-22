@@ -4,6 +4,7 @@ import { Menu, X, ChevronDown, ChevronRight, Search, Facebook, Youtube, Instagra
 import armoiries from "@/assets/armoiries-gaglo.jpg";
 import SearchDialog from "@/components/SearchDialog";
 import MegaMenuArchidiocese from "@/components/MegaMenuArchidiocese";
+import MegaMenuMedia from "@/components/MegaMenuMedia";
 
 type SubItem = { label: string; href: string; children?: SubItem[] };
 type MenuItem = { label: string; href: string; children?: SubItem[]; highlight?: boolean };
@@ -54,7 +55,17 @@ const menuItems: MenuItem[] = [
     ],
   },
   { label: "Agenda", href: "/#agenda" },
-  { label: "Centre Média", href: "/actualites" },
+  {
+    label: "Centre Média",
+    href: "/mediatheque",
+    children: [
+      { label: "Actualités", href: "/actualites" },
+      { label: "Galerie Photos", href: "/galerie" },
+      { label: "Vidéos", href: "/videos" },
+      { label: "Documents", href: "/documents" },
+      { label: "Médiathèque (vue globale)", href: "/mediatheque" },
+    ],
+  },
   { label: "Paroisses", href: "/paroisses" },
   { label: "Ressources", href: "/ressources" },
   { label: "Contribuer à la mission", href: "/contribuer", highlight: true },
@@ -194,6 +205,15 @@ const Navbar = () => {
                         onMouseLeave={scheduleCloseSub}
                       >
                         <MegaMenuArchidiocese onNavigate={closeAllMenus} />
+                      </div>
+                    ) : item.label === "Centre Média" ? (
+                      <div
+                        className="fixed left-1/2 -translate-x-1/2 top-[7rem] lg:top-[7.25rem] z-[110] animate-fade-in px-6"
+                        style={{ width: "min(1080px, calc(100vw - 48px))" }}
+                        onMouseEnter={() => openSubMenu(item.label)}
+                        onMouseLeave={scheduleCloseSub}
+                      >
+                        <MegaMenuMedia onNavigate={closeAllMenus} />
                       </div>
                     ) : (
                     <div
