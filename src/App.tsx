@@ -99,6 +99,7 @@ const App = () => (
       <BrowserRouter>
         <AuthProvider>
         <ScrollToTop />
+        <Analytics />
         <Routes>
           <Route path="/auth" element={<AuthPage />} />
           <Route path="/admin" element={<AdminPage />} />
