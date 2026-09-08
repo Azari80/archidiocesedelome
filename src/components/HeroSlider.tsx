@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, ArrowRight, Play, Camera, Newspaper } from "lucide-react";
-import { useSliderArticles } from "@/hooks/useArticles";
+import { useHomeSliderArticles } from "@/hooks/useHomeArticles";
 import heroCathedral from "@/assets/hero-cathedral.jpg";
 
 type Slide = {
@@ -26,7 +26,7 @@ const historicalSlide: Slide = {
 };
 
 const HeroSlider = () => {
-  const { articles } = useSliderArticles();
+  const { articles } = useHomeSliderArticles();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);

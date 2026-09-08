@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { useArticles } from "@/hooks/useArticles";
+import { useHomeLatestArticles } from "@/hooks/useHomeArticles";
 
 const NewsSection = () => {
-  const { articles: newsItems } = useArticles(3);
+  const { articles: newsItems } = useHomeLatestArticles(3);
   return (
     <section className="py-16 md:py-24 px-4 bg-ivory" id="actualites">
       <div className="max-w-6xl mx-auto">

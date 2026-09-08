@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Star } from "lucide-react";
-import { useFeaturedArticles } from "@/hooks/useArticles";
+import { useHomeFeaturedArticles } from "@/hooks/useHomeArticles";
 
 const FeaturedNewsSection = () => {
-  const { articles, loading } = useFeaturedArticles(6);
+  const { articles, loading } = useHomeFeaturedArticles(6);
 
   return (
     <section className="py-16 md:py-24 px-4 bg-background" id="a-la-une" aria-labelledby="a-la-une-title">
