@@ -30,7 +30,7 @@ const RessourcesPage = () => {
         .from("resources")
         .select("*")
         .eq("status", "published")
-        .order("sort_order");
+        .order("created_at", { ascending: false });
       const rows = (data ?? []) as any[];
       const grouped = CATEGORY_META.map((meta) => {
         const items = rows
