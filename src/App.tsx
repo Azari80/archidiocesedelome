@@ -54,6 +54,7 @@ import EmeritePage from "./pages/EmeritePage.tsx";
 import EventPage from "./pages/EventPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import AuthPage from "./pages/AuthPage.tsx";
+import ResetPasswordPage from "./pages/ResetPasswordPage.tsx";
 import AdminPage from "./pages/AdminPage.tsx";
 import { AuthProvider } from "./hooks/useAuth";
 
@@ -104,6 +105,7 @@ const App = () => (
         <Analytics />
         <Routes>
           <Route path="/auth" element={<AuthPage />} />
+          <Route path="/reinitialiser-mot-de-passe" element={<ResetPasswordPage />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="/" element={<Index />} />
           <Route path="/nomination-archeveque-lome-2026" element={<AnnouncePage />} />
