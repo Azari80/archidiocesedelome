@@ -20,6 +20,8 @@ import OrganisationPage from "./pages/OrganisationPage.tsx";
 import NominationsPage from "./pages/NominationsPage.tsx";
 import ServicesDiocesainsPage from "./pages/ServicesDiocesainsPage.tsx";
 import ContactPage from "./pages/ContactPage.tsx";
+import ConfidentialitePage from "./pages/ConfidentialitePage.tsx";
+import ConditionsUtilisationPage from "./pages/ConditionsUtilisationPage.tsx";
 import OeuvresPage from "./pages/OeuvresPage.tsx";
 import ContribuerPage from "./pages/ContribuerPage.tsx";
 import RessourcesPage from "./pages/RessourcesPage.tsx";
@@ -156,6 +158,8 @@ const App = () => (
           <Route path="/paroisses/:slug" element={<ParoissesPage />} />
 
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/confidentialite" element={<ConfidentialitePage />} />
+          <Route path="/conditions-utilisation" element={<ConditionsUtilisationPage />} />
           <Route path="/actualites" element={<CentreMediaPage />} />
           <Route path="/centre-media" element={<MediathequePage />} />
           <Route path="/mediatheque" element={<MediathequePage />} />

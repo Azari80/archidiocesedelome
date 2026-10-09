@@ -7,6 +7,18 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://archidiocesedelome.tg/confidentialite</loc>
+    <lastmod>2026-10-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://archidiocesedelome.tg/conditions-utilisation</loc>
+    <lastmod>2026-10-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://archidiocesedelome.tg/prise-de-possession-canonique</loc>
     <lastmod>2026-05-30</lastmod>
     <changefreq>daily</changefreq>
