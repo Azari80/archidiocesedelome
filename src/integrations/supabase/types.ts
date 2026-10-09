@@ -539,6 +539,36 @@ export type Database = {
           },
         ]
       }
+      paroisse_clergy_backup_2026_09_27: {
+        Row: {
+          created_at: string | null
+          display_order: number | null
+          full_name: string | null
+          id: string | null
+          paroisse_id: string | null
+          role: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          display_order?: number | null
+          full_name?: string | null
+          id?: string | null
+          paroisse_id?: string | null
+          role?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          display_order?: number | null
+          full_name?: string | null
+          id?: string | null
+          paroisse_id?: string | null
+          role?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       paroisse_horaires: {
         Row: {
           created_at: string
