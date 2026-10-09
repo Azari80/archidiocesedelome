@@ -156,6 +156,8 @@ const App = () => (
           <Route path="/paroisses/:slug" element={<ParoissesPage />} />
 
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/confidentialite" element={<ConfidentialitePage />} />
+          <Route path="/conditions-utilisation" element={<ConditionsUtilisationPage />} />
           <Route path="/actualites" element={<CentreMediaPage />} />
           <Route path="/centre-media" element={<MediathequePage />} />
           <Route path="/mediatheque" element={<MediathequePage />} />
