@@ -1,1 +1,3 @@
 project_id = "wzwqbtfxztxargycdjhb"
+[functions.invite-admins]
+verify_jwt = false

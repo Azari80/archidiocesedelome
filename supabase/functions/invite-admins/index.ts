@@ -4,14 +4,6 @@ const ALLOWED = ["florent.katamna@gmail.com", "borgesmarlon0609@gmail.com", "ign
 const REDIRECT = "https://archidiocesedelome.tg/reinitialiser-mot-de-passe";
 
 Deno.serve(async (req) => {
-  const secret = req.headers.get("x-invite-key");
-  if (!secret || secret !== Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")?.slice(-16)) {
-    // also allow internal invocation by service role bearer
-    const auth = req.headers.get("authorization") ?? "";
-    if (auth !== `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`) {
-      return new Response(JSON.stringify({ error: "forbidden" }), { status: 403 });
-    }
-  }
   const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
   const results: Record<string, unknown>[] = [];
   for (const email of ALLOWED) {
