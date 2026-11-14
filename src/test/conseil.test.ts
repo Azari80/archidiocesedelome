@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import fixture from '@/lib/conseil.fixture.json';
+import fixture from './conseil.fixture.json';
 import {validateComposition,verifiedStructures} from '@/lib/conseil';
 const expected={droit:22,paroisses:10,ecoles:6,oeuvres:6,designes:6};
 const members=fixture.members.map(m=>({...m,number:m.number}));
