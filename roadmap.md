@@ -9,6 +9,7 @@
 - [x] Tests métier, permissions et contrôle des tables préservées.
 - [x] Validation éditoriale : aperçu privé par catégorie, réserves individuelles et tableau téléchargeable.
 - [x] Contrôle final des effectifs, identités et aperçu sur ordinateur et téléphone.
+- [x] Amélioration de l’affichage des rattachements : liste administrative explicite, présentation publique limitée aux structures confirmées, tests et captures ; aucun déploiement.
 - [ ] Décisions documentaires : attendre les justificatifs et validations du responsable pour les 27 propositions et les lieux de ministère non attestés.
 - [ ] Publication du mandat : attendre l'accord explicite du responsable ; mandat maintenu en brouillon.
 - [x] Publication précédente du site : demandée et programmée avant la mission finale.
