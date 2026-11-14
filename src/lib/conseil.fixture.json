@@ -1,0 +1,459 @@
+{
+  "members": [
+    {
+      "number": 1,
+      "person_id": "b04966d2-728e-50bb-a9a7-ae245a296f40",
+      "category": "droit",
+      "name": "Mgr Laurent KPOGO"
+    },
+    {
+      "number": 2,
+      "person_id": "7cf33b92-e8e0-5e3f-a906-08790eaaf4d7",
+      "category": "droit",
+      "name": "TRP Gratien AKOUETE"
+    },
+    {
+      "number": 3,
+      "person_id": "a54673ac-5baf-5fd8-816f-74b828e73328",
+      "category": "droit",
+      "name": "RP Sévérin GAKPE"
+    },
+    {
+      "number": 4,
+      "person_id": "d3364373-c1ec-51fb-ad20-3a1a6e3af70b",
+      "category": "droit",
+      "name": "RP Isidore SASSOU"
+    },
+    {
+      "number": 5,
+      "person_id": "56d37e8a-a701-5138-bef8-933078a3232f",
+      "category": "droit",
+      "name": "TRP Grégoire AGBALEVON"
+    },
+    {
+      "number": 6,
+      "person_id": "0e5d28eb-37b4-50d4-b45c-0a424ed694cf",
+      "category": "droit",
+      "name": "RP Désiré KPODAR"
+    },
+    {
+      "number": 7,
+      "person_id": "fb822893-46c5-5f04-bcef-db82419453c7",
+      "category": "droit",
+      "name": "RP Boniface SEGBEDJI"
+    },
+    {
+      "number": 8,
+      "person_id": "9e1b6d0f-a581-5744-bbcf-956b4cf674a9",
+      "category": "droit",
+      "name": "RP Georges GBAFA"
+    },
+    {
+      "number": 9,
+      "person_id": "bf020e2e-ca31-577e-bedd-927acffa9e2a",
+      "category": "droit",
+      "name": "RP Pierre AZIADOME"
+    },
+    {
+      "number": 10,
+      "person_id": "12843480-1c2a-56dc-a998-c5f53cb62a9a",
+      "category": "droit",
+      "name": "RP Robert KPOMADA"
+    },
+    {
+      "number": 11,
+      "person_id": "09894892-c9c6-55a9-8bed-721abf15b624",
+      "category": "droit",
+      "name": "RP Ambroise Marie MENSAH"
+    },
+    {
+      "number": 12,
+      "person_id": "38cf5210-821d-522d-bab9-6bbefcb120b1",
+      "category": "droit",
+      "name": "RP Melchisédech KOUMAZAN"
+    },
+    {
+      "number": 13,
+      "person_id": "a24413a3-f124-5b55-93bb-3d9a0e4a1956",
+      "category": "droit",
+      "name": "RP Sylvestre Eloge AGBELEKPO"
+    },
+    {
+      "number": 14,
+      "person_id": "13715f32-4671-5fda-96ac-99ca5ed00de0",
+      "category": "droit",
+      "name": "RP Benoît AMEGAN-HEGBOR"
+    },
+    {
+      "number": 15,
+      "person_id": "f85c91c3-05e0-5230-9c66-75ce109d09b2",
+      "category": "droit",
+      "name": "RP Alphonse MENSAH-DAKU"
+    },
+    {
+      "number": 16,
+      "person_id": "16768fd5-2ed1-598d-8e70-321331fdff77",
+      "category": "droit",
+      "name": "RP Luc HODJI"
+    },
+    {
+      "number": 17,
+      "person_id": "af32073b-be8f-53c9-845a-1b13eb462dcd",
+      "category": "droit",
+      "name": "RP Placide TEFE"
+    },
+    {
+      "number": 18,
+      "person_id": "00a3bccf-ebb2-5d1c-b118-a390f953d5e7",
+      "category": "droit",
+      "name": "RP Justin AGBANOUVI"
+    },
+    {
+      "number": 19,
+      "person_id": "61cabefe-6f45-5468-b971-5d25e082a16f",
+      "category": "droit",
+      "name": "RP Aurélien MIENSO-BENISSAN"
+    },
+    {
+      "number": 20,
+      "person_id": "ded80afd-b705-58f7-a422-da5dc5e083e4",
+      "category": "droit",
+      "name": "RP Marc PENOUKOU"
+    },
+    {
+      "number": 21,
+      "person_id": "8ba66a31-0f4c-5f06-b59c-f8dff5ea94f1",
+      "category": "droit",
+      "name": "RP Noël AKPABIE"
+    },
+    {
+      "number": 22,
+      "person_id": "fc521ff9-08d7-5459-b9ed-5e0d84dd1398",
+      "category": "droit",
+      "name": "RP Joseph DZOKPEY"
+    },
+    {
+      "number": 23,
+      "person_id": "d788970c-f79d-53b7-b4d9-31a675b4b008",
+      "category": "paroisses",
+      "name": "RP Paul AMAGLO"
+    },
+    {
+      "number": 24,
+      "person_id": "19f473fd-9ed4-53c3-b3ef-f842fd71cbad",
+      "category": "paroisses",
+      "name": "RP Jean Claude DOH"
+    },
+    {
+      "number": 25,
+      "person_id": "1a053159-a0df-57dc-a9b3-1d0d042bf74c",
+      "category": "paroisses",
+      "name": "RP Johannes AZIABLI"
+    },
+    {
+      "number": 26,
+      "person_id": "3578ff99-0a18-57eb-9fde-4f14604a4387",
+      "category": "paroisses",
+      "name": "RP Sylvain DORGBLEY"
+    },
+    {
+      "number": 27,
+      "person_id": "b7d3949b-cb7d-5e77-b5aa-e2a9997cc9d2",
+      "category": "paroisses",
+      "name": "RP Charles KUZO"
+    },
+    {
+      "number": 28,
+      "person_id": "09a8f1be-4439-5617-8e4d-32639cf28df3",
+      "category": "paroisses",
+      "name": "RP Sébastien BOCCOVI"
+    },
+    {
+      "number": 29,
+      "person_id": "e2c62ce1-72cb-5415-a9aa-af4a5be2efcc",
+      "category": "paroisses",
+      "name": "RP Jean-Baptiste ALADE"
+    },
+    {
+      "number": 30,
+      "person_id": "a6ce2030-fbb7-5fc0-9334-58543cec3962",
+      "category": "paroisses",
+      "name": "RP Jean-Paul DANSOU, Jésuite"
+    },
+    {
+      "number": 31,
+      "person_id": "fce2953c-7098-56cd-98e7-df3fc63cd513",
+      "category": "paroisses",
+      "name": "RP Pierre-Claver CHABI, SVD"
+    },
+    {
+      "number": 32,
+      "person_id": "afdec1c6-1a42-5c7d-a091-40b7608863d8",
+      "category": "paroisses",
+      "name": "RP Armel ATOHOUN, Comboniens"
+    },
+    {
+      "number": 33,
+      "person_id": "a20cd91c-2702-5d55-af46-b93f26d2d228",
+      "category": "ecoles",
+      "name": "RP Darius ADJANGBA"
+    },
+    {
+      "number": 34,
+      "person_id": "68a6d5bd-1421-5cd0-b037-e2e66e1294da",
+      "category": "ecoles",
+      "name": "RP Germain SACHY"
+    },
+    {
+      "number": 35,
+      "person_id": "3be5cccb-5e5c-5755-992e-86745deedda1",
+      "category": "ecoles",
+      "name": "RP Didier AKPLE"
+    },
+    {
+      "number": 36,
+      "person_id": "7e2767ad-fda3-5b09-92df-4cc1c0886333",
+      "category": "ecoles",
+      "name": "RP Crépin KEGUE"
+    },
+    {
+      "number": 37,
+      "person_id": "7bc98b0b-dc8c-574a-93c9-06f77ec9143a",
+      "category": "ecoles",
+      "name": "RP Jean Prosper AGBAGNON, SVD"
+    },
+    {
+      "number": 38,
+      "person_id": "bded206f-ea9f-5da0-8c14-ffdda49166af",
+      "category": "ecoles",
+      "name": "RP Boris TOGBE, SMA"
+    },
+    {
+      "number": 39,
+      "person_id": "a8b1b0a5-7174-5ea1-901b-caa70dcafd21",
+      "category": "oeuvres",
+      "name": "RP Thomas HENYO"
+    },
+    {
+      "number": 40,
+      "person_id": "90480e1c-f6cd-527d-b9de-7eb7ecd87862",
+      "category": "oeuvres",
+      "name": "RP Martin APETOH"
+    },
+    {
+      "number": 41,
+      "person_id": "79d43fc7-f49a-5773-9f1a-c43acd4e0d54",
+      "category": "oeuvres",
+      "name": "RP Denis Alain AHIANDZIPE"
+    },
+    {
+      "number": 42,
+      "person_id": "ff9bbd1f-b2df-5ace-a5c2-4d04780cddce",
+      "category": "oeuvres",
+      "name": "RP Magloire SOWAH"
+    },
+    {
+      "number": 43,
+      "person_id": "e6b08b49-6cbc-57b0-9737-6ab048cf7d1c",
+      "category": "oeuvres",
+      "name": "RP Walter WOAMEDE, SMA"
+    },
+    {
+      "number": 44,
+      "person_id": "85566030-e454-517d-aab3-a83001c7f291",
+      "category": "oeuvres",
+      "name": "RP Victor ADZOGUIDI, Carmes Déchaux"
+    },
+    {
+      "number": 45,
+      "person_id": "81e63cb3-9386-5bee-a9b1-09fb6bde6229",
+      "category": "designes",
+      "name": "RP René TETEGAN-BENISSAN"
+    },
+    {
+      "number": 46,
+      "person_id": "09ea4917-90e3-538d-81a3-9eb48a025cb1",
+      "category": "designes",
+      "name": "RP Germain BEDJRA, Eudiste"
+    },
+    {
+      "number": 47,
+      "person_id": "1c43fa4e-58cf-5fa6-aa1f-9ca64b29071c",
+      "category": "designes",
+      "name": "RP Michel BADAGBOR"
+    },
+    {
+      "number": 48,
+      "person_id": "c731b877-e6f8-5efe-95bb-434a8905c906",
+      "category": "designes",
+      "name": "RP David GBLAGODO"
+    },
+    {
+      "number": 49,
+      "person_id": "1e3ed61f-59dc-52a7-9ab2-0fa3885dcd1f",
+      "category": "designes",
+      "name": "RP Victor ATSOUTSE, Franciscain (OFM)"
+    },
+    {
+      "number": 50,
+      "person_id": "b889665e-ae56-55b6-9dd9-15c106ea7728",
+      "category": "designes",
+      "name": "RP Emmanuel DOGBOVI, Frère Camillien"
+    }
+  ],
+  "historical": [
+    {
+      "person_id": "b04966d2-728e-50bb-a9a7-ae245a296f40",
+      "name": "Mgr Laurent KPOGO"
+    },
+    {
+      "person_id": "7cf33b92-e8e0-5e3f-a906-08790eaaf4d7",
+      "name": "T.R.P. Gratien Stanislas AKOUETE"
+    },
+    {
+      "person_id": "a54673ac-5baf-5fd8-816f-74b828e73328",
+      "name": "R.P. Séverin GAKPE"
+    },
+    {
+      "person_id": "09762136-febc-5dfd-a11b-c0adc07dbd4e",
+      "name": "R.P. Richard FINI"
+    },
+    {
+      "person_id": "1d2b82eb-f3d3-5d55-ac84-2f70e7de41e6",
+      "name": "R.P. Donatien ATITSE, mccj"
+    },
+    {
+      "person_id": "00a3bccf-ebb2-5d1c-b118-a390f953d5e7",
+      "name": "R.P. Justin AGBANOUVI"
+    },
+    {
+      "person_id": "425535ea-cae9-50c7-a8dc-e39b723b90f2",
+      "name": "R.P. Eugène AHADJI"
+    },
+    {
+      "person_id": "e2c62ce1-72cb-5415-a9aa-af4a5be2efcc",
+      "name": "R.P. Jean-Baptiste ALADE"
+    },
+    {
+      "person_id": "13715f32-4671-5fda-96ac-99ca5ed00de0",
+      "name": "R.P. Benoît AMEGAN-HEGBOR"
+    },
+    {
+      "person_id": "f85aa30b-e003-51e7-9988-d686f130c5f7",
+      "name": "R.P. Paul-Marie AMEGASHIE, sma"
+    },
+    {
+      "person_id": "1a053159-a0df-57dc-a9b3-1d0d042bf74c",
+      "name": "R.P. Johannes AZIABLI"
+    },
+    {
+      "person_id": "bf020e2e-ca31-577e-bedd-927acffa9e2a",
+      "name": "R.P. Pierre AZIADOMEY"
+    },
+    {
+      "person_id": "1c43fa4e-58cf-5fa6-aa1f-9ca64b29071c",
+      "name": "R.P. Michel BADAGBOR"
+    },
+    {
+      "person_id": "3012cfb4-8fb1-5ddf-b440-961b2668ee61",
+      "name": "R.P. François-Xavier DJAGLI, svd"
+    },
+    {
+      "person_id": "f995c376-8361-5c79-ad7b-b35979b25893",
+      "name": "R.P. Bernard GABA-DOVI, sdb"
+    },
+    {
+      "person_id": "9e1b6d0f-a581-5744-bbcf-956b4cf674a9",
+      "name": "R.P. Georges GBAFA"
+    },
+    {
+      "person_id": "16d438ca-eeea-546d-b1e5-97dfb49f1855",
+      "name": "R.P. Elias HODOGBE"
+    },
+    {
+      "person_id": "1cc0fa0e-39c2-5ffa-9bcb-2d7f50e12e43",
+      "name": "R.P. Casimir KODO"
+    },
+    {
+      "person_id": "12843480-1c2a-56dc-a998-c5f53cb62a9a",
+      "name": "R.P. Robert KPOMADA"
+    },
+    {
+      "person_id": "0e5d28eb-37b4-50d4-b45c-0a424ed694cf",
+      "name": "R.P. Arsène Désiré KPODAR"
+    },
+    {
+      "person_id": "b7d3949b-cb7d-5e77-b5aa-e2a9997cc9d2",
+      "name": "R.P. Charles KUZO"
+    },
+    {
+      "person_id": "09894892-c9c6-55a9-8bed-721abf15b624",
+      "name": "R.P. Ambroise-Marie MENSAH"
+    },
+    {
+      "person_id": "9800fa98-7443-53ad-a794-7f3132db41c4",
+      "name": "R.P. Asser Clément MENSAH"
+    },
+    {
+      "person_id": "f85c91c3-05e0-5230-9c66-75ce109d09b2",
+      "name": "R.P. Alphonse-Marie MENSAH-DAKU"
+    },
+    {
+      "person_id": "68a6d5bd-1421-5cd0-b037-e2e66e1294da",
+      "name": "R.P. Germain Antoine SACHY"
+    },
+    {
+      "person_id": "81e63cb3-9386-5bee-a9b1-09fb6bde6229",
+      "name": "R.P. René TETEGAN-BENISSAN"
+    },
+    {
+      "person_id": "b7628fa9-1a5d-51e0-b909-184e3f84ba2c",
+      "name": "R.P. Philippe TOGAN"
+    },
+    {
+      "person_id": "28eb29e3-a580-55ab-9e2d-0a70299b6cd6",
+      "name": "R.P. Antoine KPOFON"
+    },
+    {
+      "person_id": "f16f0ab9-6b04-520e-8d7a-8f69ef5d8489",
+      "name": "R.P. Gilbert SIKA"
+    }
+  ],
+  "confirmed_aliases": [
+    {
+      "historical": "T.R.P. Gratien Stanislas AKOUETE",
+      "official": "TRP Gratien AKOUETE",
+      "person_id": "7cf33b92-e8e0-5e3f-a906-08790eaaf4d7"
+    },
+    {
+      "historical": "R.P. Séverin GAKPE",
+      "official": "RP Sévérin GAKPE",
+      "person_id": "a54673ac-5baf-5fd8-816f-74b828e73328"
+    },
+    {
+      "historical": "R.P. Pierre AZIADOMEY",
+      "official": "RP Pierre AZIADOME",
+      "person_id": "bf020e2e-ca31-577e-bedd-927acffa9e2a"
+    },
+    {
+      "historical": "R.P. Arsène Désiré KPODAR",
+      "official": "RP Désiré KPODAR",
+      "person_id": "0e5d28eb-37b4-50d4-b45c-0a424ed694cf"
+    },
+    {
+      "historical": "R.P. Ambroise-Marie MENSAH",
+      "official": "RP Ambroise Marie MENSAH",
+      "person_id": "09894892-c9c6-55a9-8bed-721abf15b624"
+    },
+    {
+      "historical": "R.P. Alphonse-Marie MENSAH-DAKU",
+      "official": "RP Alphonse MENSAH-DAKU",
+      "person_id": "f85c91c3-05e0-5230-9c66-75ce109d09b2"
+    },
+    {
+      "historical": "R.P. Germain Antoine SACHY",
+      "official": "RP Germain SACHY",
+      "person_id": "68a6d5bd-1421-5cd0-b037-e2e66e1294da"
+    }
+  ]
+}
