@@ -1,4 +1,5 @@
 # Conseil presbytéral
+- [ ] Correction ciblée : vues publiques sans colonnes internes, accès privés réservés, tests directs des trois niveaux et simulation publiée annulée ; sans publication ni déploiement.
 - [x] Dernière validation : hauteur naturelle des cartes, décret et 50 graphies, filtres et ordinateur/téléphone ; sans publication ni déploiement.
 - [ ] Réserve bloquante avant publication : les colonnes internes notes/source/exit_reason restent lisibles sur les lignes publiées ; correction ciblée des accès à autoriser, aucune exposition du brouillon actuel.
 - [x] Mission finale : relire le décret et contrôler les rattachements existants contre les sources actuelles.
