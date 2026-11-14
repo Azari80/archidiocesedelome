@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
 import { normalizeCouncil, verifiedStructures } from '@/lib/conseil';
-import { attachmentGroupLabel, memberStructures } from '@/lib/conseilDisplay';
+import { attachmentGroupLabel, memberStructures, structureKindLabel } from '@/lib/conseilDisplay';
 import { CouncilAttachments } from '@/components/conseil/CouncilAttachments';
 import type { useConseilPresbyteral } from '@/hooks/useConseilPresbyteral';
 type Data = NonNullable<ReturnType<typeof useConseilPresbyteral>['data']>;
@@ -16,7 +16,7 @@ export function CouncilComposition({ data, preview = false }: { data: Data; prev
   const active = data.members.filter(m => m.status === 'active').sort((a, b) => a.official_number - b.official_number);
   const filtered = active.filter(m => {
     const ss = structures.filter(s => s.participation_id === m.id);
-    return (cat === 'all' || m.category_id === cat) && (doy === 'all' || ss.some(s => s.doyenne === doy)) && (institution === 'all' || ss.some(s => s.label === institution)) && normalizeCouncil([m.official_name, m.decree_function, m.congregation, ...ss.map(s => `${s.label} ${s.pastoral_role ?? ''} ${s.doyenne ?? ''}`)].join(' ')).includes(normalizeCouncil(q));
+    return (cat === 'all' || m.category_id === cat) && (doy === 'all' || ss.some(s => s.doyenne === doy)) && (institution === 'all' || ss.some(s => s.label === institution)) && normalizeCouncil([m.official_name, m.decree_function, m.congregation, ...ss.map(s => `${s.label} ${s.pastoral_role ?? ''} ${s.doyenne ?? ''} ${structureKindLabel(s.kind)}`)].join(' ')).includes(normalizeCouncil(q));
   });
   return <div className="space-y-8">
     {preview && <p className="border-l-2 border-gold pl-4 text-gold-dark font-semibold">Présentation publique — aperçu privé, non publié</p>}
