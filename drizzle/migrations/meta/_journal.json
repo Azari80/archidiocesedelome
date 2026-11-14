@@ -36,6 +36,13 @@
       "when": 1794671014981,
       "tag": "0004_council_attachment_review_and_period",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1794674943400,
+      "tag": "0005_council_private_rows_public_projections",
+      "breakpoints": true
     }
   ]
 }

@@ -345,6 +345,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "conseil_participations_mandate_id_fkey"
+            columns: ["mandate_id"]
+            isOneToOne: false
+            referencedRelation: "conseil_public_mandats"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "conseil_participations_person_id_fkey"
             columns: ["person_id"]
             isOneToOne: false
@@ -426,6 +433,13 @@ export type Database = {
             columns: ["participation_id"]
             isOneToOne: false
             referencedRelation: "conseil_participations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conseil_structures_participation_id_fkey"
+            columns: ["participation_id"]
+            isOneToOne: false
+            referencedRelation: "conseil_public_participations"
             referencedColumns: ["id"]
           },
         ]
@@ -1469,6 +1483,110 @@ export type Database = {
       }
     }
     Views: {
+      conseil_public_mandats: {
+        Row: {
+          decree: string | null
+          duration_years: number | null
+          ends_on: string | null
+          expected_counts: Json | null
+          historical: boolean | null
+          id: string | null
+          president_name: string | null
+          resource_id: string | null
+          starts_on: string | null
+          status: string | null
+          title: string | null
+        }
+        Insert: {
+          decree?: string | null
+          duration_years?: number | null
+          ends_on?: string | null
+          expected_counts?: Json | null
+          historical?: boolean | null
+          id?: string | null
+          president_name?: string | null
+          resource_id?: string | null
+          starts_on?: string | null
+          status?: string | null
+          title?: string | null
+        }
+        Update: {
+          decree?: string | null
+          duration_years?: number | null
+          ends_on?: string | null
+          expected_counts?: Json | null
+          historical?: boolean | null
+          id?: string | null
+          president_name?: string | null
+          resource_id?: string | null
+          starts_on?: string | null
+          status?: string | null
+          title?: string | null
+        }
+        Relationships: []
+      }
+      conseil_public_participations: {
+        Row: {
+          category_id: string | null
+          congregation: string | null
+          decree_function: string | null
+          id: string | null
+          mandate_id: string | null
+          official_name: string | null
+          official_number: number | null
+          status: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conseil_participations_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "conseil_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conseil_participations_mandate_id_fkey"
+            columns: ["mandate_id"]
+            isOneToOne: false
+            referencedRelation: "conseil_mandats"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conseil_participations_mandate_id_fkey"
+            columns: ["mandate_id"]
+            isOneToOne: false
+            referencedRelation: "conseil_public_mandats"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      conseil_public_structures: {
+        Row: {
+          doyenne: string | null
+          id: string | null
+          kind: string | null
+          label: string | null
+          participation_id: string | null
+          pastoral_role: string | null
+          validity_label: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conseil_structures_participation_id_fkey"
+            columns: ["participation_id"]
+            isOneToOne: false
+            referencedRelation: "conseil_participations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conseil_structures_participation_id_fkey"
+            columns: ["participation_id"]
+            isOneToOne: false
+            referencedRelation: "conseil_public_participations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       v_paroisses_horaires: {
         Row: {
           city: string | null
