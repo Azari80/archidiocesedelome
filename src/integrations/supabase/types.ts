@@ -146,6 +146,284 @@ export type Database = {
         }
         Relationships: []
       }
+      conseil_alias: {
+        Row: {
+          confirmed: boolean
+          id: string
+          name: string
+          person_id: string
+          source: string
+        }
+        Insert: {
+          confirmed?: boolean
+          id?: string
+          name: string
+          person_id: string
+          source?: string
+        }
+        Update: {
+          confirmed?: boolean
+          id?: string
+          name?: string
+          person_id?: string
+          source?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conseil_alias_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "conseil_personnes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      conseil_categories: {
+        Row: {
+          code: string
+          display_order: number
+          id: string
+          label: string
+          official_label: string
+        }
+        Insert: {
+          code: string
+          display_order: number
+          id?: string
+          label: string
+          official_label: string
+        }
+        Update: {
+          code?: string
+          display_order?: number
+          id?: string
+          label?: string
+          official_label?: string
+        }
+        Relationships: []
+      }
+      conseil_journal: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          entity: string
+          entity_id: string
+          id: string
+          new_data: Json | null
+          old_data: Json | null
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          entity: string
+          entity_id: string
+          id?: string
+          new_data?: Json | null
+          old_data?: Json | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          entity?: string
+          entity_id?: string
+          id?: string
+          new_data?: Json | null
+          old_data?: Json | null
+        }
+        Relationships: []
+      }
+      conseil_mandats: {
+        Row: {
+          created_at: string
+          decree: string | null
+          duration_years: number | null
+          ends_on: string | null
+          expected_counts: Json
+          historical: boolean
+          id: string
+          president_name: string
+          publication_authorized: boolean
+          resource_id: string | null
+          starts_on: string | null
+          status: string
+          title: string
+        }
+        Insert: {
+          created_at?: string
+          decree?: string | null
+          duration_years?: number | null
+          ends_on?: string | null
+          expected_counts?: Json
+          historical?: boolean
+          id?: string
+          president_name: string
+          publication_authorized?: boolean
+          resource_id?: string | null
+          starts_on?: string | null
+          status?: string
+          title: string
+        }
+        Update: {
+          created_at?: string
+          decree?: string | null
+          duration_years?: number | null
+          ends_on?: string | null
+          expected_counts?: Json
+          historical?: boolean
+          id?: string
+          president_name?: string
+          publication_authorized?: boolean
+          resource_id?: string | null
+          starts_on?: string | null
+          status?: string
+          title?: string
+        }
+        Relationships: []
+      }
+      conseil_participations: {
+        Row: {
+          category_id: string | null
+          congregation: string | null
+          decree_function: string | null
+          ended_on: string | null
+          exit_reason: string | null
+          id: string
+          mandate_id: string
+          notes: string
+          official_name: string
+          official_number: number
+          person_id: string
+          source: string
+          status: string
+        }
+        Insert: {
+          category_id?: string | null
+          congregation?: string | null
+          decree_function?: string | null
+          ended_on?: string | null
+          exit_reason?: string | null
+          id?: string
+          mandate_id: string
+          notes?: string
+          official_name: string
+          official_number: number
+          person_id: string
+          source: string
+          status?: string
+        }
+        Update: {
+          category_id?: string | null
+          congregation?: string | null
+          decree_function?: string | null
+          ended_on?: string | null
+          exit_reason?: string | null
+          id?: string
+          mandate_id?: string
+          notes?: string
+          official_name?: string
+          official_number?: number
+          person_id?: string
+          source?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conseil_participations_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "conseil_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conseil_participations_mandate_id_fkey"
+            columns: ["mandate_id"]
+            isOneToOne: false
+            referencedRelation: "conseil_mandats"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conseil_participations_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "conseil_personnes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      conseil_personnes: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      conseil_structures: {
+        Row: {
+          created_at: string
+          doyenne: string | null
+          doyenne_reference: string | null
+          id: string
+          kind: string
+          label: string
+          notes: string
+          parish_reference: string | null
+          participation_id: string
+          pastoral_role: string | null
+          source: string
+          verification: string
+        }
+        Insert: {
+          created_at?: string
+          doyenne?: string | null
+          doyenne_reference?: string | null
+          id?: string
+          kind: string
+          label: string
+          notes?: string
+          parish_reference?: string | null
+          participation_id: string
+          pastoral_role?: string | null
+          source: string
+          verification?: string
+        }
+        Update: {
+          created_at?: string
+          doyenne?: string | null
+          doyenne_reference?: string | null
+          id?: string
+          kind?: string
+          label?: string
+          notes?: string
+          parish_reference?: string | null
+          participation_id?: string
+          pastoral_role?: string | null
+          source?: string
+          verification?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conseil_structures_participation_id_fkey"
+            columns: ["participation_id"]
+            isOneToOne: false
+            referencedRelation: "conseil_participations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       doyennes: {
         Row: {
           created_at: string
@@ -1207,7 +1485,10 @@ export type Database = {
       }
     }
     Functions: {
-      [_ in never]: never
+      conseil_set_status: {
+        Args: { next_status: string; term_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "admin" | "editor" | "viewer"
