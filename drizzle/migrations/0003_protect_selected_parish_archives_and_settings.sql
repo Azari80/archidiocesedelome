@@ -1,0 +1,17 @@
+ALTER TABLE public.paroisses_backup_2026_11_14 ENABLE ROW LEVEL SECURITY;
+REVOKE ALL PRIVILEGES ON TABLE public.paroisses_backup_2026_11_14 FROM anon, authenticated;
+GRANT ALL PRIVILEGES ON TABLE public.paroisses_backup_2026_11_14 TO service_role;
+ALTER TABLE public.paroisse_clergy_sauvegarde_viii_xiii_2026_11_14 ENABLE ROW LEVEL SECURITY;
+REVOKE ALL PRIVILEGES ON TABLE public.paroisse_clergy_sauvegarde_viii_xiii_2026_11_14 FROM anon, authenticated;
+GRANT ALL PRIVILEGES ON TABLE public.paroisse_clergy_sauvegarde_viii_xiii_2026_11_14 TO service_role;
+ALTER TABLE public.doyennes_backup_2026_11_14 ENABLE ROW LEVEL SECURITY;
+REVOKE ALL PRIVILEGES ON TABLE public.doyennes_backup_2026_11_14 FROM anon, authenticated;
+GRANT ALL PRIVILEGES ON TABLE public.doyennes_backup_2026_11_14 TO service_role;
+ALTER TABLE public.paroisse_clergy_backup_2026_11_14 ENABLE ROW LEVEL SECURITY;
+REVOKE ALL PRIVILEGES ON TABLE public.paroisse_clergy_backup_2026_11_14 FROM anon, authenticated;
+GRANT ALL PRIVILEGES ON TABLE public.paroisse_clergy_backup_2026_11_14 TO service_role;
+ALTER TABLE public.paroisse_clergy_retraits_2026_2027 ENABLE ROW LEVEL SECURITY;
+REVOKE ALL PRIVILEGES ON TABLE public.paroisse_clergy_retraits_2026_2027 FROM anon, authenticated;
+GRANT ALL PRIVILEGES ON TABLE public.paroisse_clergy_retraits_2026_2027 TO service_role;
+ALTER POLICY "Paramètres visibles par tous" ON public.site_settings TO anon, authenticated USING (key = 'photos_published');
+CREATE POLICY "Éditeurs consultent les paramètres" ON public.site_settings FOR SELECT TO authenticated USING (private.can_edit(auth.uid()));
