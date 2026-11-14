@@ -1,8 +1,10 @@
 -- Database regression test: every simulated publication and audit write is
 -- rolled back by the inner exception block. No test endpoint is installed.
 DO $test$
-DECLARE n integer; test_user uuid := 'cd560a9f-4e2a-45c5-9ca1-31d653a0b62e';
+DECLARE n integer; test_user uuid;
 BEGIN
+  SELECT user_id INTO test_user FROM public.user_roles WHERE role='admin' ORDER BY user_id LIMIT 1;
+  IF test_user IS NULL THEN RAISE EXCEPTION 'An authorized administrator is required for this integration test'; END IF;
   BEGIN
     PERFORM set_config('request.jwt.claim.sub','',true);
     UPDATE public.conseil_mandats SET publication_authorized=true,status='published'
