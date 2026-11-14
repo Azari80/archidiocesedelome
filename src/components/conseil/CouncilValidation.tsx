@@ -22,6 +22,7 @@ export function CouncilValidation({ data, onEdit }: { data: Data; onEdit?: (memb
     <p className="text-left font-medium">{r.structure?.label ?? 'Non renseigné'}</p>
     {r.structure?.pastoral_role && <p className="text-left text-sm">Affectation : {r.structure.pastoral_role}</p>}
     {r.structure?.doyenne && <p className="text-left text-sm text-muted-foreground">{r.structure.doyenne}</p>}
+    {r.structure?.validity_label && <p className="text-left text-xs text-muted-foreground">Période attestée : {r.structure.validity_label}</p>}
     {r.structure && <p className="text-left text-xs text-muted-foreground">Nature : {r.structure.kind === 'paroisse' ? 'Rattachement pastoral' : 'Rattachement institutionnel'}</p>}
     {decision(r.decision)}
     <p className="text-left text-xs font-medium">{r.sourceLabel}{r.structure?.verification === 'site_recorded' ? ' · Enregistré sur le site, non validé' : ''}</p>

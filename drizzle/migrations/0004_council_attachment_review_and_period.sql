@@ -1,0 +1,10 @@
+ALTER TABLE public.conseil_structures ADD COLUMN rejected boolean NOT NULL DEFAULT false;
+ALTER TABLE public.conseil_structures ADD COLUMN validity_label text;
+CREATE OR REPLACE FUNCTION public.conseil_guard_structure() RETURNS trigger LANGUAGE plpgsql SET search_path=public AS $$ BEGIN
+IF NEW.verification='verified' AND btrim(NEW.source)='' THEN RAISE EXCEPTION 'Source de vérification requise'; END IF;
+IF NEW.rejected AND btrim(NEW.notes)='' THEN RAISE EXCEPTION 'Motif documentaire du rejet requis'; END IF;
+IF TG_OP='UPDATE' AND OLD.verification='verified' AND (NEW.label IS DISTINCT FROM OLD.label OR NEW.parish_reference IS DISTINCT FROM OLD.parish_reference OR NEW.doyenne_reference IS DISTINCT FROM OLD.doyenne_reference OR NEW.pastoral_role IS DISTINCT FROM OLD.pastoral_role OR NEW.verification IS DISTINCT FROM OLD.verification OR NEW.rejected IS DISTINCT FROM OLD.rejected) AND (btrim(NEW.notes)='' OR NEW.notes IS NOT DISTINCT FROM OLD.notes) THEN RAISE EXCEPTION 'Justificatif documentaire de modification du rattachement confirmé requis'; END IF;
+IF auth.uid() IS NOT NULL AND EXISTS(SELECT 1 FROM public.conseil_participations p JOIN public.conseil_mandats m ON m.id=p.mandate_id WHERE p.id=NEW.participation_id AND m.status='archived') THEN RAISE EXCEPTION 'Rattachement historique protégé'; END IF;
+IF NEW.parish_reference IS NOT NULL AND NEW.doyenne_reference IS NOT NULL AND NOT EXISTS(SELECT 1 FROM public.paroisses WHERE id=NEW.parish_reference AND doyenne_id=NEW.doyenne_reference) THEN RAISE EXCEPTION 'Doyenné incompatible avec la paroisse référencée'; END IF;
+RETURN NEW; END $$;
+ALTER POLICY council_structures_read ON public.conseil_structures USING(private.can_edit(auth.uid()) OR (verification='verified' AND NOT rejected AND EXISTS(SELECT 1 FROM public.conseil_participations p JOIN public.conseil_mandats m ON m.id=p.mandate_id WHERE p.id=participation_id AND m.status='published')));

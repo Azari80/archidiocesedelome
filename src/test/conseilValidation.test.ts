@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { attachmentDecision, attachmentSource, validationRows } from '@/lib/conseilValidation';
 import type { CouncilMember, CouncilStructure } from '@/lib/conseil';
+import { verifiedStructures } from '@/lib/conseil';
 
 describe('Validation documentaire du Conseil', () => {
+  it('conserve un rejet sans le rendre public même si la proposition était vérifiée', () => {
+    const rejected = { verification: 'verified', rejected: true } as CouncilStructure;
+    expect(attachmentDecision(rejected)).toBe('Rejeté');
+    expect(verifiedStructures([rejected])).toHaveLength(0);
+  });
   it('ne confirme pas une affectation issue de la base paroissiale', () => {
     expect(attachmentDecision({ verification: 'site_recorded' } as CouncilStructure)).toBe('À confirmer');
   });

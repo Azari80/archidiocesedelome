@@ -1,11 +1,16 @@
 # Conseil presbytéral
+- [x] Mission finale : relire le décret et contrôler les rattachements existants contre les sources actuelles.
+- [x] Mission finale : listes de structures, décisions de rattachement et périodes attestées dans l’administration.
+- [x] Mission finale : présentation publique par catégorie, filtres et aperçu privé de cette présentation.
+- [x] Mission finale : livrables, contrôles métier, sécurité et ordinateur/téléphone ; aucun déploiement autorisé.
 - [x] Schéma autonome, permissions, intégrité et journalisation.
 - [x] Import brouillon 2026 et historique non daté avec alias validés.
 - [x] Administration, aperçu privé et source publique partagée avec recherche.
 - [x] Tests métier, permissions et contrôle des tables préservées.
 - [x] Validation éditoriale : aperçu privé par catégorie, réserves individuelles et tableau téléchargeable.
 - [x] Contrôle final des effectifs, identités et aperçu sur ordinateur et téléphone.
-- [ ] Décisions documentaires : attendre les justificatifs et validations du responsable pour les 53 rattachements et les 6 absences.
+- [ ] Décisions documentaires : attendre les justificatifs et validations du responsable pour les 27 propositions et les lieux de ministère non attestés.
 - [ ] Publication du mandat : attendre l'accord explicite du responsable ; mandat maintenu en brouillon.
-- [ ] Publication du site : demandée par le responsable le 14 novembre 2026 ; lancer le déploiement sans publier le mandat.
+- [x] Publication précédente du site : demandée et programmée avant la mission finale.
+- [ ] Déploiement des modifications de la mission finale : attendre une nouvelle autorisation explicite.
 - [ ] Autres alertes de sécurité : sélection reportée à la demande du responsable.

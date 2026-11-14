@@ -13,7 +13,7 @@ export function useConseilPresbyteral(termId?: string, enabled=true) {
     ]);
     if(members.error) throw members.error; if(categories.error) throw categories.error;
     const ids=(members.data??[]).map(m=>m.id);
-    const structures=ids.length ? await supabase.from('conseil_structures').select('id,participation_id,kind,label,pastoral_role,doyenne,parish_reference,doyenne_reference,source,verification,notes,created_at').in('participation_id',ids) : {data:[],error:null};
+    const structures=ids.length ? await supabase.from('conseil_structures').select('id,participation_id,kind,label,pastoral_role,doyenne,parish_reference,doyenne_reference,source,verification,notes,created_at,rejected,validity_label').in('participation_id',ids).order('created_at') : {data:[],error:null};
     if(structures.error) throw structures.error;
     return {term,members:members.data??[],categories:categories.data??[],structures:structures.data??[],pdf:resource.data?.file_url};
   }});
