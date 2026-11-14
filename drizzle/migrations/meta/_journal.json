@@ -29,6 +29,13 @@
       "when": 1794670374298,
       "tag": "0003_protect_selected_parish_archives_and_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1794671014981,
+      "tag": "0004_council_attachment_review_and_period",
+      "breakpoints": true
     }
   ]
 }

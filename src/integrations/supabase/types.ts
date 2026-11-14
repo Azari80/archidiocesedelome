@@ -383,7 +383,9 @@ export type Database = {
           parish_reference: string | null
           participation_id: string
           pastoral_role: string | null
+          rejected: boolean
           source: string
+          validity_label: string | null
           verification: string
         }
         Insert: {
@@ -397,7 +399,9 @@ export type Database = {
           parish_reference?: string | null
           participation_id: string
           pastoral_role?: string | null
+          rejected?: boolean
           source: string
+          validity_label?: string | null
           verification?: string
         }
         Update: {
@@ -411,7 +415,9 @@ export type Database = {
           parish_reference?: string | null
           participation_id?: string
           pastoral_role?: string | null
+          rejected?: boolean
           source?: string
+          validity_label?: string | null
           verification?: string
         }
         Relationships: [
