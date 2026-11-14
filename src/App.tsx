@@ -27,6 +27,7 @@ import ContribuerPage from "./pages/ContribuerPage.tsx";
 import RessourcesPage from "./pages/RessourcesPage.tsx";
 import CuriePage from "./pages/organisation/CuriePage.tsx";
 import ConseilPresbyteralPage from "./pages/organisation/ConseilPresbyteralPage.tsx";
+import CouncilPreviewPage from "./pages/organisation/CouncilPreviewPage";
 import OfficeLiturgiePage from "./pages/organisation/OfficeLiturgiePage.tsx";
 import CdaePage from "./pages/organisation/CdaePage.tsx";
 import ServicesAdministratifsPage from "./pages/services/ServicesAdministratifsPage.tsx";
@@ -107,6 +108,7 @@ const App = () => (
           <Route path="/auth" element={<AuthPage />} />
           <Route path="/reinitialiser-mot-de-passe" element={<ResetPasswordPage />} />
           <Route path="/admin" element={<AdminPage />} />
+          <Route path="/admin/conseil-presbyteral/apercu/:id" element={<CouncilPreviewPage />} />
           <Route path="/" element={<Index />} />
           <Route path="/nomination-archeveque-lome-2026" element={<AnnouncePage />} />
           <Route path="/prise-de-possession-canonique" element={<PrisePossessionCanoniquePage />} />
