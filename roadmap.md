@@ -1,4 +1,5 @@
 # Conseil presbytéral
+- [ ] Dernière validation : hauteur naturelle des cartes, décret et 50 graphies, filtres, confidentialité et ordinateur/téléphone ; sans publication ni déploiement.
 - [x] Mission finale : relire le décret et contrôler les rattachements existants contre les sources actuelles.
 - [x] Mission finale : listes de structures, décisions de rattachement et périodes attestées dans l’administration.
 - [x] Mission finale : présentation publique par catégorie, filtres et aperçu privé de cette présentation.
