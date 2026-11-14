@@ -1,4 +1,4 @@
-import type { CouncilStructure } from './conseil';
+import { normalizeCouncil, type CouncilStructure } from './conseil';
 
 export type AttachmentStatus = 'Confirmé' | 'À confirmer' | 'Rejeté';
 
@@ -53,3 +53,10 @@ export const attachmentGroupLabel = (rows: CouncilStructure[]) =>
   rows.length && rows.every(s => s.kind === 'institut')
     ? 'Communauté religieuse attestée'
     : 'Affectation attestée';
+
+// Deux libellés identiques (accents et casse ignorés) ne sont pas répétés deux fois.
+export const duplicatesText = (a?: string | null, b?: string | null) => {
+  const first = normalizeCouncil((a ?? '').trim());
+  const second = normalizeCouncil((b ?? '').trim());
+  return !!first && !!second && first === second;
+};
