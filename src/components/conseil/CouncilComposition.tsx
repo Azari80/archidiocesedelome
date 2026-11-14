@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
 import { normalizeCouncil, verifiedStructures } from '@/lib/conseil';
-import { attachmentGroupLabel, memberStructures, structureKindLabel } from '@/lib/conseilDisplay';
+import { attachmentGroupLabel, duplicatesText, memberStructures, structureKindLabel } from '@/lib/conseilDisplay';
 import { CouncilAttachments } from '@/components/conseil/CouncilAttachments';
 import type { useConseilPresbyteral } from '@/hooks/useConseilPresbyteral';
 type Data = NonNullable<ReturnType<typeof useConseilPresbyteral>['data']>;
@@ -30,7 +30,9 @@ export function CouncilComposition({ data, preview = false }: { data: Data; prev
       if (!group.length) return null;
       return <section key={category.id} className="space-y-4"><div className="border-b border-gold-light pb-3"><h3 className="font-serif text-2xl text-primary">{category.official_label}</h3><p className="text-[11px] uppercase tracking-wider text-gold-dark">Catégorie de représentation au Conseil</p></div><div className="grid md:grid-cols-2 gap-4">{group.map(m => {
         const attachments = memberStructures(structures, m.id);
-        return <article data-member-number={m.official_number} key={m.id} className="border border-border rounded-md bg-card p-5"><div className="flex gap-3 items-start"><span className="font-serif text-xl text-gold-dark w-7 shrink-0">{m.official_number}</span><div className="min-w-0"><h4 className="font-serif text-lg text-primary break-words">{m.official_name}</h4>{m.decree_function && <p className="text-sm mt-1">{m.decree_function}</p>}{m.congregation && <p className="text-xs text-muted-foreground mt-1">{m.congregation}</p>}</div></div>{attachments.length > 0 && <div className="mt-4 ml-10 space-y-2 border border-gold-light/60 bg-ivory p-4"><p className="text-[11px] uppercase tracking-wider text-gold-dark">{attachmentGroupLabel(attachments)}</p><CouncilAttachments rows={structures} participationId={m.id}/></div>}</article>;
+        // La communauté déjà reprise dans le nom ou en tête de bloc n'est pas répétée.
+        const showCongregation = !!m.congregation && !duplicatesText(attachments[0]?.label, m.congregation);
+        return <article data-member-number={m.official_number} key={m.id} className="border border-border rounded-md bg-card p-5"><div className="flex gap-3 items-start"><span className="font-serif text-xl text-gold-dark w-7 shrink-0">{m.official_number}</span><div className="min-w-0"><h4 className="font-serif text-lg text-primary break-words">{m.official_name}</h4>{m.decree_function && <p className="text-sm mt-1">{m.decree_function}</p>}{showCongregation && <p className="text-xs text-muted-foreground mt-1">{m.congregation}</p>}</div></div>{attachments.length > 0 && <div className="mt-4 ml-10 space-y-2 border border-gold-light/60 bg-ivory p-4"><p className="text-[11px] uppercase tracking-wider text-gold-dark">{attachmentGroupLabel(attachments)}</p><CouncilAttachments rows={structures} participationId={m.id} decreeFunction={m.decree_function}/></div>}</article>;
       })}</div></section>;
     })}
     {!filtered.length && <p className="py-8 text-center text-muted-foreground">Aucun membre trouvé.</p>}

@@ -4,6 +4,7 @@ import { verifiedStructures } from '@/lib/conseil';
 import {
   attachmentGroupLabel,
   attachmentStatus,
+  duplicatesText,
   memberStructures,
   pastoralRoleLabel,
   structureKindLabel,
@@ -88,5 +89,14 @@ describe('Conseil — affichage des rattachements', () => {
     expect(attachmentGroupLabel(onlyInstitute)).toBe('Communauté religieuse attestée');
     expect(attachmentGroupLabel(mixed)).toBe('Affectation attestée');
     expect(attachmentGroupLabel([])).toBe('Affectation attestée');
+  });
+
+  it('reconnait un libellé déjà dit, accents et casse confondus', () => {
+    expect(duplicatesText('Économe', 'Econome')).toBe(true);
+    expect(duplicatesText('Chancelier', 'Chancelier')).toBe(true);
+    expect(duplicatesText('Jésuite', 'Jésuite')).toBe(true);
+    expect(duplicatesText('Curé', 'Vicaire Général')).toBe(false);
+    expect(duplicatesText('Administrateur', null)).toBe(false);
+    expect(duplicatesText('', 'Administrateur')).toBe(false);
   });
 });
