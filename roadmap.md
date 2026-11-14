@@ -11,5 +11,6 @@
 - [x] Contrôle final des effectifs, identités et aperçu sur ordinateur et téléphone.
 - [ ] Décisions documentaires : attendre les justificatifs et validations du responsable pour les 27 propositions et les lieux de ministère non attestés.
 - [ ] Publication du mandat : attendre l'accord explicite du responsable ; mandat maintenu en brouillon.
-- [ ] Publication du site : demandée par le responsable le 14 novembre 2026 ; lancer le déploiement sans publier le mandat.
+- [x] Publication précédente du site : demandée et programmée avant la mission finale.
+- [ ] Déploiement des modifications de la mission finale : attendre une nouvelle autorisation explicite.
 - [ ] Autres alertes de sécurité : sélection reportée à la demande du responsable.
