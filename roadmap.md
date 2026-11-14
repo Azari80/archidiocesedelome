@@ -6,4 +6,6 @@
 - [x] Validation éditoriale : aperçu privé par catégorie, réserves individuelles et tableau téléchargeable.
 - [x] Contrôle final des effectifs, identités et aperçu sur ordinateur et téléphone.
 - [ ] Décisions documentaires : attendre les justificatifs et validations du responsable pour les 53 rattachements et les 6 absences.
-- [ ] Publication du mandat et déploiement : attendre l'accord explicite du responsable.
+- [ ] Publication du mandat : attendre l'accord explicite du responsable ; mandat maintenu en brouillon.
+- [ ] Publication du site : demandée par le responsable le 14 novembre 2026 ; lancer le déploiement sans publier le mandat.
+- [ ] Autres alertes de sécurité : sélection reportée à la demande du responsable.
