@@ -36,7 +36,7 @@ export function CouncilValidation({ data, onEdit }: { data: Data; onEdit?: (memb
       <p className="text-left text-muted-foreground">Décret n° {data.term.decree} · Ordre officiel du référentiel importé</p>
       <p className="text-left"><span className="text-muted-foreground">Président, distinct des 50 membres : </span>{data.term.president_name}</p>
       {data.pdf && <Button asChild variant="outline"><a href={data.pdf} target="_blank" rel="noopener noreferrer"><FileText className="w-4 h-4 mr-2"/>Décret officiel</a></Button>}
-      {!onEdit && <Button asChild variant="outline" className="ml-0 sm:ml-3"><Link to="/admin?section=conseil">Administration du Conseil</Link></Button>}
+      {!onEdit && <Button asChild variant="outline" className="ml-0 sm:ml-3"><Link to="/admin">Administration</Link></Button>}
     </header>
     <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 border-b border-border pb-5">
       {[[data.members.length, 'Membres'], [confirmed, 'Rattachements confirmés'], [pending, 'Rattachements à confirmer'], [missing, 'Membres sans rattachement']].map(([n, label]) => <div key={label}><strong className="text-2xl font-serif text-primary">{n}</strong><p className="text-left text-xs text-muted-foreground">{label}</p></div>)}
