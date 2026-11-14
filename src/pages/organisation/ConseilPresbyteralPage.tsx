@@ -4,8 +4,11 @@ import { useMemo, useState } from "react";
 import { Search, Crown } from "lucide-react";
 import { HeroBanner } from "@/components/services/ServiceBlocks";
 import img from "@/assets/organisation/conseil-presbyteral.png";
+import { useConseilPresbyteral } from '@/hooks/useConseilPresbyteral';
+import { CouncilComposition } from '@/components/conseil/CouncilComposition';
 
 const ConseilPresbyteralPage = () => {
+  const published = useConseilPresbyteral();
   const [q, setQ] = useState("");
   const filtered = useMemo(
     () =>
@@ -15,6 +18,7 @@ const ConseilPresbyteralPage = () => {
     [q]
   );
 
+  if (published.data) return <SectionPage title="Conseil presbytéral" breadcrumbs={[{label:'Organisation',href:'/archidiocese/organisation'},{label:'Conseil presbytéral'}]}><HeroBanner image={img} alt="Conseil presbytéral"/><CouncilComposition data={published.data}/></SectionPage>;
   return (
     <SectionPage
       title="Conseil presbytéral"

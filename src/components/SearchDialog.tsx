@@ -11,6 +11,7 @@ import {
   oeuvresData,
 } from "@/data/diocese";
 import { doyennes } from "@/data/paroisses";
+import { useConseilPresbyteral } from '@/hooks/useConseilPresbyteral';
 
 type StaticEntry = { label: string; href: string; section: string };
 type PersonEntry = { name: string; role: string; href: string; section: string };
@@ -114,6 +115,7 @@ const PAROISSES: ParoisseEntry[] = doyennes.flatMap((d) =>
 );
 
 const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v: boolean) => void }) => {
+  const publishedCouncil = useConseilPresbyteral(undefined,open);
   const [q, setQ] = useState("");
   const [articles, setArticles] = useState<{ title: string; slug: string; excerpt: string | null }[]>([]);
 
@@ -155,7 +157,7 @@ const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
     const nq = norm(q);
     return {
       pages: STATIC_PAGES.filter((p) => norm(p.label).includes(nq) || norm(p.section).includes(nq)).slice(0, 8),
-      people: PEOPLE.filter((p) => norm(p.name).includes(nq) || norm(p.role).includes(nq)).slice(0, 10),
+      people: (publishedCouncil.data ? [...PEOPLE.filter(p=>p.section!=='Conseil presbytéral'),{name:publishedCouncil.data.term.president_name,role:'Président — Archevêque de Lomé',href:'/organisation/conseil-presbyteral',section:'Conseil presbytéral'},...publishedCouncil.data.members.filter(m=>m.status==='active').map(m=>({name:m.official_name,role:m.decree_function??publishedCouncil.data?.categories.find(c=>c.id===m.category_id)?.label??'Membre',href:'/organisation/conseil-presbyteral',section:'Conseil presbytéral'}))] : PEOPLE).filter((p) => norm(p.name).includes(nq) || norm(p.role).includes(nq)).slice(0, 10),
       paroisses: PAROISSES.filter(
         (p) => norm(p.nom).includes(nq) || norm(p.cure).includes(nq) || norm(p.doyenne).includes(nq),
       ).slice(0, 10),
@@ -164,7 +166,7 @@ const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
         .filter((a) => norm(a.title).includes(nq) || norm(a.excerpt ?? "").includes(nq))
         .slice(0, 6),
     };
-  }, [q, articles]);
+  }, [q, articles,publishedCouncil.data]);
 
   if (!open) return null;
 

@@ -33,10 +33,12 @@ import { TempsFortsAdmin } from "@/components/admin/TempsFortsAdmin";
 import { PhotosVisibilityAdmin } from "@/components/admin/PhotosVisibilityAdmin";
 import { FeaturedAdmin } from "@/components/admin/FeaturedAdmin";
 import { CategoriesAdmin } from "@/components/admin/CategoriesAdmin";
+import { ConseilPresbyteralAdmin } from "@/components/admin/ConseilPresbyteralAdmin";
 
-type SectionKey = "articles" | "featured" | "categories" | "events" | "archbishop" | "nominations" | "gallery" | "tempsforts" | "media" | "live" | "paroisses" | "resources" | "photos" | "users";
+type SectionKey = "conseil" | "articles" | "featured" | "categories" | "events" | "archbishop" | "nominations" | "gallery" | "tempsforts" | "media" | "live" | "paroisses" | "resources" | "photos" | "users";
 
 const sections: { key: SectionKey; label: string; icon: typeof Newspaper; adminOnly?: boolean }[] = [
+  { key: "conseil", label: "Conseil presbytéral", icon: Users },
   { key: "articles", label: "Actualités", icon: Newspaper },
   { key: "featured", label: "À la Une", icon: Star },
   { key: "categories", label: "Catégories", icon: Tag },
@@ -54,6 +56,7 @@ const sections: { key: SectionKey; label: string; icon: typeof Newspaper; adminO
 ];
 
 const sectionTitles: Record<SectionKey, string> = {
+  conseil: "Conseil presbytéral",
   articles: "Actualités",
   featured: "À la Une de l'accueil",
   categories: "Catégories du Centre Média",
@@ -102,6 +105,7 @@ const AdminPage = () => {
 
   const renderSection = () => {
     switch (active) {
+      case "conseil": return <ConseilPresbyteralAdmin />;
       case "articles": return <ArticlesAdmin />;
       case "featured": return <FeaturedAdmin />;
       case "categories": return <CategoriesAdmin />;
