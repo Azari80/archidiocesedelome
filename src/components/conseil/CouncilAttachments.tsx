@@ -54,8 +54,9 @@ export function CouncilAttachments({
   const attachments = memberStructures(rows, participationId);
   if (!attachments.length) return null;
   const [primary, ...rest] = attachments;
-  // Le titre du groupe annonce déjà la communauté : la nature n'est pas répétée.
-  const hideKind = attachments.every(s => s.kind === 'institut');
+  // Le titre du groupe annonce déjà la communauté : la nature n'est pas répétée
+  // dans la présentation publique, mais reste visible dans l'administration.
+  const hideKind = !admin && attachments.every(s => s.kind === 'institut');
   return (
     <div className="space-y-3">
       <AttachmentBlock structure={primary} admin={admin} hideKind={hideKind} decreeFunction={decreeFunction} />
