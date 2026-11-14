@@ -176,6 +176,36 @@ export type Database = {
         }
         Relationships: []
       }
+      doyennes_backup_2026_11_14: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          display_order: number | null
+          id: string | null
+          name: string | null
+          slug: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          display_order?: number | null
+          id?: string | null
+          name?: string | null
+          slug?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          display_order?: number | null
+          id?: string | null
+          name?: string | null
+          slug?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       events: {
         Row: {
           created_at: string
@@ -498,6 +528,7 @@ export type Database = {
         Row: {
           created_at: string
           display_order: number
+          fonction_canonique: string | null
           full_name: string
           id: string
           paroisse_id: string
@@ -507,6 +538,7 @@ export type Database = {
         Insert: {
           created_at?: string
           display_order?: number
+          fonction_canonique?: string | null
           full_name: string
           id?: string
           paroisse_id: string
@@ -516,6 +548,7 @@ export type Database = {
         Update: {
           created_at?: string
           display_order?: number
+          fonction_canonique?: string | null
           full_name?: string
           id?: string
           paroisse_id?: string
@@ -561,6 +594,105 @@ export type Database = {
         Update: {
           created_at?: string | null
           display_order?: number | null
+          full_name?: string | null
+          id?: string | null
+          paroisse_id?: string | null
+          role?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      paroisse_clergy_backup_2026_11_14: {
+        Row: {
+          created_at: string | null
+          display_order: number | null
+          full_name: string | null
+          id: string | null
+          paroisse_id: string | null
+          role: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          display_order?: number | null
+          full_name?: string | null
+          id?: string | null
+          paroisse_id?: string | null
+          role?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          display_order?: number | null
+          full_name?: string | null
+          id?: string | null
+          paroisse_id?: string | null
+          role?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      paroisse_clergy_retraits_2026_2027: {
+        Row: {
+          archived_at: string | null
+          created_at: string
+          display_order: number
+          fonction_canonique: string | null
+          full_name: string
+          id: string
+          paroisse_id: string
+          role: string
+          updated_at: string
+        }
+        Insert: {
+          archived_at?: string | null
+          created_at?: string
+          display_order?: number
+          fonction_canonique?: string | null
+          full_name: string
+          id?: string
+          paroisse_id: string
+          role: string
+          updated_at?: string
+        }
+        Update: {
+          archived_at?: string | null
+          created_at?: string
+          display_order?: number
+          fonction_canonique?: string | null
+          full_name?: string
+          id?: string
+          paroisse_id?: string
+          role?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      paroisse_clergy_sauvegarde_viii_xiii_2026_11_14: {
+        Row: {
+          created_at: string | null
+          display_order: number | null
+          fonction_canonique: string | null
+          full_name: string | null
+          id: string | null
+          paroisse_id: string | null
+          role: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          display_order?: number | null
+          fonction_canonique?: string | null
+          full_name?: string | null
+          id?: string | null
+          paroisse_id?: string | null
+          role?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          display_order?: number | null
+          fonction_canonique?: string | null
           full_name?: string | null
           id?: string | null
           paroisse_id?: string | null
@@ -741,6 +873,114 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      paroisses_backup_2026_11_14: {
+        Row: {
+          address: string | null
+          adoration: string | null
+          autres_horaires: string | null
+          city: string | null
+          created_at: string | null
+          description: string | null
+          doyenne_id: string | null
+          email: string | null
+          facebook: string | null
+          founded_year: number | null
+          google_maps_url: string | null
+          horaires_dominicales: string | null
+          horaires_semaine: string | null
+          id: string | null
+          image_url: string | null
+          instagram: string | null
+          langues_messes: string | null
+          latitude: number | null
+          longitude: number | null
+          messes_dimanche: string | null
+          messes_samedi: string | null
+          messes_semaine: string | null
+          name: string | null
+          patron: string | null
+          phone: string | null
+          site_web: string | null
+          slug: string | null
+          status: string | null
+          tiktok: string | null
+          type: string | null
+          updated_at: string | null
+          whatsapp: string | null
+          youtube: string | null
+        }
+        Insert: {
+          address?: string | null
+          adoration?: string | null
+          autres_horaires?: string | null
+          city?: string | null
+          created_at?: string | null
+          description?: string | null
+          doyenne_id?: string | null
+          email?: string | null
+          facebook?: string | null
+          founded_year?: number | null
+          google_maps_url?: string | null
+          horaires_dominicales?: string | null
+          horaires_semaine?: string | null
+          id?: string | null
+          image_url?: string | null
+          instagram?: string | null
+          langues_messes?: string | null
+          latitude?: number | null
+          longitude?: number | null
+          messes_dimanche?: string | null
+          messes_samedi?: string | null
+          messes_semaine?: string | null
+          name?: string | null
+          patron?: string | null
+          phone?: string | null
+          site_web?: string | null
+          slug?: string | null
+          status?: string | null
+          tiktok?: string | null
+          type?: string | null
+          updated_at?: string | null
+          whatsapp?: string | null
+          youtube?: string | null
+        }
+        Update: {
+          address?: string | null
+          adoration?: string | null
+          autres_horaires?: string | null
+          city?: string | null
+          created_at?: string | null
+          description?: string | null
+          doyenne_id?: string | null
+          email?: string | null
+          facebook?: string | null
+          founded_year?: number | null
+          google_maps_url?: string | null
+          horaires_dominicales?: string | null
+          horaires_semaine?: string | null
+          id?: string | null
+          image_url?: string | null
+          instagram?: string | null
+          langues_messes?: string | null
+          latitude?: number | null
+          longitude?: number | null
+          messes_dimanche?: string | null
+          messes_samedi?: string | null
+          messes_semaine?: string | null
+          name?: string | null
+          patron?: string | null
+          phone?: string | null
+          site_web?: string | null
+          slug?: string | null
+          status?: string | null
+          tiktok?: string | null
+          type?: string | null
+          updated_at?: string | null
+          whatsapp?: string | null
+          youtube?: string | null
+        }
+        Relationships: []
       }
       paroisses_infos_complementaires: {
         Row: {
