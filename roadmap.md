@@ -1,4 +1,8 @@
 # Conseil presbytéral
+- [ ] Mission finale : relire le décret et contrôler les rattachements existants contre les sources actuelles.
+- [ ] Mission finale : listes de structures, décisions de rattachement et périodes attestées dans l’administration.
+- [ ] Mission finale : présentation publique par catégorie, filtres et aperçu privé de cette présentation.
+- [ ] Mission finale : livrables, contrôles métier, sécurité et ordinateur/téléphone ; aucun déploiement autorisé.
 - [x] Schéma autonome, permissions, intégrité et journalisation.
 - [x] Import brouillon 2026 et historique non daté avec alias validés.
 - [x] Administration, aperçu privé et source publique partagée avec recherche.
