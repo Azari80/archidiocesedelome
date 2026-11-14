@@ -14,7 +14,7 @@
 - [x] Contrôle final des effectifs, identités et aperçu sur ordinateur et téléphone.
 - [x] Amélioration de l’affichage des rattachements : liste administrative explicite, présentation publique limitée aux structures confirmées, tests et captures ; aucun déploiement.
 - [ ] Décisions documentaires : attendre les justificatifs et validations du responsable pour les 27 propositions et les lieux de ministère non attestés.
-- [ ] Publication du mandat : attendre l'accord explicite du responsable ; mandat maintenu en brouillon.
+- [ ] Publication du mandat autorisée le 14 novembre 2026 : attendre la preuve du point de restauration avant toute opération ; mandat maintenu en brouillon.
 - [x] Publication précédente du site : demandée et programmée avant la mission finale.
-- [ ] Déploiement des modifications de la mission finale : attendre une nouvelle autorisation explicite.
+- [ ] Déploiement des modifications du Conseil autorisé le 14 novembre 2026 : après vérification du point de restauration, publication contrôlée et tests en production.
 - [ ] Autres alertes de sécurité : sélection reportée à la demande du responsable.
