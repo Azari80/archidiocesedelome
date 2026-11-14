@@ -28,7 +28,7 @@ export function CouncilComposition({ data, preview = false }: { data: Data; prev
     {data.categories.map(category => {
       const group = filtered.filter(m => m.category_id === category.id);
       if (!group.length) return null;
-      return <section key={category.id} className="space-y-4"><div className="border-b border-gold-light pb-3"><h3 className="font-serif text-2xl text-primary">{category.official_label}</h3><p className="text-[11px] uppercase tracking-wider text-gold-dark">Catégorie de représentation au Conseil</p></div><div className="grid md:grid-cols-2 gap-4">{group.map(m => {
+      return <section key={category.id} className="space-y-4"><div className="border-b border-gold-light pb-3"><h3 className="font-serif text-2xl text-primary">{category.official_label}</h3><p className="text-[11px] uppercase tracking-wider text-gold-dark">Catégorie de représentation au Conseil</p></div><div className="grid md:grid-cols-2 items-start gap-4">{group.map(m => {
         const attachments = memberStructures(structures, m.id);
         // La communauté déjà reprise dans le nom ou en tête de bloc n'est pas répétée.
         const showCongregation = !!m.congregation && !duplicatesText(attachments[0]?.label, m.congregation);
