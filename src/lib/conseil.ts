@@ -14,4 +14,4 @@ export function validateComposition(members: { person_id: string; number: number
   for(const [code,count] of Object.entries(expected)) if(members.filter(m=>m.category===code).length!==count) errors.push(`Répartition incorrecte : ${code}`);
   return errors;
 }
-export const verifiedStructures = (rows: CouncilStructure[]) => rows.filter(s=>s.verification==='verified');
+export const verifiedStructures = (rows: CouncilStructure[]) => rows.filter(s=>s.verification==='verified' && !s.rejected);

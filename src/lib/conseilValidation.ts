@@ -1,8 +1,9 @@
 import type { CouncilCategory, CouncilMember, CouncilStructure } from './conseil';
 
-export type ValidationDecision = 'Confirmé' | 'À confirmer' | 'Non renseigné';
+export type ValidationDecision = 'Confirmé' | 'À confirmer' | 'Non renseigné' | 'Rejeté';
 export function attachmentDecision(structure?: CouncilStructure): ValidationDecision {
   if (!structure) return 'Non renseigné';
+  if (structure.rejected) return 'Rejeté';
   return structure.verification === 'verified' ? 'Confirmé' : 'À confirmer';
 }
 export function attachmentSource(source: string) {
