@@ -147,7 +147,7 @@ const ArticlePage = () => {
                   <img
                     src={src}
                     alt={`${article.title} — image ${i + 1}`}
-                    loading="lazy"
+                    loading="lazy" decoding="async"
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                   />
                 </div>
@@ -174,7 +174,7 @@ const ArticlePage = () => {
                   <img
                     src={o.image}
                     alt={o.title}
-                    loading="lazy"
+                    loading="lazy" decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                 </div>

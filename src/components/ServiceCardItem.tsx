@@ -11,7 +11,7 @@ export const ServiceCardItem = ({ service }: { service: TServiceCard }) => (
       <img
         src={service.image}
         alt={service.title}
-        loading="lazy"
+        loading="lazy" decoding="async"
         width={1280}
         height={832}
         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"

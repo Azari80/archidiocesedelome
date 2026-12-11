@@ -4,12 +4,12 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Seo from "@/components/Seo";
 import { usePhotosPublished } from "@/hooks/usePhotosPublished";
-import archbishopImg from "@/assets/gaglo-officiel-portrait.png";
-import armoiries from "@/assets/armoiries-mgr-gaglo.jpeg";
-import galleryCathedral from "@/assets/gallery-cathedral.jpg";
-import galleryInterior from "@/assets/gallery-interior.jpg";
-import galleryCathedralPalm from "@/assets/gallery-cathedral-palm.jpg";
-import parallaxBg from "@/assets/parallax-spiritual.jpg";
+import archbishopImg from "@/assets/gaglo-officiel-portrait.webp";
+import armoiries from "@/assets/armoiries-mgr-gaglo.webp";
+import galleryCathedral from "@/assets/gallery-cathedral.webp";
+import galleryInterior from "@/assets/gallery-interior.webp";
+import galleryCathedralPalm from "@/assets/gallery-cathedral-palm.webp";
+import parallaxBg from "@/assets/parallax-spiritual.webp";
 import { emerites } from "@/data/emerites";
 
 const timelineItems = [
@@ -198,7 +198,7 @@ const ArchbishopPage = () => {
                     src={b.img}
                     alt={b.name}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                    loading="lazy"
+                    loading="lazy" decoding="async"
                   />
                 </div>
                 <h3 className="font-serif font-bold text-foreground text-base mb-1 group-hover:text-gold-dark transition-colors">
@@ -241,7 +241,7 @@ const ArchbishopPage = () => {
                     src={b.img}
                     alt={b.name}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                    loading="lazy"
+                    loading="lazy" decoding="async"
                   />
                 </div>
                 <div className="flex-1 text-center md:text-left">
@@ -275,7 +275,7 @@ const ArchbishopPage = () => {
                 <img
                   src={img.src}
                   alt={img.alt}
-                  loading="lazy"
+                  loading="lazy" decoding="async"
                   className={`w-full h-full group-hover:scale-105 transition-transform duration-500 ${img.contain ? "object-contain" : "object-cover"}`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">

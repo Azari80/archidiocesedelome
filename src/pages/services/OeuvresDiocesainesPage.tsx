@@ -1,7 +1,7 @@
 import SectionPage from "@/components/SectionPage";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { HeroBanner, SectionTitle } from "@/components/services/ServiceBlocks";
-import img from "@/assets/services/oeuvres.jpg";
+import img from "@/assets/services/oeuvres.webp";
 
 type Oeuvre = { title: string; lead?: string; desc?: string };
 

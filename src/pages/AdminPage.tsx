@@ -18,7 +18,7 @@ import {
   SidebarInset,
 } from "@/components/ui/sidebar";
 import { Loader2, LogOut, Home, Newspaper, Calendar, MessageCircle, Image as ImageIcon, Radio, Church, Users, FileText, ScrollText, Images, ListChecks, ImageOff, Star, Tag } from "lucide-react";
-import armoiries from "@/assets/armoiries-gaglo.jpg";
+import armoiries from "@/assets/armoiries-gaglo.webp";
 import { ArticlesAdmin } from "@/components/admin/ArticlesAdmin";
 import { EventsAdmin } from "@/components/admin/EventsAdmin";
 import { MediaAdmin } from "@/components/admin/MediaAdmin";

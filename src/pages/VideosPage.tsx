@@ -148,7 +148,7 @@ const VideosPage = () => {
                         <img
                           src={thumb}
                           alt={v.title}
-                          loading="lazy"
+                          loading="lazy" decoding="async"
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       ) : (

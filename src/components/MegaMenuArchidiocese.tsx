@@ -1,17 +1,17 @@
 import { Link } from "react-router-dom";
 import { ChevronRight, ArrowRight } from "lucide-react";
-import curieImg from "@/assets/organisation/curie.png";
-import conseilImg from "@/assets/organisation/conseil-presbyteral.png";
-import cdaeImg from "@/assets/organisation/cdae.png";
-import oeuvresImg from "@/assets/organisation/oeuvres.png";
-import liturgieImg from "@/assets/services/liturgie.jpg";
-import communicationsImg from "@/assets/services/communications.jpg";
-import santeImg from "@/assets/services/sante.jpg";
-import jeunesImg from "@/assets/services/jeunes.jpg";
-import ecoleImg from "@/assets/services/ecole.jpg";
-import ocdiImg from "@/assets/services/ocdi.jpg";
-import familleImg from "@/assets/services/famille.jpg";
-import cathedralImg from "@/assets/hero-cathedral.jpg";
+import curieImg from "@/assets/organisation/curie.webp";
+import conseilImg from "@/assets/organisation/conseil-presbyteral.webp";
+import cdaeImg from "@/assets/organisation/cdae.webp";
+import oeuvresImg from "@/assets/organisation/oeuvres.webp";
+import liturgieImg from "@/assets/services/liturgie.webp";
+import communicationsImg from "@/assets/services/communications.webp";
+import santeImg from "@/assets/services/sante.webp";
+import jeunesImg from "@/assets/services/jeunes.webp";
+import ecoleImg from "@/assets/services/ecole.webp";
+import ocdiImg from "@/assets/services/ocdi.webp";
+import familleImg from "@/assets/services/famille.webp";
+import cathedralImg from "@/assets/hero-cathedral.webp";
 
 type Item = { label: string; href: string };
 type Column = { kicker?: string; title: string; items: Item[] };
@@ -122,7 +122,7 @@ const MegaMenuArchidiocese = ({ onNavigate }: Props) => {
             <img
               src={cathedralImg}
               alt="Cathédrale du Sacré-Cœur de Lomé"
-              loading="lazy"
+              loading="lazy" decoding="async"
               className="w-full h-40 object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/80 via-navy-dark/20 to-transparent" />
@@ -162,7 +162,7 @@ const MegaMenuArchidiocese = ({ onNavigate }: Props) => {
                 <img
                   src={t.src}
                   alt={t.label}
-                  loading="lazy"
+                  loading="lazy" decoding="async"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-navy-dark/30 group-hover:bg-navy-dark/10 transition-colors" />

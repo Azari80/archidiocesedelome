@@ -3,7 +3,7 @@ import SectionPage from "@/components/SectionPage";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useArchbishopPosts, type ArchbishopCategory, type ArchbishopPost } from "@/hooks/useArchbishopPosts";
 import { CalendarDays, BookOpen, Mic, ScrollText, FileText, MessageCircle, Download, ArrowRight } from "lucide-react";
-import archbishopImg from "@/assets/gaglo-officiel-portrait.png";
+import archbishopImg from "@/assets/gaglo-officiel-portrait.webp";
 
 const TABS: { key: ArchbishopCategory; label: string; Icon: typeof CalendarDays }[] = [
   { key: "agenda", label: "Agenda", Icon: CalendarDays },
@@ -28,7 +28,7 @@ const PublicationCard = ({ p }: { p: ArchbishopPost }) => (
             <img
               src={p.cover_image_url}
               alt={p.title}
-              loading="lazy"
+              loading="lazy" decoding="async"
               className="w-full h-full object-contain p-2 transition-transform duration-500 group-hover:scale-[1.02]"
             />
           ) : (
@@ -103,7 +103,7 @@ const PostList = ({ category }: { category: ArchbishopCategory }) => {
         <article key={p.id} className="rounded-2xl bg-card border border-border overflow-hidden card-hover flex flex-col">
           <Link to={`/archeveque/coin/${p.slug}`} className="block">
             {p.cover_image_url && (
-              <img src={p.cover_image_url} alt={p.title} className="w-full h-44 object-cover" loading="lazy" />
+              <img src={p.cover_image_url} alt={p.title} className="w-full h-44 object-cover" loading="lazy" decoding="async" />
             )}
           </Link>
           <div className="p-6 flex flex-col flex-1">

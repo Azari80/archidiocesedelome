@@ -3,7 +3,7 @@ import { User } from "lucide-react";
 
 export const HeroBanner = ({ image, alt }: { image: string; alt: string }) => (
   <div className="relative w-full h-64 md:h-96 lg:h-[28rem] rounded-2xl overflow-hidden mb-10 shadow-lg">
-    <img src={image} alt={alt} loading="lazy" width={1280} height={832} className="w-full h-full object-cover object-top" />
+    <img src={image} alt={alt} loading="lazy" decoding="async" width={1280} height={832} className="w-full h-full object-cover object-top" />
     <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/60 via-transparent to-transparent" />
   </div>
 );

@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, CheckCircle2 } from "lucide-react";
-import armoiries from "@/assets/armoiries-gaglo.jpg";
+import armoiries from "@/assets/armoiries-gaglo.webp";
 
 const ResetPasswordPage = () => {
   const navigate = useNavigate();

@@ -86,7 +86,7 @@ const NominationsPage = () => {
                       <img
                         src={d.cover_image_url}
                         alt={d.title}
-                        loading="lazy"
+                        loading="lazy" decoding="async"
                         className="w-full md:w-44 h-44 object-cover rounded-xl shrink-0"
                       />
                     )}

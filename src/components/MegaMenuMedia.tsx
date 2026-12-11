@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Newspaper, Images, Video, FileText, ArrowRight, LayoutGrid } from "lucide-react";
 import { useFeaturedArticles } from "@/hooks/useArticles";
-import cathedralImg from "@/assets/hero-cathedral.jpg";
+import cathedralImg from "@/assets/hero-cathedral.webp";
 
 type Col = {
   icon: typeof Newspaper;
@@ -82,7 +82,7 @@ const MegaMenuMedia = ({ onNavigate }: Props) => {
               <img
                 src={featured?.image || cathedralImg}
                 alt={featured?.title ?? "Archidiocèse de Lomé"}
-                loading="lazy"
+                loading="lazy" decoding="async"
                 className="w-full h-36 object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/70 via-navy-dark/10 to-transparent" />

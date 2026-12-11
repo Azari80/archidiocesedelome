@@ -10,9 +10,9 @@ import { useGalleryPhotos } from "@/hooks/useGalleryPhotos";
 import { useTempsForts } from "@/hooks/useTempsForts";
 import { usePhotosPublished } from "@/hooks/usePhotosPublished";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
-import cathedral from "@/assets/hero-cathedral.jpg";
-import portrait from "@/assets/gaglo-officiel-portrait.png";
-import armoiries from "@/assets/armoiries-mgr-gaglo.jpeg";
+import cathedral from "@/assets/hero-cathedral.webp";
+import portrait from "@/assets/gaglo-officiel-portrait.webp";
+import armoiries from "@/assets/armoiries-mgr-gaglo.webp";
 
 
 const TARGET = "2026-05-30T09:00:00+00:00";
@@ -332,7 +332,7 @@ const PrisePossessionCanoniquePage = () => {
               <div className="columns-2 md:columns-3 gap-4 space-y-4">
                 {galleryItems.map((item, i) => (
                   <button key={i} onClick={() => setLightbox(item.src)} className="relative block w-full break-inside-avoid overflow-hidden rounded-xl border border-gold-light/25 shadow-sm hover:shadow-xl transition-all group">
-                    <img src={item.src} alt={item.caption ?? `Photo ${i + 1}`} loading="lazy" className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <img src={item.src} alt={item.caption ?? `Photo ${i + 1}`} loading="lazy" decoding="async" className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" />
                     {item.caption && (
                       <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-dark/85 to-transparent text-primary-foreground text-xs font-medium px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity text-left">
                         {item.caption}
