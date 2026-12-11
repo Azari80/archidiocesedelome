@@ -208,7 +208,7 @@ const ArchbishopPage = () => {
                   {b.years}
                 </div>
                 <p className="text-muted-foreground text-xs leading-relaxed">{b.shortDesc}</p>
-                <span className="block mt-4 text-[11px] font-semibold uppercase tracking-wider text-gold-dark/80 group-hover:text-gold-dark">
+                <span className="block mt-4 text-[11px] font-semibold uppercase tracking-wider text-gold-dark group-hover:text-gold-dark">
                   Voir la biographie →
                 </span>
               </Link>

@@ -70,7 +70,7 @@ const MegaMenuMedia = ({ onNavigate }: Props) => {
 
         {/* Publication mise en avant */}
         <aside className="hidden lg:flex col-span-4 flex-col bg-gradient-to-br from-ivory via-ivory to-gold/5 border-l border-gold-light/20 p-6">
-          <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-gold-dark/80 mb-3">
+          <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-gold-dark mb-3">
             ⭐ À la une
           </p>
           <Link

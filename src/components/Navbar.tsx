@@ -145,7 +145,7 @@ const Navbar = () => {
               </div>
             </div>
             <div className="flex flex-col leading-tight">
-              <span className="hidden md:block text-[9px] lg:text-[10px] font-semibold tracking-[0.3em] uppercase text-gold-dark/75 mb-0.5">
+              <span className="hidden md:block text-[9px] lg:text-[10px] font-semibold tracking-[0.3em] uppercase text-gold-dark mb-0.5">
                 Église catholique
               </span>
               <span className="font-serif font-semibold text-navy-dark text-[15px] md:text-[16px] lg:text-[18px] tracking-wide leading-tight">

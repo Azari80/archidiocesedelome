@@ -88,7 +88,7 @@ const MegaMenuArchidiocese = ({ onNavigate }: Props) => {
           {columns.map((col) => (
             <div key={col.title}>
               {col.kicker && (
-                <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-gold-dark/80 mb-1">
+                <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-gold-dark mb-1">
                   {col.kicker}
                 </p>
               )}
