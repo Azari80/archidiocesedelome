@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
-import { Button } from "@/components/ui/button";
+import { uploadOptimizedImage } from "@/lib/uploadImage";
 import { Loader2, Upload, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -18,19 +17,15 @@ export const ImageUploader = ({
 
   const handleFile = async (file: File) => {
     setUploading(true);
-    const path = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.\-_]/g, "_")}`;
-    const { error } = await supabase.storage.from("archidiocese-media").upload(path, file, {
-      cacheControl: "3600",
-      upsert: false,
-    });
-    if (error) {
+    try {
+      const up = await uploadOptimizedImage(file);
+      onChange(up.publicUrl);
+      toast({ title: "Image téléversée", description: up.summary });
+    } catch (e) {
+      toast({ title: "Erreur upload", description: (e as Error).message, variant: "destructive" });
+    } finally {
       setUploading(false);
-      return toast({ title: "Erreur upload", description: error.message, variant: "destructive" });
     }
-    const { data } = supabase.storage.from("archidiocese-media").getPublicUrl(path);
-    onChange(data.publicUrl);
-    setUploading(false);
-    toast({ title: "Image téléversée" });
   };
 
   return (

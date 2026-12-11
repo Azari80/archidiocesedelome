@@ -114,7 +114,7 @@ const MediathequePage = () => {
                       <img
                         src={a.image}
                         alt={a.title}
-                        loading="lazy"
+                        loading="lazy" decoding="async"
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     ) : (
@@ -151,7 +151,7 @@ const MediathequePage = () => {
                   <img
                     src={al.cover}
                     alt={al.label}
-                    loading="lazy"
+                    loading="lazy" decoding="async"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/85 via-navy-dark/20 to-transparent" />
@@ -185,7 +185,7 @@ const MediathequePage = () => {
                         <img
                           src={thumb}
                           alt={v.title}
-                          loading="lazy"
+                          loading="lazy" decoding="async"
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       ) : (

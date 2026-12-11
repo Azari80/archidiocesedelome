@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, ArrowRight, Play, Camera, Newspaper } from "lucide-react";
 import { useHomeSliderArticles } from "@/hooks/useHomeArticles";
-import heroCathedral from "@/assets/hero-cathedral.jpg";
+import heroCathedral from "@/assets/hero-cathedral.webp";
 
 type Slide = {
   image: string;
@@ -29,6 +29,9 @@ const HeroSlider = () => {
   const { articles } = useHomeSliderArticles();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  // Seules la diapositive affichée, la suivante et celles déjà vues chargent leur image :
+  // inutile de télécharger toutes les photos du carrousel dès l'ouverture de la page.
+  const [visited, setVisited] = useState<Set<number>>(() => new Set([0]));
   const touchStartX = useRef<number | null>(null);
 
   const slides: Slide[] = [
@@ -47,6 +50,10 @@ const HeroSlider = () => {
   useEffect(() => {
     if (index > slides.length - 1) setIndex(0);
   }, [slides.length, index]);
+
+  useEffect(() => {
+    setVisited((prev) => (prev.has(index) ? prev : new Set(prev).add(index)));
+  }, [index]);
 
   useEffect(() => {
     if (paused || slides.length <= 1) return;
@@ -82,6 +89,7 @@ const HeroSlider = () => {
       {slides.map((slide, i) => {
         const active = i === index;
         const isContain = slide.objectFit === "contain";
+        const shouldLoad = active || i === (index + 1) % slides.length || visited.has(i);
         return (
           <div
             key={i}
@@ -90,7 +98,7 @@ const HeroSlider = () => {
             }`}
             aria-hidden={!active}
           >
-            {isContain && (
+            {shouldLoad && isContain && (
               <div
                 className="absolute inset-0 bg-center bg-cover scale-110 blur-2xl opacity-60"
                 style={{ backgroundImage: `url(${slide.image})` }}
@@ -98,6 +106,7 @@ const HeroSlider = () => {
               />
             )}
 
+            {shouldLoad && (
             <img
               src={slide.image}
               alt={slide.title}
@@ -112,8 +121,9 @@ const HeroSlider = () => {
               }`}
               loading={i === 0 ? "eager" : "lazy"}
               fetchPriority={i === 0 ? "high" : "auto"}
-              decoding={i === 0 ? "async" : undefined}
+              decoding="async"
             />
+            )}
 
             {/* Dégradé institutionnel : latéral (lisibilité du texte) + bas (ancrage du contenu) */}
             <div className="absolute inset-0 bg-gradient-to-r from-navy-dark/70 via-navy-dark/30 to-navy-dark/10" />

@@ -1,7 +1,7 @@
 import SectionPage from "@/components/SectionPage";
 import { servicesData } from "@/data/diocese";
 import { HeroBanner, SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
-import img from "@/assets/services/famille.jpg";
+import img from "@/assets/services/famille.webp";
 
 const PastoraleFamillePage = () => {
   const fam = servicesData.pastorales.sections.find((x) => x.title.includes("famille"))!;

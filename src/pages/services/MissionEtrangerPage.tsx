@@ -1,7 +1,7 @@
 import SectionPage from "@/components/SectionPage";
 import { HeroBanner, SectionTitle } from "@/components/services/ServiceBlocks";
 import { Globe2 } from "lucide-react";
-import img from "@/assets/services/missions.jpg";
+import img from "@/assets/services/missions.webp";
 
 const zones = [
   { region: "Afrique", responsable: "R.P. Clément Asser MENSAH" },

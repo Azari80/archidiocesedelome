@@ -1,62 +1,64 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
+import { lazyWithRetry } from "@/lib/lazyWithRetry";
+import SkipLink from "@/components/SkipLink";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index.tsx";
-import AnnouncePage from "./pages/AnnouncePage.tsx";
-import ArchbishopPage from "./pages/ArchbishopPage.tsx";
-import PrisePossessionCanoniquePage from "./pages/PrisePossessionCanoniquePage.tsx";
-import ParoissesPage from "./pages/ParoissesPage.tsx";
-import ArticlePage from "./pages/ArticlePage.tsx";
-import CentreMediaPage from "./pages/CentreMediaPage.tsx";
-import GaleriePage from "./pages/GaleriePage.tsx";
-import VideosPage from "./pages/VideosPage.tsx";
-import DocumentsPage from "./pages/DocumentsPage.tsx";
-import MediathequePage from "./pages/MediathequePage.tsx";
-import HistoirePage from "./pages/HistoirePage.tsx";
-import OrganisationPage from "./pages/OrganisationPage.tsx";
-import NominationsPage from "./pages/NominationsPage.tsx";
-import ServicesDiocesainsPage from "./pages/ServicesDiocesainsPage.tsx";
-import ContactPage from "./pages/ContactPage.tsx";
-import ConfidentialitePage from "./pages/ConfidentialitePage.tsx";
-import ConditionsUtilisationPage from "./pages/ConditionsUtilisationPage.tsx";
-import OeuvresPage from "./pages/OeuvresPage.tsx";
-import ContribuerPage from "./pages/ContribuerPage.tsx";
-import RessourcesPage from "./pages/RessourcesPage.tsx";
-import CuriePage from "./pages/organisation/CuriePage.tsx";
-import ConseilPresbyteralPage from "./pages/organisation/ConseilPresbyteralPage.tsx";
-import CouncilPreviewPage from "./pages/organisation/CouncilPreviewPage";
-import OfficeLiturgiePage from "./pages/organisation/OfficeLiturgiePage.tsx";
-import CdaePage from "./pages/organisation/CdaePage.tsx";
-import ServicesAdministratifsPage from "./pages/services/ServicesAdministratifsPage.tsx";
-import CommunicationsPage from "./pages/services/CommunicationsPage.tsx";
-import DroitPage from "./pages/services/DroitPage.tsx";
-import CatechesePage from "./pages/services/CatechesePage.tsx";
-import PastoralesPage from "./pages/services/PastoralesPage.tsx";
-import SantePage from "./pages/services/SantePage.tsx";
-import CaritasPage from "./pages/services/CaritasPage.tsx";
-import PastoraleFamillePage from "./pages/services/PastoraleFamillePage.tsx";
-import PastoraleJeunesPretresPage from "./pages/services/PastoraleJeunesPretresPage.tsx";
-import PastoraleJeunesPage from "./pages/services/PastoraleJeunesPage.tsx";
-import OcdiPage from "./pages/services/OcdiPage.tsx";
-import EnseignementCatholiquePage from "./pages/services/EnseignementCatholiquePage.tsx";
-import VocationsPage from "./pages/services/VocationsPage.tsx";
-import MissionEtrangerPage from "./pages/services/MissionEtrangerPage.tsx";
-import LiturgiePage from "./pages/services/LiturgiePage.tsx";
-import SecretariatsGenerauxPage from "./pages/services/SecretariatsGenerauxPage.tsx";
-import OeuvresDiocesainesPage from "./pages/services/OeuvresDiocesainesPage.tsx";
-import SacrementsPage from "./pages/SacrementsPage.tsx";
-import ArchbishopCornerPage from "./pages/ArchbishopCornerPage.tsx";
-import ArchbishopPostPage from "./pages/ArchbishopPostPage.tsx";
-import ArchbishopMessagePage from "./pages/ArchbishopMessagePage.tsx";
-import EmeritePage from "./pages/EmeritePage.tsx";
-import EventPage from "./pages/EventPage.tsx";
-import NotFound from "./pages/NotFound.tsx";
-import AuthPage from "./pages/AuthPage.tsx";
-import ResetPasswordPage from "./pages/ResetPasswordPage.tsx";
-import AdminPage from "./pages/AdminPage.tsx";
+const AnnouncePage = lazyWithRetry(() => import("./pages/AnnouncePage.tsx"));
+const ArchbishopPage = lazyWithRetry(() => import("./pages/ArchbishopPage.tsx"));
+const PrisePossessionCanoniquePage = lazyWithRetry(() => import("./pages/PrisePossessionCanoniquePage.tsx"));
+const ParoissesPage = lazyWithRetry(() => import("./pages/ParoissesPage.tsx"));
+const ArticlePage = lazyWithRetry(() => import("./pages/ArticlePage.tsx"));
+const CentreMediaPage = lazyWithRetry(() => import("./pages/CentreMediaPage.tsx"));
+const GaleriePage = lazyWithRetry(() => import("./pages/GaleriePage.tsx"));
+const VideosPage = lazyWithRetry(() => import("./pages/VideosPage.tsx"));
+const DocumentsPage = lazyWithRetry(() => import("./pages/DocumentsPage.tsx"));
+const MediathequePage = lazyWithRetry(() => import("./pages/MediathequePage.tsx"));
+const HistoirePage = lazyWithRetry(() => import("./pages/HistoirePage.tsx"));
+const OrganisationPage = lazyWithRetry(() => import("./pages/OrganisationPage.tsx"));
+const NominationsPage = lazyWithRetry(() => import("./pages/NominationsPage.tsx"));
+const ServicesDiocesainsPage = lazyWithRetry(() => import("./pages/ServicesDiocesainsPage.tsx"));
+const ContactPage = lazyWithRetry(() => import("./pages/ContactPage.tsx"));
+const ConfidentialitePage = lazyWithRetry(() => import("./pages/ConfidentialitePage.tsx"));
+const ConditionsUtilisationPage = lazyWithRetry(() => import("./pages/ConditionsUtilisationPage.tsx"));
+const OeuvresPage = lazyWithRetry(() => import("./pages/OeuvresPage.tsx"));
+const ContribuerPage = lazyWithRetry(() => import("./pages/ContribuerPage.tsx"));
+const RessourcesPage = lazyWithRetry(() => import("./pages/RessourcesPage.tsx"));
+const CuriePage = lazyWithRetry(() => import("./pages/organisation/CuriePage.tsx"));
+const ConseilPresbyteralPage = lazyWithRetry(() => import("./pages/organisation/ConseilPresbyteralPage.tsx"));
+const CouncilPreviewPage = lazyWithRetry(() => import("./pages/organisation/CouncilPreviewPage"));
+const OfficeLiturgiePage = lazyWithRetry(() => import("./pages/organisation/OfficeLiturgiePage.tsx"));
+const CdaePage = lazyWithRetry(() => import("./pages/organisation/CdaePage.tsx"));
+const ServicesAdministratifsPage = lazyWithRetry(() => import("./pages/services/ServicesAdministratifsPage.tsx"));
+const CommunicationsPage = lazyWithRetry(() => import("./pages/services/CommunicationsPage.tsx"));
+const DroitPage = lazyWithRetry(() => import("./pages/services/DroitPage.tsx"));
+const CatechesePage = lazyWithRetry(() => import("./pages/services/CatechesePage.tsx"));
+const PastoralesPage = lazyWithRetry(() => import("./pages/services/PastoralesPage.tsx"));
+const SantePage = lazyWithRetry(() => import("./pages/services/SantePage.tsx"));
+const CaritasPage = lazyWithRetry(() => import("./pages/services/CaritasPage.tsx"));
+const PastoraleFamillePage = lazyWithRetry(() => import("./pages/services/PastoraleFamillePage.tsx"));
+const PastoraleJeunesPretresPage = lazyWithRetry(() => import("./pages/services/PastoraleJeunesPretresPage.tsx"));
+const PastoraleJeunesPage = lazyWithRetry(() => import("./pages/services/PastoraleJeunesPage.tsx"));
+const OcdiPage = lazyWithRetry(() => import("./pages/services/OcdiPage.tsx"));
+const EnseignementCatholiquePage = lazyWithRetry(() => import("./pages/services/EnseignementCatholiquePage.tsx"));
+const VocationsPage = lazyWithRetry(() => import("./pages/services/VocationsPage.tsx"));
+const MissionEtrangerPage = lazyWithRetry(() => import("./pages/services/MissionEtrangerPage.tsx"));
+const LiturgiePage = lazyWithRetry(() => import("./pages/services/LiturgiePage.tsx"));
+const SecretariatsGenerauxPage = lazyWithRetry(() => import("./pages/services/SecretariatsGenerauxPage.tsx"));
+const OeuvresDiocesainesPage = lazyWithRetry(() => import("./pages/services/OeuvresDiocesainesPage.tsx"));
+const SacrementsPage = lazyWithRetry(() => import("./pages/SacrementsPage.tsx"));
+const ArchbishopCornerPage = lazyWithRetry(() => import("./pages/ArchbishopCornerPage.tsx"));
+const ArchbishopPostPage = lazyWithRetry(() => import("./pages/ArchbishopPostPage.tsx"));
+const ArchbishopMessagePage = lazyWithRetry(() => import("./pages/ArchbishopMessagePage.tsx"));
+const EmeritePage = lazyWithRetry(() => import("./pages/EmeritePage.tsx"));
+const EventPage = lazyWithRetry(() => import("./pages/EventPage.tsx"));
+const NotFound = lazyWithRetry(() => import("./pages/NotFound.tsx"));
+const AuthPage = lazyWithRetry(() => import("./pages/AuthPage.tsx"));
+const ResetPasswordPage = lazyWithRetry(() => import("./pages/ResetPasswordPage.tsx"));
+const AdminPage = lazyWithRetry(() => import("./pages/AdminPage.tsx"));
 import { AuthProvider } from "./hooks/useAuth";
 
 const queryClient = new QueryClient();
@@ -95,6 +97,12 @@ const Analytics = () => {
   return null;
 };
 
+const RouteFallback = () => (
+  <div className="min-h-screen bg-background" role="status" aria-live="polite">
+    <span className="sr-only">Chargement de la page…</span>
+  </div>
+);
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
@@ -102,8 +110,10 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <AuthProvider>
+        <SkipLink />
         <ScrollToTop />
         <Analytics />
+        <Suspense fallback={<RouteFallback />}>
         <Routes>
           <Route path="/auth" element={<AuthPage />} />
           <Route path="/reinitialiser-mot-de-passe" element={<ResetPasswordPage />} />
@@ -173,6 +183,7 @@ const App = () => (
           <Route path="/actualites/:slug" element={<ArticlePage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>

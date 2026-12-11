@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { CalendarDays, UserRound, Radio, Images, ArrowRight } from "lucide-react";
-import cathedral from "@/assets/hero-cathedral.jpg";
-import portrait from "@/assets/gaglo-officiel-portrait.png";
-import mass from "@/assets/gallery-mass.jpg";
-import choir from "@/assets/gallery-choir.jpg";
+import cathedral from "@/assets/hero-cathedral.webp";
+import portrait from "@/assets/gaglo-officiel-portrait.webp";
+import mass from "@/assets/gallery-mass.webp";
+import choir from "@/assets/gallery-choir.webp";
 
 const cards = [
   { title: "Programme officiel", desc: "Déroulé liturgique de la journée historique", icon: CalendarDays, image: cathedral, href: "/prise-de-possession-canonique#programme" },
@@ -40,7 +40,7 @@ const EventHighlightSection = () => {
                 <img
                   src={c.image}
                   alt={c.title}
-                  loading="lazy"
+                  loading="lazy" decoding="async"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-dark via-navy-dark/55 to-navy-dark/10" />
