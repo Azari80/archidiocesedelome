@@ -38,7 +38,7 @@ export const CategoriesAdmin = () => {
 
   const reset = () => {
     setEditing(null);
-    setForm({ name: "", slug: "", display_order: (items.at(-1)?.display_order ?? 0) + 10, is_active: true });
+    setForm({ name: "", slug: "", display_order: (items[items.length - 1]?.display_order ?? 0) + 10, is_active: true });
   };
 
   const openEdit = (c: Category) => {

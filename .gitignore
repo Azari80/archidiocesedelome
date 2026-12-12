@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Garder les fichiers locaux et les sauvegardes hors du dépôt public.
+.env*
+!.env.example
+/backups/
+*.dump
+*.backup
+*-snapshot.json
