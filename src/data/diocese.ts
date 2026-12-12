@@ -39,7 +39,7 @@ export const curieDiocesaine: Section[] = [
     description:
       "Le Vicaire épiscopal est chargé d'un domaine pastoral spécifique par délégation de l'Archevêque.",
     members: [
-      { name: "T.R.P. Donatien ATITSE", role: "Vicaire Épiscopal chargé de la Vie Consacrée" },
+      { name: "T.R.P. Grégoire AGBALEVON", role: "Vicaire Épiscopal chargé de la Vie Consacrée" },
     ],
   },
   {
@@ -128,6 +128,8 @@ export const officeLiturgie = {
   },
 };
 
+// Décret 249a, pages 2 et 3. Les mandats des conseils sont distincts.
+export const directeurCentreChrist = "R.P. Isidore SASSOU";
 export const cdae = {
   title: "Conseil Diocésain pour les Affaires Économiques (CDAE)",
   description:
@@ -137,18 +139,17 @@ export const cdae = {
     role: "Président — Archevêque de Lomé",
   },
   members: [
-    { name: "R.P. Richard FINI", role: "Économe diocésain" },
-    { name: "R.P. Gaston AMOUZOU", role: "Économe-Adjoint, Responsable de la maison « Mgr Dosseh »" },
-    { name: "R.P. Sylvestre TONOU", role: "Économe-Adjoint" },
+    { name: "R.P. Richard FINI", role: "Membre du conseil" },
+    { name: "R.P. Gaston AMOUZOU", role: "Membre du conseil" },
+    { name: "R.P. Sylvestre TONOU", role: "Membre du conseil" },
   ],
   economat: {
     title: "Équipe de l'Économat",
     description:
       "L'Économat assure la gestion comptable et financière de l'Archidiocèse, l'administration du patrimoine et le soutien aux paroisses.",
     members: [
-      { name: "R.P. Richard FINI", role: "Économe" },
-      { name: "R.P. Gaston AMOUZOU", role: "Économe-Adjoint" },
-      { name: "R.P. Sylvestre TONOU", role: "Économe-Adjoint" },
+      { name: "R.P. Isidore SASSOU", role: "Économe" },
+      { name: "R.P. Aurelio-Boris KOUDJONOU", role: "Économe adjoint" },
     ],
     contact: "Archevêché de Lomé — 561 rue Aniko Palako, B.P. 348, Lomé, Togo",
   },
@@ -173,12 +174,12 @@ export const servicesData = {
       { name: "M. Lucien MATTY", role: "Secrétariat de l'Archevêché" },
     ],
     secretariatParticulier: [
-      { name: "R.P. Jacques EBIZO", role: "Secrétaire Particulier de l'Archevêque" },
+      { name: "R.P. Victor SOUNI", role: "Secrétaire Particulier de l'Archevêque" },
     ],
     members: [
       { name: "Sœur Judith AGBODJAN, OSA", role: "Secrétariat de l'Archevêché" },
       { name: "M. Lucien MATTY", role: "Secrétariat de l'Archevêché" },
-      { name: "R.P. Jacques EBIZO", role: "Secrétaire Particulier de l'Archevêque" },
+      { name: "R.P. Victor SOUNI", role: "Secrétaire Particulier de l'Archevêque" },
     ],
   },
   communications: {
@@ -207,7 +208,7 @@ export const servicesData = {
       { name: "R.P. Gustave SANVEE", role: "Directeur de TV Spes — Responsable de l'équipe de réorganisation" },
       { name: "R.P. Placide TEFE", role: "Directeur du Bureau National de la Bible (BU.NA.B.)" },
       { name: "Rde Sr Gertrude du Sacré-Cœur JOHNSON (NDE)", role: "Présidente du Conseil Diocésain pour les Communications Sociales" },
-      { name: "R.P. Richard FINI", role: "Directeur du Centre Christ Rédempteur" },
+      { name: directeurCentreChrist, role: "Directeur du Centre Christ Rédempteur" },
     ],
   },
   droit: {
@@ -271,8 +272,8 @@ export const servicesData = {
         title: "Pastorale des jeunes",
         desc: "Animation, formation et accompagnement spirituel des jeunes de l'Archidiocèse.",
         members: [
-          { name: "R.P. Georges AMEDONOU", role: "Coordinateur diocésain de la Pastorale des Jeunes" },
-          { name: "R.P. Jacques-Philippe GAMISSO", role: "Coordinateur diocésain Adjoint" },
+          { name: "R.P. Jacques-Philippe GAMISSO", role: "Coordinateur diocésain de la Pastorale des Jeunes" },
+          { name: "R.P. Hermann HOUDJI", role: "Coordinateur diocésain Adjoint" },
         ],
       },
       {
@@ -370,7 +371,7 @@ export const oeuvresData = [
       "Aumônerie de Stella Maris (Apostolat de la Mer) — R.P. Gustave SANVEE",
       "Aumônerie des Scouts et Guides — R.P. Hyacinthe SEGBE",
       "Aumônerie des CV/AV (Cœurs Vaillants / Âmes Vaillantes) — R.P. Joseph NOUVE ; Adjoint : R.P. Arnaud LOTSI",
-      "Aumônerie de la J.E.C. (Jeunesse Étudiante Chrétienne) — R.P. Sylvestre Éloge AGBELEKPO-FIADZE ; Adjoint : R.P. Dieudonné SIABI",
+      "Aumônerie de la J.E.C. (Jeunesse Étudiante Chrétienne) — R.P. Sylvestre Éloge AGBELEKPO-FIADZE ; Adjoint : R.P. Hermann HOUDJI",
       "Aumônerie de l'Association Jésus Miséricordieux — R.P. Alphonse GNININGAN",
       "Aumônerie du Noble Ordre des Chevaliers et Dames de Marshall — R.P. Claude d'ALMEIDA",
       "Aumônerie diocésaine de Milicia Christi — R.P. Jean-Pierre SADE",

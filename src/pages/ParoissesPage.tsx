@@ -1,3 +1,4 @@
+import { directory, aliases, publishedTeam } from "@/data/annuaire2026";
 import { useEffect, useMemo, useState } from "react";
 import { Search, MapPin, Clock, Church, Phone, Mail, Globe, Facebook, MessageCircle, X, ChevronRight, User, Youtube, Instagram, Music2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -17,15 +18,17 @@ const roles: Record<string,string> = {
 };
 
 const ParoissesPage = () => {
-  const { paroisses, doyennes, loading, error } = useParoissesData();
+  const { paroisses: rows, doyennes, loading, error } = useParoissesData();
 
+  const paroisses = useMemo(() => directory(rows), [rows]);
   const [search, setSearch] = useState("");
   const [activeDoyenne, setActiveDoyenne] = useState<string | null>(null);
   const [kind, setKind] = useState("");
   const { slug } = useParams();
   const navigate = useNavigate();
-  const selected = paroisses.find(p => p.slug === slug);
-  const { clergy, loading: loadingTeam } = useParoisseDetail(selected?.id ?? null);
+  const selected = paroisses.find(p => p.slug === slug) ?? paroisses.find(p => slug && p.slug === aliases[slug]);
+  const { clergy: team, loading: loadingTeam } = useParoisseDetail(selected?.id ?? null);
+  const clergy = publishedTeam(selected?.slug ?? "",team);
   useEffect(() => {
     if (!selected) return;
     const escape = (e: KeyboardEvent) => {
@@ -221,7 +224,7 @@ const ParoissesPage = () => {
                       <div key={c.id} className="flex items-center gap-3 p-3 rounded-lg bg-card border border-border">
                         <div className="w-9 h-9 rounded-full bg-gold/10 flex items-center justify-center"><User className="w-4 h-4 text-gold-dark" /></div>
                         <div>
-                          <p className="text-xs text-muted-foreground">{c.fonction_canonique?.trim() || roles[c.role] || c.role}</p>
+                          <p className="text-xs text-muted-foreground">{c.fonction_canonique?.trim() || roles[c.role ?? ""] || c.role}</p>
                           <p className="text-sm font-serif font-semibold text-foreground">{c.full_name}</p>
                         </div>
                       </div>

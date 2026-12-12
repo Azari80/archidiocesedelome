@@ -1,3 +1,4 @@
+import { directeurCentreChrist } from "@/data/diocese";
 import SectionPage from "@/components/SectionPage";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { HeroBanner, SectionTitle } from "@/components/services/ServiceBlocks";
@@ -30,7 +31,7 @@ const groups: { title: string; items: Oeuvre[] }[] = [
     title: "Centres & Sanctuaires",
     items: [
       { title: "Centre Catéchétique « Parole et Vie »", lead: "R.P. Denis-Alain AHIADZIPE" },
-      { title: "Centre Christ Rédempteur", lead: "R.P. Richard FINI" },
+      { title: "Centre Christ Rédempteur", lead: directeurCentreChrist },
       { title: "Sanctuaire Notre-Dame des Sept Douleurs / Kovié", lead: "R.P. Joseph DZOKPE, Recteur" },
       { title: "Ermitage Saint Benoît", lead: "R.P. Antoine FADIKPE" },
       { title: "Maison Mgr Dosseh-Anyron", lead: "R.P. Gaston AMOUZOU, Modérateur" },
