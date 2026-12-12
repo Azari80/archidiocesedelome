@@ -1,4 +1,4 @@
-import { directory, publishedTeam } from "@/data/annuaire2026";
+import { publishedTeam } from "@/data/annuaire2026";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Search, X, FileText, Newspaper, ArrowRight, User, Church } from "lucide-react";
@@ -118,12 +118,12 @@ const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
     if (!open) return;
     let cancelled = false;
     supabase.from("paroisses")
-      .select("name,slug,doyennes(name),paroisse_clergy(full_name)")
+      .select("name,slug,doyennes(name),paroisse_clergy(full_name,role,fonction_canonique)")
       .eq("status", "published").order("name")
       .then(({ data }) => {
-        if (!cancelled) setParishes(directory(data ?? []).map(p => ({
+        if (!cancelled) setParishes((data ?? []).map(p => ({
           nom: p.name, doyenne: p.doyennes?.name ?? "",
-          team: publishedTeam(p.slug,p.paroisse_clergy).map(c => c.full_name).join(" · "),
+          team: publishedTeam(p.paroisse_clergy).map(c => c.full_name).join(" · "),
           href: "/paroisses/" + encodeURIComponent(p.slug),
         })));
       });

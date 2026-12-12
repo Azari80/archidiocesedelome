@@ -1,4 +1,4 @@
-import { directory, aliases, publishedTeam } from "@/data/annuaire2026";
+import { aliases, publishedTeam } from "@/data/annuaire2026";
 import { useEffect, useMemo, useState } from "react";
 import { Search, MapPin, Clock, Church, Phone, Mail, Globe, Facebook, MessageCircle, X, ChevronRight, User, Youtube, Instagram, Music2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -18,9 +18,8 @@ const roles: Record<string,string> = {
 };
 
 const ParoissesPage = () => {
-  const { paroisses: rows, doyennes, loading, error } = useParoissesData();
+  const { paroisses, doyennes, loading, error } = useParoissesData();
 
-  const paroisses = useMemo(() => directory(rows), [rows]);
   const [search, setSearch] = useState("");
   const [activeDoyenne, setActiveDoyenne] = useState<string | null>(null);
   const [kind, setKind] = useState("");
@@ -28,7 +27,7 @@ const ParoissesPage = () => {
   const navigate = useNavigate();
   const selected = paroisses.find(p => p.slug === slug) ?? paroisses.find(p => slug && p.slug === aliases[slug]);
   const { clergy: team, loading: loadingTeam } = useParoisseDetail(selected?.id ?? null);
-  const clergy = publishedTeam(selected?.slug ?? "",team);
+  const clergy = publishedTeam(team);
   useEffect(() => {
     if (!selected) return;
     const escape = (e: KeyboardEvent) => {
@@ -262,7 +261,7 @@ const ParoissesPage = () => {
 
               {/* Horaires des messes */}
               {!hasMassSchedule && <p className="text-sm">Horaires des messes à confirmer auprès de la communauté.</p>}
-              {hasMassSchedule && (
+              {(hasMassSchedule || selected.langues_messes) && (
                 <section>
                   <h3 className="font-serif text-base font-bold text-foreground mb-3">Horaires des messes</h3>
                   <div className="rounded-lg border border-border overflow-hidden">
