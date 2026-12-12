@@ -1,0 +1,28 @@
+{
+  "rewrites": [
+    {
+      "source": "/paroisses",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/paroisses/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/organisation/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/services/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/archidiocese/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/oeuvres-aumoneries-institutions",
+      "destination": "/index.html"
+    }
+  ]
+}
