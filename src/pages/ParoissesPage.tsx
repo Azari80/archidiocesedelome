@@ -53,7 +53,7 @@ const ParoissesPage = () => {
     if (kind) list = list.filter(p => p.type === kind);
     if (search.trim()) {
       const q = normalize(search);
-      list = list.filter((p) => normalize([p.name,p.doyenne_name,p.city,p.address,p.patron].join(" ")).includes(q));
+      list = list.filter((p) => normalize([p.name,p.doyenne_name,p.city,p.address,p.patron,p.slug].join(" ")).includes(q));
     }
     return list;
   }, [search, kind, activeDoyenne, paroisses]);
@@ -62,7 +62,7 @@ const ParoissesPage = () => {
   const mapsQuery = selected
     ? selected.google_maps_url
       ? null
-      : `${selected.name} ${selected.city ?? "Lomé"} Togo`
+      : `${selected.name} ${selected.city ?? ""} Togo`
     : null;
 
   return (
@@ -190,7 +190,7 @@ const ParoissesPage = () => {
         <div
           role="dialog" aria-label={selected.name}
           aria-modal="true"
-          className="fixed inset-0 z-[60] flex items-end md:items-center justify-center p-0 md:p-4 animate-fade-in"
+          className="fixed inset-0 z-[150] flex items-end md:items-center justify-center p-0 md:p-4 animate-fade-in"
         >
           <div className="absolute inset-0 bg-navy-dark/70 backdrop-blur-sm" onClick={() => navigate("/paroisses", { replace: true })} />
           <div className="relative bg-ivory w-full md:max-w-3xl max-h-[92vh] md:rounded-2xl overflow-hidden shadow-2xl flex flex-col">
@@ -231,14 +231,14 @@ const ParoissesPage = () => {
               </section>
 
               {/* Contacts */}
-              {(selected.address || selected.phone || selected.email) && (
+              {(selected.address || selected.city || selected.phone || selected.email) && (
                 <section>
                   <h3 className="font-serif text-base font-bold text-foreground mb-3">Contacts</h3>
                   <ul className="space-y-2 text-sm">
-                    {selected.address && (
+                    {(selected.address || selected.city) && (
                       <li className="flex items-start gap-2">
                         <MapPin className="w-4 h-4 text-gold-dark mt-0.5 flex-shrink-0" />
-                        <span>{selected.address}</span>
+                        <span>{[selected.address, selected.city].filter(Boolean).join(", ")}</span>
                       </li>
                     )}
                     {selected.phone && (
@@ -328,7 +328,7 @@ const ParoissesPage = () => {
               {/* Map */}
               {(selected.google_maps_url || mapsQuery) && (
                 <section>
-                  <h3 className="font-serif text-base font-bold text-foreground mb-3">Localisation</h3>
+                  <h3 className="font-serif text-base font-bold text-foreground mb-3">Localisation indicative</h3>
                   <div className="rounded-lg overflow-hidden border border-border aspect-video bg-card">
                     <iframe
                       title={`Carte — ${selected.name}`}
