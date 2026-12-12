@@ -36,6 +36,7 @@ export type ClergyRow = {
   paroisse_id: string;
   full_name: string;
   role: string;
+  fonction_canonique: string | null;
 };
 
 export type HoraireRow = {
@@ -79,6 +80,7 @@ const PAROISSE_SELECT = `
 `;
 
 export const useParoissesData = () => {
+  const [error, setError] = useState(false);
   const [doyennes, setDoyennes] = useState<{ id: string; name: string }[]>([]);
   const [paroisses, setParoisses] = useState<ParoisseRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -86,19 +88,20 @@ export const useParoissesData = () => {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const [{ data: doyenneData }, { data: paroisseData }] = await Promise.all([
+      const [{ data: doyenneData, error: de }, { data: paroisseData, error: pe }] = await Promise.all([
         supabase.from("doyennes").select("id, name, display_order").order("display_order"),
         supabase.from("paroisses").select(PAROISSE_SELECT).eq("status", "published").order("name"),
       ]);
 
       if (cancelled) return;
 
-      const doyenneList = (doyenneData ?? []).map((d: any) => ({ id: d.id, name: d.name }));
+      setError(Boolean(de || pe));
+      const doyenneList = (doyenneData ?? []).map((d) => ({ id: d.id, name: d.name }));
       const doyenneMap = new Map(doyenneList.map((d) => [d.id, d.name]));
 
       setDoyennes(doyenneList);
       setParoisses(
-        (paroisseData ?? []).map((p: any) => ({
+        (paroisseData ?? []).map((p) => ({
           ...p,
           doyenne_name: p.doyenne_id ? doyenneMap.get(p.doyenne_id) ?? "Sans doyenné" : "Sans doyenné",
         }))
@@ -110,16 +113,18 @@ export const useParoissesData = () => {
     };
   }, []);
 
-  return { doyennes, paroisses, loading };
+  return { doyennes, paroisses, loading, error };
 };
 
 export const useParoisseDetail = (paroisseId: string | null) => {
+  const [loadedId, setLoadedId] = useState<string | null>(null);
   const [clergy, setClergy] = useState<ClergyRow[]>([]);
   const [horaires, setHoraires] = useState<HoraireRow[]>([]);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (!paroisseId) {
+      setLoadedId(null);
       setClergy([]);
       setHoraires([]);
       return;
@@ -130,7 +135,7 @@ export const useParoisseDetail = (paroisseId: string | null) => {
       const [{ data: clergyData }, { data: horaireData }] = await Promise.all([
         supabase
           .from("paroisse_clergy")
-          .select("*")
+          .select("id,paroisse_id,full_name,role,fonction_canonique")
           .eq("paroisse_id", paroisseId)
           .order("display_order"),
         supabase
@@ -140,8 +145,9 @@ export const useParoisseDetail = (paroisseId: string | null) => {
           .order("display_order"),
       ]);
       if (cancelled) return;
-      setClergy((clergyData as any) ?? []);
-      setHoraires((horaireData as any) ?? []);
+      setLoadedId(paroisseId);
+      setClergy(clergyData ?? []);
+      setHoraires(horaireData ?? []);
       setLoading(false);
     })();
     return () => {
@@ -149,5 +155,5 @@ export const useParoisseDetail = (paroisseId: string | null) => {
     };
   }, [paroisseId]);
 
-  return { clergy, horaires, loading };
+  return { clergy: loadedId === paroisseId ? clergy : [], horaires, loading: loading || loadedId !== paroisseId };
 };

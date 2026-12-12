@@ -1,3 +1,5 @@
+import { formation, equipe, institution } from "@/data/responsabilites";
+import { directeurCentreChrist } from "@/data/diocese";
 import SectionPage from "@/components/SectionPage";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { HeroBanner, SectionTitle } from "@/components/services/ServiceBlocks";
@@ -10,7 +12,7 @@ const groups: { title: string; items: Oeuvre[] }[] = [
     title: "Directions diocésaines",
     items: [
       { title: "Direction Diocésaine de l'Enseignement Catholique", lead: "R.P. Ambroise Marie MENSAH" },
-      { title: "Direction Diocésaine des Œuvres", lead: "R.P. Robert KPOMADA" },
+      { title: "Direction Diocésaine des Œuvres", lead: equipe("Œuvres diocésaines") },
       { title: "Direction Diocésaine des Œuvres Pontificales Missionnaires (OPM)", lead: "R.P. Isidore SASSOU" },
       { title: "Direction Diocésaine de l'Enseignement Religieux", lead: "R.P. Martin APETOH" },
     ],
@@ -18,22 +20,19 @@ const groups: { title: string; items: Oeuvre[] }[] = [
   {
     title: "Séminaires & Formation",
     items: [
-      { title: "Université Catholique de l'Afrique de l'Ouest (UCAO-UUT)", lead: "R.P. Charles KUZO — Secrétaire Général" },
-      { title: "Grand Séminaire Interdiocésain Saint Jean-Paul II / Lomé", lead: "RR.PP. René TETEGAN-BENISSAN, Crépin KEGUE — R.P. Didier AKPLE, Économe" },
-      { title: "Séminaire Propédeutique Saint Paul / Notsé", lead: "R.P. Honoré TSROKPO, Recteur" },
-      { title: "Petit Séminaire Saint Pie X / Agoè-Nyivé", lead: "R.P. Germain Antoine SACHY, Recteur" },
+      ...formation,
       { title: "Institut de Pédagogie Religieuse Saint Paul", lead: "R.P. Jean Prosper AGBAGNON (SVD), Recteur" },
-      { title: "Collège Saint Joseph", lead: "R.P. Sébastien BOCCOVI, Recteur" },
     ],
   },
   {
     title: "Centres & Sanctuaires",
     items: [
+      { title: "CESAL", lead: equipe("CESAL") },
       { title: "Centre Catéchétique « Parole et Vie »", lead: "R.P. Denis-Alain AHIADZIPE" },
-      { title: "Centre Christ Rédempteur", lead: "R.P. Richard FINI" },
-      { title: "Sanctuaire Notre-Dame des Sept Douleurs / Kovié", lead: "R.P. Joseph DZOKPE, Recteur" },
+      { title: "Centre Christ Rédempteur", lead: directeurCentreChrist },
+      { title: "Sanctuaire Notre-Dame des Sept Douleurs / Kovié", lead: equipe("Sanctuaire Notre-Dame des Sept Douleurs · Kovié") },
       { title: "Ermitage Saint Benoît", lead: "R.P. Antoine FADIKPE" },
-      { title: "Maison Mgr Dosseh-Anyron", lead: "R.P. Gaston AMOUZOU, Modérateur" },
+      { title: "Maison Mgr Dosseh-Anyron", lead: "R.P. Gaston AMOUZOU, Modérateur · " + institution("Maison Mgr Dosseh").map(r=>r.name).join(", ") },
       { title: "Foyer sacerdotal", lead: "R.P. Séverin GAKPE" },
     ],
   },

@@ -1,7 +1,7 @@
+import { equipe, formation, hopitaux, institution, zones } from "./responsabilites";
+
 // Données structurées de l'organisation et des services de l'Archidiocèse de Lomé.
-// Source : Décret de nominations N°340/2026/IJKAG signé par
-// S. Exc. Mgr Isaac-Jogues Kodjo Agbemenya GAGLO,
-// Administrateur Apostolique de Lomé.
+// Fonctions actualisées à partir du décret 249a du 1er août 2026.
 
 export type Member = {
   name: string;
@@ -39,7 +39,7 @@ export const curieDiocesaine: Section[] = [
     description:
       "Le Vicaire épiscopal est chargé d'un domaine pastoral spécifique par délégation de l'Archevêque.",
     members: [
-      { name: "T.R.P. Donatien ATITSE", role: "Vicaire Épiscopal chargé de la Vie Consacrée" },
+      { name: "T.R.P. Grégoire AGBALEVON", role: "Vicaire Épiscopal chargé de la Vie Consacrée" },
     ],
   },
   {
@@ -128,6 +128,8 @@ export const officeLiturgie = {
   },
 };
 
+// Décret 249a, pages 2 et 3. Les mandats des conseils sont distincts.
+export const directeurCentreChrist = institution("Centre Christ Rédempteur")[0].name;
 export const cdae = {
   title: "Conseil Diocésain pour les Affaires Économiques (CDAE)",
   description:
@@ -137,18 +139,17 @@ export const cdae = {
     role: "Président — Archevêque de Lomé",
   },
   members: [
-    { name: "R.P. Richard FINI", role: "Économe diocésain" },
-    { name: "R.P. Gaston AMOUZOU", role: "Économe-Adjoint, Responsable de la maison « Mgr Dosseh »" },
-    { name: "R.P. Sylvestre TONOU", role: "Économe-Adjoint" },
+    { name: "R.P. Richard FINI", role: "Membre du conseil" },
+    { name: "R.P. Gaston AMOUZOU", role: "Membre du conseil" },
+    { name: "R.P. Sylvestre TONOU", role: "Membre du conseil" },
   ],
   economat: {
     title: "Équipe de l'Économat",
     description:
       "L'Économat assure la gestion comptable et financière de l'Archidiocèse, l'administration du patrimoine et le soutien aux paroisses.",
     members: [
-      { name: "R.P. Richard FINI", role: "Économe" },
-      { name: "R.P. Gaston AMOUZOU", role: "Économe-Adjoint" },
-      { name: "R.P. Sylvestre TONOU", role: "Économe-Adjoint" },
+      { name: "R.P. Isidore SASSOU", role: "Économe" },
+      { name: "R.P. Aurelio-Boris KOUDJONOU", role: "Économe adjoint" },
     ],
     contact: "Archevêché de Lomé — 561 rue Aniko Palako, B.P. 348, Lomé, Togo",
   },
@@ -173,12 +174,12 @@ export const servicesData = {
       { name: "M. Lucien MATTY", role: "Secrétariat de l'Archevêché" },
     ],
     secretariatParticulier: [
-      { name: "R.P. Jacques EBIZO", role: "Secrétaire Particulier de l'Archevêque" },
+      { name: "R.P. Victor SOUNI", role: "Secrétaire Particulier de l'Archevêque" },
     ],
     members: [
       { name: "Sœur Judith AGBODJAN, OSA", role: "Secrétariat de l'Archevêché" },
       { name: "M. Lucien MATTY", role: "Secrétariat de l'Archevêché" },
-      { name: "R.P. Jacques EBIZO", role: "Secrétaire Particulier de l'Archevêque" },
+      { name: "R.P. Victor SOUNI", role: "Secrétaire Particulier de l'Archevêque" },
     ],
   },
   communications: {
@@ -207,7 +208,8 @@ export const servicesData = {
       { name: "R.P. Gustave SANVEE", role: "Directeur de TV Spes — Responsable de l'équipe de réorganisation" },
       { name: "R.P. Placide TEFE", role: "Directeur du Bureau National de la Bible (BU.NA.B.)" },
       { name: "Rde Sr Gertrude du Sacré-Cœur JOHNSON (NDE)", role: "Présidente du Conseil Diocésain pour les Communications Sociales" },
-      { name: "R.P. Richard FINI", role: "Directeur du Centre Christ Rédempteur" },
+      ...institution("Communications sociales").filter(r => r.role === "Chargé de communications"),
+      { name: directeurCentreChrist, role: "Directeur du Centre Christ Rédempteur" },
     ],
   },
   droit: {
@@ -271,8 +273,8 @@ export const servicesData = {
         title: "Pastorale des jeunes",
         desc: "Animation, formation et accompagnement spirituel des jeunes de l'Archidiocèse.",
         members: [
-          { name: "R.P. Georges AMEDONOU", role: "Coordinateur diocésain de la Pastorale des Jeunes" },
-          { name: "R.P. Jacques-Philippe GAMISSO", role: "Coordinateur diocésain Adjoint" },
+          { name: "R.P. Jacques-Philippe GAMISSO", role: "Coordinateur diocésain de la Pastorale des Jeunes" },
+          { name: "R.P. Hermann HOUDJI", role: "Coordinateur diocésain Adjoint" },
         ],
       },
       {
@@ -291,12 +293,8 @@ export const servicesData = {
     description:
       "La pastorale de la santé accompagne les malades, les soignants et les structures sanitaires catholiques de l'Archidiocèse, à travers les aumôneries hospitalières.",
     members: [
-      { name: "R.P. Antoine KOUTO", role: "Secrétaire du Service Diocésain de la Pastorale de la Santé" },
-      { name: "M. Blaise DENAKPO", role: "Secrétaire du Service Diocésain de la Pastorale de la Santé" },
-      { name: "R.P. Blaise DENAKPO", role: "Aumônier du CHU Sylvanus Olympio de Tokoin" },
-      { name: "R.P. Antoine Marie KOUTO", role: "Aumônier du CHU Campus et Cliniques" },
-      { name: "R.P. Boniface OLYMPIO", role: "Aumônier Adjoint du CHU Campus et Cliniques" },
-      { name: "R.P. Alfred GAGLO", role: "Aumônier du CHR de Tsévié" },
+      { name: "R.P. Blaise DENAKPO", role: "Secrétaire du Service diocésain de la pastorale de la santé" },
+      ...hopitaux,
     ],
   },
   caritas: {
@@ -322,22 +320,22 @@ export const oeuvresData = [
     category: "Directions diocésaines",
     items: [
       "Direction Diocésaine de l'Enseignement Catholique — R.P. Ambroise Marie MENSAH",
-      "Direction Diocésaine des Œuvres — R.P. Robert KPOMADA",
+      "Direction Diocésaine des Œuvres — " + equipe("Œuvres diocésaines"),
       "Direction Diocésaine des Œuvres Pontificales Missionnaires (OPM) — R.P. Isidore SASSOU",
       "Direction Diocésaine de l'Enseignement Religieux — R.P. Martin APETOH",
       "Centre Catéchétique « Parole et Vie » — R.P. Denis-Alain AHIADZIPE",
-      "Bureau National de la Bible (BU.NA.B.) — Direction diocésaine",
+      "Bureau National de la Bible (BU.NA.B.) — R.P. Placide TEFE",
       "Télévision Catholique TV Spes — R.P. Gustave SANVEE",
-      "Centre Christ Rédempteur — Direction diocésaine",
+      "Centre Christ Rédempteur — " + directeurCentreChrist,
       "Foyer sacerdotal — R.P. Séverin GAKPE",
     ],
   },
   {
     category: "Œuvres et Centres",
     items: [
-      "Centre d'Éducation Spirituelle pour l'Apostolat Des Laïcs (CESAL) — R.P. Robert KPOMADA, Directeur",
-      "Maison Mgr Dosseh-Anyron — R.P. Gaston AMOUZOU, Modérateur (avec RR.PP. Sylvanus GOKA-ADOKANU, Germain AHIABOU, Alphonse GNININGAN)",
-      "Sanctuaire Notre Dame des Sept Douleurs / Kovié — R.P. Joseph DZOKPE, Recteur",
+      "Centre d'Éducation Spirituelle pour l'Apostolat Des Laïcs (CESAL) — " + equipe("CESAL"),
+      "Maison Mgr Dosseh-Anyron — R.P. Gaston AMOUZOU, Modérateur · " + institution("Maison Mgr Dosseh").map(r=>r.name).join(", "),
+      "Sanctuaire Notre-Dame des Sept Douleurs / Kovié — " + equipe("Sanctuaire Notre-Dame des Sept Douleurs · Kovié"),
       "Ermitage Saint Benoît — R.P. Antoine FADIKPE",
       "Œuvre de Solidarité Sacerdotale (OSS) — R.P. Robert KPOMADA, Responsable diocésain",
     ],
@@ -345,12 +343,7 @@ export const oeuvresData = [
   {
     category: "Séminaires & Formation",
     items: [
-      "Université Catholique de l'Afrique de l'Ouest (UCAO-UUT) — R.P. Charles KUZO, Secrétaire Général ; R.P. Jean KOMLA-EBRI, Aumônier",
-      "Institut Saint Jean-Paul II / Cotonou — R.P. Dominique Rosario AGBALENYO, Formateur",
-      "Grand Séminaire Interdiocésain Saint Jean-Paul II / Lomé — RR.PP. René TETEGAN-BENISSAN et Crépin KEGUE, Formateurs ; R.P. Didier AKPLE, Économe",
-      "Séminaire Propédeutique Saint Paul / Notsé — R.P. Honoré TSROKPO, Recteur ; R.P. Claude-David KOMAHE, Formateur",
-      "Petit Séminaire Saint Pie X / Agoè-Nyivé — R.P. Germain Antoine SACHY, Recteur",
-      "Collège Saint Joseph — R.P. Sébastien BOCCOVI, Recteur ; R.P. Pierre WOUIKPO, Censeur",
+      ...formation.map(item => item.title + " — " + item.lead),
       "Institut de Pédagogie Religieuse Saint Paul — R.P. Jean Prosper AGBAGNON (SVD), Recteur",
     ],
   },
@@ -359,18 +352,17 @@ export const oeuvresData = [
     items: [
       "Aumônerie de la Prison civile de Lomé (équipe sacerdotale de la Cathédrale)",
       "Aumônerie des Sœurs de Notre-Dame de l'Église (NDE) — R.P. Gaëtan GOUMEGOU ; Adjoint : R.P. Prosper LOKPO",
-      "Aumônerie du CHU Sylvanus Olympio de Tokoin — R.P. Blaise DENAKPO",
-      "Aumônerie du CHU Campus et Cliniques — R.P. Antoine Marie KOUTO ; Adjoint : R.P. Boniface OLYMPIO",
-      "Aumônerie du CHR de Tsévié — R.P. Alfred GAGLO",
+      ...hopitaux.map(h => h.role + " — " + h.name),
       "Aumônerie des Forces Armées Togolaises (FAT) — R.P. Magloire SOWAH",
       "Aumônerie de la Légion de Marie — R.P. Pierre AZIADOMEY",
+      "Communauté Mère du Divin Amour — " + equipe("Communauté Mère du Divin Amour"),
       "Aumônerie du Sport — R.P. Louis Jean-Paul BOLY",
       "Aumônerie du Mouvement Cursillos — R.P. Abel WAMPA",
       "Aumônerie diocésaine du Renouveau Charismatique — R.P. David GBLAGODO",
       "Aumônerie de Stella Maris (Apostolat de la Mer) — R.P. Gustave SANVEE",
       "Aumônerie des Scouts et Guides — R.P. Hyacinthe SEGBE",
       "Aumônerie des CV/AV (Cœurs Vaillants / Âmes Vaillantes) — R.P. Joseph NOUVE ; Adjoint : R.P. Arnaud LOTSI",
-      "Aumônerie de la J.E.C. (Jeunesse Étudiante Chrétienne) — R.P. Sylvestre Éloge AGBELEKPO-FIADZE ; Adjoint : R.P. Dieudonné SIABI",
+      "Aumônerie de la J.E.C. (Jeunesse Étudiante Chrétienne) — R.P. Sylvestre Éloge AGBELEKPO-FIADZE ; Adjoint : R.P. Hermann HOUDJI",
       "Aumônerie de l'Association Jésus Miséricordieux — R.P. Alphonse GNININGAN",
       "Aumônerie du Noble Ordre des Chevaliers et Dames de Marshall — R.P. Claude d'ALMEIDA",
       "Aumônerie diocésaine de Milicia Christi — R.P. Jean-Pierre SADE",
@@ -382,7 +374,9 @@ export const oeuvresData = [
     items: [
       "Conseil Diocésain pour l'Œcuménisme et le Dialogue Interreligieux — R.P. Rodrigue AMEGNIGNON, Secrétaire",
       "Service Diocésain de la Pastorale des Migrants et des Réfugiés — R.P. Gustave SANVEE, Secrétaire",
-      "Coordination des prêtres en mission à l'étranger — R.P. Clément Asser MENSAH (Afrique), R.P. Gilbert ADJASSOU (France, Corse, Guadeloupe), R.P. Cyprien AKLI (Italie), R.P. Emmanuel LOSSOU (Allemagne), R.P. Félicien HOUNDJAME (USA & Canada)",
+      "Coordination des prêtres en mission à l’étranger — " + zones.map(z => z.responsable + " (" + z.region + ")").join(", "),
+      "Conseil Justice et Paix — " + equipe("Conseil Justice et Paix"),
+      "Pénitencier diocésain — R.P. Rosario AGBALENYO",
       "Exorcisme diocésain — R.P. Grégoire AZIAMBLE-AMUZUVI",
     ],
   },

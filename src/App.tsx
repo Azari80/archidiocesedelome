@@ -10,6 +10,7 @@ import Index from "./pages/Index.tsx";
 const AnnouncePage = lazyWithRetry(() => import("./pages/AnnouncePage.tsx"));
 const ArchbishopPage = lazyWithRetry(() => import("./pages/ArchbishopPage.tsx"));
 const PrisePossessionCanoniquePage = lazyWithRetry(() => import("./pages/PrisePossessionCanoniquePage.tsx"));
+const AnnuairePage = lazyWithRetry(() => import("./pages/organisation/AnnuairePage"));
 const ParoissesPage = lazyWithRetry(() => import("./pages/ParoissesPage.tsx"));
 const ArticlePage = lazyWithRetry(() => import("./pages/ArticlePage.tsx"));
 const CentreMediaPage = lazyWithRetry(() => import("./pages/CentreMediaPage.tsx"));
@@ -138,6 +139,7 @@ const App = () => (
           <Route path="/archidiocese/services" element={<ServicesDiocesainsPage />} />
 
           {/* Organisation — sous-pages */}
+          <Route path="/organisation/annuaire" element={<AnnuairePage />} />
           <Route path="/organisation/curie" element={<CuriePage />} />
           <Route path="/organisation/conseil-presbyteral" element={<ConseilPresbyteralPage />} />
           <Route path="/organisation/office-liturgie" element={<OfficeLiturgiePage />} />

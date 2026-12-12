@@ -1,0 +1,1423 @@
+[
+  {
+    "name": "R.P. Jean KOMLA-EBRI",
+    "role": "Aumônier",
+    "place": "Université catholique de l’Afrique de l’Ouest (UCAO-UUT)",
+    "category": "Formation",
+    "page": 16
+  },
+  {
+    "name": "R.P. Dominique Rosario AGBALENYO",
+    "role": "Professeur stable ordinaire",
+    "place": "Institut pontifical Saint Jean-Paul II · Cotonou",
+    "category": "Formation",
+    "page": 16
+  },
+  {
+    "name": "R.P. René TETEGAN-BENISSAN",
+    "role": "Formateur",
+    "place": "Grand Séminaire interdiocésain Saint Jean-Paul II · Lomé",
+    "category": "Formation",
+    "page": 16
+  },
+  {
+    "name": "R.P. Crépin KEGUE",
+    "role": "Formateur",
+    "place": "Grand Séminaire interdiocésain Saint Jean-Paul II · Lomé",
+    "category": "Formation",
+    "page": 16
+  },
+  {
+    "name": "R.P. Didier AKPLE",
+    "role": "Économe",
+    "place": "Grand Séminaire interdiocésain Saint Jean-Paul II · Lomé",
+    "category": "Formation",
+    "page": 16
+  },
+  {
+    "name": "R.P. Joseph DOGBE",
+    "role": "Formateur",
+    "place": "Grand Séminaire interdiocésain Saint Jean-Paul II · Lomé",
+    "category": "Formation",
+    "page": 16
+  },
+  {
+    "name": "R.P. Honoré TSROKPO",
+    "role": "Recteur",
+    "place": "Séminaire propédeutique Saint Paul · Notsé",
+    "category": "Formation",
+    "page": 17
+  },
+  {
+    "name": "R.P. Claude-David KOMAHE",
+    "role": "Formateur",
+    "place": "Séminaire propédeutique Saint Paul · Notsé",
+    "category": "Formation",
+    "page": 17
+  },
+  {
+    "name": "R.P. Germain Antoine SACHY",
+    "role": "Recteur",
+    "place": "Petit Séminaire Saint Pie X · Agoè-Nyivé",
+    "category": "Formation",
+    "page": 17
+  },
+  {
+    "name": "R.P. Thomas NYADANOU",
+    "role": "Directeur spirituel",
+    "place": "Petit Séminaire Saint Pie X · Agoè-Nyivé",
+    "category": "Formation",
+    "page": 17
+  },
+  {
+    "name": "R.P. Arnaud LOTSI",
+    "role": "Économe",
+    "place": "Petit Séminaire Saint Pie X · Agoè-Nyivé",
+    "category": "Formation",
+    "page": 17
+  },
+  {
+    "name": "R.P. Paul ADJAMAGBO",
+    "role": "Préfet des études",
+    "place": "Petit Séminaire Saint Pie X · Agoè-Nyivé",
+    "category": "Formation",
+    "page": 17
+  },
+  {
+    "name": "R.P. Marc LOPEZ",
+    "role": "Préfet de discipline",
+    "place": "Petit Séminaire Saint Pie X · Agoè-Nyivé",
+    "category": "Formation",
+    "page": 17
+  },
+  {
+    "name": "R.P. Isaac René ADEVE",
+    "role": "Formateur",
+    "place": "Petit Séminaire Saint Pie X · Agoè-Nyivé",
+    "category": "Formation",
+    "page": 17
+  },
+  {
+    "name": "R.P. Arsène ADEY",
+    "role": "Formateur",
+    "place": "Petit Séminaire Saint Pie X · Agoè-Nyivé",
+    "category": "Formation",
+    "page": 17
+  },
+  {
+    "name": "R.P. Darius ADJANGBA",
+    "role": "Recteur",
+    "place": "Collège Saint Joseph",
+    "category": "Formation",
+    "page": 17
+  },
+  {
+    "name": "R.P. Honoré ATTISSO",
+    "role": "Censeur",
+    "place": "Collège Saint Joseph",
+    "category": "Formation",
+    "page": 17
+  },
+  {
+    "name": "R.P. Olivier Valère AJAVON",
+    "role": "Aumônier · Communauté de l’Emmanuel",
+    "place": "Collège Saint Joseph",
+    "category": "Formation",
+    "page": 17
+  },
+  {
+    "name": "R.P. Juste EDEH",
+    "role": "Études",
+    "place": "INFA de Tové · Togo",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. Honoré KOTOTCHI",
+    "role": "Psychologie du travail et des organisations",
+    "place": "Université de Lomé · Togo",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. François KPANDE-ADZARE",
+    "role": "Diplomatie",
+    "place": "ENA · Togo",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. Francis Apolinaire ZONYRAH",
+    "role": "Diplomatie",
+    "place": "ENA · Togo",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. Marcellino KUEGAH",
+    "role": "Administration du travail et des lois sociales",
+    "place": "ENA · Togo",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. Norbert KOLA",
+    "role": "Études d’infirmerie",
+    "place": "ENAM · Togo",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. Mathias AGLOMI",
+    "role": "Sciences politiques",
+    "place": "Université de Lomé · Togo",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. Esaïe Pacôme AVULETEY",
+    "role": "Développement urbain et résilience en Afrique",
+    "place": "Université de Lomé · Togo",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. Félix YEMONDA",
+    "role": "Médecine",
+    "place": "Université de Lomé · Togo",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. Emmanuel SIMONS de FANTI",
+    "role": "Psychologie clinique",
+    "place": "Université de Lomé · Togo",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. Georgio BENTHO",
+    "role": "Psychologie clinique",
+    "place": "Université de Lomé · Togo",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. Serge Fabrice HOUSSOUNOUKPE",
+    "role": "Psychologie",
+    "place": "Université de Lomé · Togo",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. Jean Bosco KETEHOULI",
+    "role": "Histoire",
+    "place": "Université de Lomé · Togo",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. Laurent AKPOTO",
+    "role": "Théologie biblique",
+    "place": "Évry · France",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. Jacques EBIZO",
+    "role": "Patristique",
+    "place": "Pamiers · France",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. Paul TAMEKLOE",
+    "role": "Art sacré",
+    "place": "Vannes · France",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. Jules GNININGAN",
+    "role": "Études et insertion pastorale",
+    "place": "Girona · Espagne",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. Olivier ADJAKPA",
+    "role": "Études",
+    "place": "Rome · Italie",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. Matthieu SEWOVI",
+    "role": "Études",
+    "place": "Lille · France",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. Raphaël TEGBE",
+    "role": "Études",
+    "place": "Espagne",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. Jean-Jacques AYEDJI",
+    "role": "Études",
+    "place": "Italie",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. Jonas BIAM",
+    "role": "Études",
+    "place": "Italie",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. Marcellin SINDJALIM",
+    "role": "Études",
+    "place": "Bordeaux · France",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. Pierre Claver ADODO",
+    "role": "Études",
+    "place": "Clermont · France",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. Julien BANIABA",
+    "role": "Études",
+    "place": "Thiès · Sénégal",
+    "category": "Études",
+    "page": 17
+  },
+  {
+    "name": "R.P. Alain KODJOAKOU",
+    "role": "Études",
+    "place": "Évry · France",
+    "category": "Études",
+    "page": 18
+  },
+  {
+    "name": "R.P. Georges AKLADJE",
+    "role": "Études et insertion pastorale",
+    "place": "Pamiers · France",
+    "category": "Études",
+    "page": 18
+  },
+  {
+    "name": "R.P. Christian AZAN",
+    "role": "Gestion et insertion pastorale",
+    "place": "Bordeaux · France",
+    "category": "Études",
+    "page": 18
+  },
+  {
+    "name": "R.P. Nestor YEDENA",
+    "role": "Études d’infirmerie",
+    "place": "Muhlhausen · Allemagne",
+    "category": "Études",
+    "page": 18
+  },
+  {
+    "name": "R.P. Josué AHOUAGA",
+    "role": "Études",
+    "place": "Vitoria · Espagne",
+    "category": "Études",
+    "page": 18
+  },
+  {
+    "name": "R.P. Denis AZATEKLU",
+    "role": "Études",
+    "place": "Évreux · France",
+    "category": "Études",
+    "page": 18
+  },
+  {
+    "name": "R.P. Joseph DOTTEH",
+    "role": "Études et insertion pastorale",
+    "place": "Poitiers · France",
+    "category": "Études",
+    "page": 18
+  },
+  {
+    "name": "R.P. Gervais Mariano AKAKPO",
+    "role": "Études et insertion pastorale",
+    "place": "Belfort · France",
+    "category": "Études",
+    "page": 18
+  },
+  {
+    "name": "R.P. Espoir KATO",
+    "role": "Études et insertion pastorale",
+    "place": "Metz · France",
+    "category": "Études",
+    "page": 18
+  },
+  {
+    "name": "R.P. Louange Daniel EGBEKU",
+    "role": "Études",
+    "place": "Académie pontificale de Rome · Italie",
+    "category": "Études",
+    "page": 18
+  },
+  {
+    "name": "R.P. Ghislain GUIDI",
+    "role": "Liturgie et mission pastorale",
+    "place": "Massa M.-P. · Italie",
+    "category": "Études",
+    "page": 18
+  },
+  {
+    "name": "R.P. Robert BOSSA",
+    "role": "Théologie",
+    "place": "Vitoria · Espagne",
+    "category": "Études",
+    "page": 18
+  },
+  {
+    "name": "R.P. Fabrice ABBEY",
+    "role": "Études",
+    "place": "Conservatoire de musique de Metz · France",
+    "category": "Études",
+    "page": 18
+  },
+  {
+    "name": "R.P. Emmanuel LOSSOU",
+    "role": "Théologie dogmatique",
+    "place": "Freiburg im Breisgau · Allemagne",
+    "category": "Études",
+    "page": 18
+  },
+  {
+    "name": "R.P. Damien DEWORNU",
+    "role": "Droit canonique",
+    "place": "Ottawa · Canada",
+    "category": "Études",
+    "page": 18
+  },
+  {
+    "name": "R.P. Francis AGBOKOU",
+    "role": "Théologie fondamentale et dogmatique",
+    "place": "Paris · France",
+    "category": "Études",
+    "page": 18
+  },
+  {
+    "name": "R.P. François AMEDJENOU",
+    "role": "Théologie",
+    "place": "Lyon · France",
+    "category": "Études",
+    "page": 18
+  },
+  {
+    "name": "R.P. Joseph LABA",
+    "role": "Philosophie",
+    "place": "Lyon · France",
+    "category": "Études",
+    "page": 18
+  },
+  {
+    "name": "R.P. Stanislas AMOUZOU-K.",
+    "role": "Droit canonique et insertion pastorale",
+    "place": "Massa M.-P. · Italie",
+    "category": "Études",
+    "page": 18
+  },
+  {
+    "name": "Abbé Achille AGBEZOUHLON",
+    "role": "Études",
+    "place": "Collège pontifical Urbanien de Rome · Italie",
+    "category": "Études",
+    "page": 18
+  },
+  {
+    "name": "R.P. Jérémie KAVEGE",
+    "role": "Mission pastorale",
+    "place": "Évry · France",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Julien NOMANYO",
+    "role": "Mission pastorale",
+    "place": "Évry · France",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Georges AMEDONOU",
+    "role": "Mission pastorale",
+    "place": "Pamiers · France",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Cyrille KOUASSI",
+    "role": "Mission pastorale",
+    "place": "Clermont-Ferrand · France",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Stanislas HAYIBO",
+    "role": "Mission pastorale",
+    "place": "Nantes · France",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Dieudonné SIABI",
+    "role": "Mission pastorale",
+    "place": "Belfort-Montbéliard · France",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Philippe MIFELGUINA",
+    "role": "Mission pastorale",
+    "place": "Nice · France",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Nicodème-Cyriaque FOLLY-KLAN",
+    "role": "Mission pastorale",
+    "place": "Ouayigouya · Burkina Faso",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Norbert SITI",
+    "role": "Mission pastorale",
+    "place": "Ajaccio · France",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Antoine KPOFO",
+    "role": "Mission pastorale",
+    "place": "Nice · France",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. André KOWOU",
+    "role": "Mission pastorale",
+    "place": "Saint-Brieuc et Tréguier · France",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Thomas YAWU",
+    "role": "Mission pastorale",
+    "place": "Évry-Corbeil-Essonnes · France",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Emmanuel DJIYEHOUE-KWADJOVI",
+    "role": "Mission pastorale",
+    "place": "St Anthony of Nungua, Accra · Ghana",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Elias HODOGBE",
+    "role": "Mission pastorale",
+    "place": "Saint-Brieuc et Tréguier · France",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Jean GODOGOU",
+    "role": "Mission pastorale",
+    "place": "Vannes · France",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. David ADJOYI",
+    "role": "Mission pastorale",
+    "place": "Bamako · Mali",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Maxime ANOUMOU",
+    "role": "Mission pastorale",
+    "place": "Bamako · Mali",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Hubert NUKOUNU",
+    "role": "Mission pastorale",
+    "place": "Vannes · France",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Vincent Alex VODJOGBE",
+    "role": "Mission pastorale",
+    "place": "États-Unis",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Clément Asser MENSAH",
+    "role": "Mission pastorale",
+    "place": "Nairobi · Kenya",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Élie KPANKOU",
+    "role": "Mission pastorale",
+    "place": "Ajaccio · Corse, France",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Fulbert AMEGANVI",
+    "role": "Mission pastorale",
+    "place": "Vannes · France",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Daniel Elpidio EKUE",
+    "role": "Mission pastorale",
+    "place": "Vannes · France",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Cyprien AKLI",
+    "role": "Mission pastorale",
+    "place": "Massa M.-P. · Italie",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Jean Yves FUMEY",
+    "role": "Mission pastorale",
+    "place": "Firenze · Italie",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. David SAMASSI",
+    "role": "Mission pastorale",
+    "place": "Meaux · France",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Samuel TOVE",
+    "role": "Mission pastorale",
+    "place": "Ajaccio · France",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Chrétien KPODZRO",
+    "role": "Mission pastorale",
+    "place": "Ajaccio · France",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Alex BENISSAN",
+    "role": "Mission pastorale",
+    "place": "Augsburg · Allemagne",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Olivier DJIDO",
+    "role": "Mission pastorale",
+    "place": "Ajaccio · Corse, France",
+    "category": "Missions à l’étranger",
+    "page": 18
+  },
+  {
+    "name": "R.P. Gilbert ADJASSOU",
+    "role": "Mission pastorale",
+    "place": "Vannes · France",
+    "category": "Missions à l’étranger",
+    "page": 19
+  },
+  {
+    "name": "R.P. Emmanuel AGBATTI",
+    "role": "Mission pastorale",
+    "place": "Vannes · France",
+    "category": "Missions à l’étranger",
+    "page": 19
+  },
+  {
+    "name": "R.P. Matthieu ALOKPA",
+    "role": "Mission pastorale",
+    "place": "Strasbourg · France",
+    "category": "Missions à l’étranger",
+    "page": 19
+  },
+  {
+    "name": "R.P. Cosmas EGBIGBLI",
+    "role": "Mission pastorale",
+    "place": "Metz · France",
+    "category": "Missions à l’étranger",
+    "page": 19
+  },
+  {
+    "name": "R.P. Antoine JOHNSON",
+    "role": "Mission pastorale",
+    "place": "Évry-Corbeil-Essonnes · France",
+    "category": "Missions à l’étranger",
+    "page": 19
+  },
+  {
+    "name": "R.P. Yves KOUMODZI",
+    "role": "Mission pastorale",
+    "place": "Saint-Denis · France",
+    "category": "Missions à l’étranger",
+    "page": 19
+  },
+  {
+    "name": "R.P. Cyprien KPODZO",
+    "role": "Mission pastorale",
+    "place": "France",
+    "category": "Missions à l’étranger",
+    "page": 19
+  },
+  {
+    "name": "R.P. Jean-Baptiste LABADEY",
+    "role": "Mission pastorale",
+    "place": "Vannes · France",
+    "category": "Missions à l’étranger",
+    "page": 19
+  },
+  {
+    "name": "R.P. Damien MOGLO",
+    "role": "Mission pastorale",
+    "place": "Strasbourg · France",
+    "category": "Missions à l’étranger",
+    "page": 19
+  },
+  {
+    "name": "R.P. Timothée TONYI",
+    "role": "Mission pastorale",
+    "place": "Saint-Claude · France",
+    "category": "Missions à l’étranger",
+    "page": 19
+  },
+  {
+    "name": "R.P. Robert TSAKADI",
+    "role": "Mission pastorale",
+    "place": "Auxerre et Sens · France",
+    "category": "Missions à l’étranger",
+    "page": 19
+  },
+  {
+    "name": "R.P. Christian AGBELEKPO",
+    "role": "Mission pastorale",
+    "place": "Vannes · France",
+    "category": "Missions à l’étranger",
+    "page": 19
+  },
+  {
+    "name": "R.P. Achille d’ALMEIDA",
+    "role": "Mission pastorale",
+    "place": "Montrouge · France",
+    "category": "Missions à l’étranger",
+    "page": 19
+  },
+  {
+    "name": "R.P. Joseph TSIVANYO",
+    "role": "Mission pastorale",
+    "place": "Vannes · France",
+    "category": "Missions à l’étranger",
+    "page": 19
+  },
+  {
+    "name": "R.P. Pierre Claver ANANU",
+    "role": "Mission pastorale",
+    "place": "Basse-Terre · Guadeloupe",
+    "category": "Missions à l’étranger",
+    "page": 19
+  },
+  {
+    "name": "R.P. Frédéric CAPO",
+    "role": "Mission pastorale",
+    "place": "Basse-Terre · Guadeloupe",
+    "category": "Missions à l’étranger",
+    "page": 19
+  },
+  {
+    "name": "R.P. Jean ATTILA",
+    "role": "Mission pastorale",
+    "place": "Rome · Italie",
+    "category": "Missions à l’étranger",
+    "page": 19
+  },
+  {
+    "name": "R.P. Félicien HOUNDJAME",
+    "role": "Mission pastorale",
+    "place": "Las Vegas · États-Unis",
+    "category": "Missions à l’étranger",
+    "page": 19
+  },
+  {
+    "name": "R.P. Jean Baptiste KPODZO",
+    "role": "Mission pastorale",
+    "place": "Montréal · Canada",
+    "category": "Missions à l’étranger",
+    "page": 19
+  },
+  {
+    "name": "R.P. Gabriel N’FONGBE",
+    "role": "Année sabbatique",
+    "place": "Archidiocèse de Lomé",
+    "category": "Autres situations",
+    "page": 19
+  },
+  {
+    "name": "R.P. Richard FINI",
+    "role": "Année sabbatique",
+    "place": "Archidiocèse de Lomé",
+    "category": "Autres situations",
+    "page": 19
+  },
+  {
+    "name": "Mgr Bertin AGBOBLY-ATAYI",
+    "role": "Admis à la retraite",
+    "place": "Archidiocèse de Lomé",
+    "category": "Autres situations",
+    "page": 19
+  },
+  {
+    "name": "Mgr Benoît PENOUKOU",
+    "role": "Admis à la retraite",
+    "place": "Archidiocèse de Lomé",
+    "category": "Autres situations",
+    "page": 19
+  },
+  {
+    "name": "R.P. François TOUVI",
+    "role": "Admis à la retraite",
+    "place": "Archidiocèse de Lomé",
+    "category": "Autres situations",
+    "page": 19
+  },
+  {
+    "name": "R.P. Cyrille KETE",
+    "role": "Admis à la retraite",
+    "place": "Archidiocèse de Lomé",
+    "category": "Autres situations",
+    "page": 19
+  },
+  {
+    "name": "R.P. Honoré SOWU",
+    "role": "Admis à la retraite",
+    "place": "Archidiocèse de Lomé",
+    "category": "Autres situations",
+    "page": 19
+  },
+  {
+    "name": "R.P. Gaston TODO-ALIPUI",
+    "role": "Admis à la retraite",
+    "place": "Archidiocèse de Lomé",
+    "category": "Autres situations",
+    "page": 19
+  },
+  {
+    "name": "R.P. Grégoire AZIAMBLE-AMUZUVI",
+    "role": "Admis à la retraite",
+    "place": "Archidiocèse de Lomé",
+    "category": "Autres situations",
+    "page": 19
+  },
+  {
+    "name": "R.P. Clément Asser MENSAH",
+    "role": "Coordination des prêtres en mission",
+    "place": "Afrique",
+    "category": "Coordination",
+    "page": 2
+  },
+  {
+    "name": "R.P. Gilbert ADJASSOU",
+    "role": "Coordination des prêtres en mission",
+    "place": "France, Corse et Guadeloupe",
+    "category": "Coordination",
+    "page": 2
+  },
+  {
+    "name": "R.P. Cyprien AKLI",
+    "role": "Coordination des prêtres en mission",
+    "place": "Italie",
+    "category": "Coordination",
+    "page": 2
+  },
+  {
+    "name": "R.P. Emmanuel LOSSOU",
+    "role": "Coordination des prêtres en mission",
+    "place": "Allemagne",
+    "category": "Coordination",
+    "page": 2
+  },
+  {
+    "name": "R.P. Félicien HOUNDJAME",
+    "role": "Coordination des prêtres en mission",
+    "place": "États-Unis et Canada",
+    "category": "Coordination",
+    "page": 2
+  },
+  {
+    "name": "R.P. Isidore SASSOU",
+    "role": "Économe",
+    "place": "Économat",
+    "category": "Services",
+    "page": 2
+  },
+  {
+    "name": "R.P. Aurelio-Boris KOUDJONOU",
+    "role": "Économe adjoint",
+    "place": "Économat",
+    "category": "Services",
+    "page": 2
+  },
+  {
+    "name": "R.P. Victor SOUNI",
+    "role": "Secrétaire particulier",
+    "place": "Secrétariat de l’Archevêché",
+    "category": "Services",
+    "page": 2
+  },
+  {
+    "name": "R.P. Robert KPOMADA",
+    "role": "Directeur",
+    "place": "CESAL",
+    "category": "Services",
+    "page": 2
+  },
+  {
+    "name": "R.P. Hyacinthe SEGBE",
+    "role": "Directeur adjoint",
+    "place": "CESAL",
+    "category": "Services",
+    "page": 2
+  },
+  {
+    "name": "R.P. Jean-Claude AFANOU",
+    "role": "Résident",
+    "place": "CESAL",
+    "category": "Services",
+    "page": 2
+  },
+  {
+    "name": "R.P. Sylvanus GOKA-ADOKANU",
+    "role": "Prêtre",
+    "place": "Maison Mgr Dosseh",
+    "category": "Services",
+    "page": 2
+  },
+  {
+    "name": "R.P. Germain AHIABOU",
+    "role": "Prêtre",
+    "place": "Maison Mgr Dosseh",
+    "category": "Services",
+    "page": 2
+  },
+  {
+    "name": "R.P. Alphonse GNININGAN",
+    "role": "Prêtre",
+    "place": "Maison Mgr Dosseh",
+    "category": "Services",
+    "page": 2
+  },
+  {
+    "name": "R.P. Thomas HENYO",
+    "role": "Prêtre",
+    "place": "Maison Mgr Dosseh",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Gilbert VONDOAME",
+    "role": "Prêtre",
+    "place": "Maison Mgr Dosseh",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. David ABIOLA",
+    "role": "Secrétaire à temps partiel",
+    "place": "Tribunal ecclésiastique interdiocésain de Lomé",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Séverin GAKPE",
+    "role": "Vicaire judiciaire et coordinateur",
+    "place": "Tribunal ecclésiastique diocésain",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Charles KUZO",
+    "role": "Assesseur",
+    "place": "Tribunal ecclésiastique diocésain",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "Rde Sœur Jacqueline-Michel ETOU",
+    "role": "Assesseur",
+    "place": "Tribunal ecclésiastique diocésain",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Boniface SEGBEDJI",
+    "role": "Responsable",
+    "place": "Santé des prêtres",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Robert KPOMADA",
+    "role": "Membre",
+    "place": "Santé des prêtres",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Melchisédech KOUMAZAN",
+    "role": "Membre",
+    "place": "Santé des prêtres",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Joseph DZOKPEY",
+    "role": "Recteur",
+    "place": "Sanctuaire Notre-Dame des Sept Douleurs · Kovié",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Ambroise Marie MENSAH",
+    "role": "Directeur diocésain",
+    "place": "Enseignement catholique",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Robert KPOMADA",
+    "role": "Directeur diocésain",
+    "place": "Œuvres diocésaines",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Hyacinthe SEGBE",
+    "role": "Adjoint du directeur diocésain",
+    "place": "Œuvres diocésaines",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Isidore SASSOU",
+    "role": "Directeur",
+    "place": "Centre Christ Rédempteur",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Isidore SASSOU",
+    "role": "Directeur diocésain",
+    "place": "Œuvres pontificales missionnaires",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Denis-Alain AHIADZIPE",
+    "role": "Directeur",
+    "place": "Centre catéchétique Parole et Vie",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Jean Prosper AGBAGNON (SVD)",
+    "role": "Recteur",
+    "place": "IPR Saint Paul",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Pierre-Claver CHABI (SVD)",
+    "role": "Directeur pédagogique",
+    "place": "IPR Saint Paul",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Lambert TCHASSANTE (SVD)",
+    "role": "Directeur académique",
+    "place": "IPR Saint Paul",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Martin APETOH",
+    "role": "Directeur diocésain",
+    "place": "Enseignement religieux",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Placide TEFE",
+    "role": "Directeur",
+    "place": "Bureau national de la Bible",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Gustave SANVEE",
+    "role": "Directeur et responsable de l’équipe de réorganisation",
+    "place": "TV Spes",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Séverin GAKPE",
+    "role": "Directeur",
+    "place": "Foyer sacerdotal",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Georges GBAFA",
+    "role": "Responsable",
+    "place": "Pastorale des vocations",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. André LOGOSSOU",
+    "role": "Adjoint",
+    "place": "Pastorale des vocations",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Darius ADJANGBA",
+    "role": "Membre",
+    "place": "Pastorale des vocations",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Emmanuel LAMADOKOU",
+    "role": "Secrétaire",
+    "place": "Conseil diocésain de la famille",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Thomas HENYO",
+    "role": "Secrétaire du Conseil diocésain du développement humain intégral",
+    "place": "OCDI-Caritas",
+    "category": "Services",
+    "page": 3
+  },
+  {
+    "name": "R.P. Alphonse GNININGAN",
+    "role": "Secrétaire adjoint",
+    "place": "OCDI-Caritas",
+    "category": "Services",
+    "page": 4
+  },
+  {
+    "name": "R.P. Blaise DENAKPO",
+    "role": "Secrétaire du service diocésain",
+    "place": "Pastorale de la santé",
+    "category": "Services",
+    "page": 4
+  },
+  {
+    "name": "R.P. Gustave SANVEE",
+    "role": "Secrétaire du service diocésain",
+    "place": "Pastorale des migrants et des réfugiés",
+    "category": "Services",
+    "page": 4
+  },
+  {
+    "name": "R.P. Rodrigue AMEGNIGNON",
+    "role": "Secrétaire du conseil diocésain",
+    "place": "Œcuménisme et dialogue interreligieux",
+    "category": "Services",
+    "page": 4
+  },
+  {
+    "name": "R.P. René TETEGAN",
+    "role": "Secrétaire du conseil diocésain",
+    "place": "Liturgie et sacrements",
+    "category": "Services",
+    "page": 4
+  },
+  {
+    "name": "R.P. Georges GBAFA",
+    "role": "Secrétaire du conseil diocésain",
+    "place": "Séminaires",
+    "category": "Services",
+    "page": 4
+  },
+  {
+    "name": "R.P. Denis-Alain AHIADZIPE",
+    "role": "Secrétaire du conseil diocésain",
+    "place": "Promotion de la nouvelle évangélisation et catéchèse",
+    "category": "Services",
+    "page": 4
+  },
+  {
+    "name": "R.P. Grégoire AZIAMBLE-AMUZUVI",
+    "role": "Exorciste diocésain",
+    "place": "Archidiocèse de Lomé",
+    "category": "Services",
+    "page": 4
+  },
+  {
+    "name": "Rde Sr Gertrude du Sacré-Cœur JOHNSON (NDE)",
+    "role": "Présidente du conseil diocésain",
+    "place": "Communications sociales",
+    "category": "Services",
+    "page": 4
+  },
+  {
+    "name": "R.P. Jean-Claude DOH",
+    "role": "Chargé de communications",
+    "place": "Communications sociales",
+    "category": "Services",
+    "page": 4
+  },
+  {
+    "name": "R.P. Paul AMAGLO",
+    "role": "Secrétaire diocésain",
+    "place": "Conseil Justice et Paix",
+    "category": "Services",
+    "page": 4
+  },
+  {
+    "name": "R.P. Robert KPOMADA",
+    "role": "Responsable",
+    "place": "Fraternité du clergé diocésain et Œuvre de solidarité sacerdotale",
+    "category": "Services",
+    "page": 4
+  },
+  {
+    "name": "R.P. Jacques-Philippe GAMISSO",
+    "role": "Coordinateur diocésain",
+    "place": "Pastorale des jeunes",
+    "category": "Services",
+    "page": 4
+  },
+  {
+    "name": "R.P. Hermann HOUDJI",
+    "role": "Coordinateur diocésain adjoint",
+    "place": "Pastorale des jeunes",
+    "category": "Services",
+    "page": 4
+  },
+  {
+    "name": "R.P. Rosario AGBALENYO",
+    "role": "Pénitencier diocésain",
+    "place": "Archidiocèse de Lomé",
+    "category": "Services",
+    "page": 4
+  },
+  {
+    "name": "R.P. Antoine FADIKPE",
+    "role": "Prêtre",
+    "place": "Ermitage Saint Benoît",
+    "category": "Services",
+    "page": 4
+  },
+  {
+    "name": "R.P. Gaëtan GOUMEGOU",
+    "role": "Aumônier",
+    "place": "Institut des Sœurs de Notre-Dame de l’Église",
+    "category": "Aumôneries",
+    "page": 4
+  },
+  {
+    "name": "R.P. Prosper LOKPO",
+    "role": "Aumônier adjoint",
+    "place": "Institut des Sœurs de Notre-Dame de l’Église",
+    "category": "Aumôneries",
+    "page": 4
+  },
+  {
+    "name": "R.P. Blaise DENAKPO",
+    "role": "Aumônier",
+    "place": "CHU Sylvanus Olympio · Tokoin",
+    "category": "Aumôneries",
+    "page": 4
+  },
+  {
+    "name": "R.P. Raoul AMEGAN-AHO",
+    "role": "Aumônier",
+    "place": "CHU Campus, CHR Lomé Commune et autres cliniques",
+    "category": "Aumôneries",
+    "page": 4
+  },
+  {
+    "name": "R.P. Boniface OLYMPIO",
+    "role": "Aumônier adjoint",
+    "place": "CHU Campus, CHR Lomé Commune et cliniques",
+    "category": "Aumôneries",
+    "page": 4
+  },
+  {
+    "name": "R.P. Alfred GAGLO",
+    "role": "Aumônier",
+    "place": "CHR de Tsévié",
+    "category": "Aumôneries",
+    "page": 4
+  },
+  {
+    "name": "R.P. Magloire SOWAH",
+    "role": "Aumônier",
+    "place": "Forces armées togolaises",
+    "category": "Aumôneries",
+    "page": 4
+  },
+  {
+    "name": "R.P. Pierre AZIADOMEY",
+    "role": "Aumônier",
+    "place": "Légion de Marie",
+    "category": "Aumôneries",
+    "page": 4
+  },
+  {
+    "name": "R.P. Jacques-Philippe GAMISSO",
+    "role": "Aumônier",
+    "place": "Communauté Mère du Divin Amour",
+    "category": "Aumôneries",
+    "page": 4
+  },
+  {
+    "name": "R.P. Narcisse WOGNON",
+    "role": "Aumônier",
+    "place": "Ordre de Saint Jean International · Commanderie suprême subordonnée du Togo",
+    "category": "Aumôneries",
+    "page": 4
+  },
+  {
+    "name": "R.P. Alphonse MENSAH-DAKU",
+    "role": "Aumônier",
+    "place": "Ordre de Saint Jean International · Grande Commanderie Lomé-Est",
+    "category": "Aumôneries",
+    "page": 4
+  },
+  {
+    "name": "R.P. François DOGA",
+    "role": "Aumônier",
+    "place": "Ordre de Saint Jean International · Grande Commanderie Lomé-Ouest",
+    "category": "Aumôneries",
+    "page": 4
+  },
+  {
+    "name": "R.P. Claude d’ALMEIDA",
+    "role": "Aumônier",
+    "place": "Noble Ordre des Chevaliers et Dames de Marshall",
+    "category": "Aumôneries",
+    "page": 4
+  },
+  {
+    "name": "R.P. Jean-Pierre SADE",
+    "role": "Aumônier diocésain",
+    "place": "Milicia Christi",
+    "category": "Aumôneries",
+    "page": 4
+  },
+  {
+    "name": "R.P. Gustave SANVEE",
+    "role": "Aumônier chargé de l’apostolat de la mer",
+    "place": "Stella Maris (PAL)",
+    "category": "Aumôneries",
+    "page": 4
+  },
+  {
+    "name": "R.P. Hyacinthe SEGBE",
+    "role": "Aumônier",
+    "place": "Scouts et Guides",
+    "category": "Aumôneries",
+    "page": 4
+  },
+  {
+    "name": "R.P. Joseph NOUVE",
+    "role": "Aumônier",
+    "place": "CV/AV · Cœurs Vaillants et Âmes Vaillantes",
+    "category": "Aumôneries",
+    "page": 4
+  },
+  {
+    "name": "R.P. Arnaud LOTSI",
+    "role": "Aumônier adjoint",
+    "place": "CV/AV · Cœurs Vaillants et Âmes Vaillantes",
+    "category": "Aumôneries",
+    "page": 4
+  },
+  {
+    "name": "R.P. Sylvestre Éloge AGBELEKPO-FIADZE",
+    "role": "Aumônier",
+    "place": "JEC · Jeunesse étudiante chrétienne",
+    "category": "Aumôneries",
+    "page": 4
+  },
+  {
+    "name": "R.P. Hermann HOUDJI",
+    "role": "Aumônier adjoint",
+    "place": "JEC · Jeunesse étudiante chrétienne",
+    "category": "Aumôneries",
+    "page": 4
+  },
+  {
+    "name": "R.P. Louis Jean-Paul BOLY",
+    "role": "Aumônier",
+    "place": "Sport",
+    "category": "Aumôneries",
+    "page": 4
+  },
+  {
+    "name": "R.P. Abel WAMPA",
+    "role": "Aumônier",
+    "place": "Mouvement Cursillos",
+    "category": "Aumôneries",
+    "page": 4
+  },
+  {
+    "name": "R.P. David GBLAGODO",
+    "role": "Aumônier diocésain",
+    "place": "Renouveau charismatique",
+    "category": "Aumôneries",
+    "page": 4
+  },
+  {
+    "name": "R.P. Alphonse GNININGAN",
+    "role": "Aumônier",
+    "place": "Association Jésus Miséricordieux",
+    "category": "Aumôneries",
+    "page": 4
+  }
+]
