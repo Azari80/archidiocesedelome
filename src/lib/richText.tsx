@@ -11,6 +11,16 @@ const ytId = (url: string) => {
   return m ? m[1] : null;
 };
 
+function allowedUrl(raw: string, image = false) {
+  try {
+    const url = new URL(raw, "https://archidiocesedelome.tg/");
+    return url.protocol === "https:" || url.protocol === "http:" ||
+      (!image && ["mailto:", "tel:"].includes(url.protocol));
+  } catch {
+    return false;
+  }
+}
+
 const inline = (text: string, keyPrefix: string): React.ReactNode[] => {
   const nodes: React.ReactNode[] = [];
   // Tokenize: links [t](u), bold **, italic _ or *, underline ++
@@ -24,7 +34,7 @@ const inline = (text: string, keyPrefix: string): React.ReactNode[] => {
     const key = `${keyPrefix}-${i++}`;
     if (tok.startsWith("[")) {
       const lm = tok.match(/\[([^\]]+)\]\(([^)]+)\)/)!;
-      nodes.push(<a key={key} href={lm[2]} target="_blank" rel="noopener noreferrer" className="text-gold-dark underline hover:text-gold">{lm[1]}</a>);
+      nodes.push(allowedUrl(lm[2]) ? <a key={key} href={lm[2]} target="_blank" rel="noopener noreferrer" className="text-gold-dark underline hover:text-gold">{lm[1]}</a> : lm[1]);
     } else if (tok.startsWith("**")) {
       nodes.push(<strong key={key}>{tok.slice(2, -2)}</strong>);
     } else if (tok.startsWith("++")) {
@@ -76,7 +86,7 @@ export const renderRichText = (content: string): React.ReactNode => {
     if (line.startsWith("> ")) { flushPara(); flushList(); blocks.push(<blockquote key={`q-${k++}`} className="border-l-4 border-gold pl-5 my-6 italic font-serif text-lg md:text-xl text-foreground/80">{inline(line.slice(2), `q${k}`)}</blockquote>); continue; }
     if (/^[-*] /.test(line)) { flushPara(); list.push(line.slice(2)); continue; }
     const img = line.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
-    if (img) { flushPara(); flushList(); blocks.push(<img key={`img-${k++}`} src={img[2]} alt={img[1]} loading="lazy" decoding="async" className="w-full rounded-xl border border-border my-6" />); continue; }
+    if (img) { flushPara(); flushList(); blocks.push(allowedUrl(img[2], true) ? <img key={`img-${k++}`} src={img[2]} alt={img[1]} loading="lazy" decoding="async" className="w-full rounded-xl border border-border my-6" /> : img[1]); continue; }
     const yt = line.match(/^@youtube\((.+)\)$/);
     if (yt) {
       flushPara(); flushList();

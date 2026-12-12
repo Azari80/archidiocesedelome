@@ -7,9 +7,6 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-const slugify = (s: string) =>
-  s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-
 type P = { id: string; nom: string; cure: string; vicaires?: string[]; patron?: string; adresse?: string; type?: string };
 type D = { id: string; nom: string; doyen?: string; description?: string; paroisses: P[] };
 
@@ -175,58 +172,28 @@ const DOYENNES: D[] = [
 ];
 
 Deno.serve(async (req) => {
+  const reply = (status: number, error: string) =>
+    Response.json({ error }, { status, headers: corsHeaders });
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  if (req.method !== "POST") return reply(405, "Méthode non autorisée");
+  const authorization = req.headers.get("Authorization") ?? "";
+  if (!/^Bearer [^ ]+$/i.test(authorization)) return reply(401, "Connexion requise");
   try {
-    const supabase = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-    );
-
-    let dCount = 0, pCount = 0, cCount = 0;
-
-    for (let i = 0; i < DOYENNES.length; i++) {
-      const d = DOYENNES[i];
-      const { data: dRow, error: dErr } = await supabase
-        .from("doyennes")
-        .upsert({ slug: d.id, name: d.nom, description: d.description ?? null, display_order: i + 1 }, { onConflict: "slug" })
-        .select("id")
-        .single();
-      if (dErr) throw dErr;
-      dCount++;
-
-      for (const p of d.paroisses) {
-        const { data: pRow, error: pErr } = await supabase
-          .from("paroisses")
-          .upsert({
-            slug: p.id, name: p.nom, type: p.type ?? "paroisse",
-            doyenne_id: dRow.id, patron: p.patron ?? null, address: p.adresse ?? null,
-            status: "published",
-          }, { onConflict: "slug" })
-          .select("id")
-          .single();
-        if (pErr) throw pErr;
-        pCount++;
-
-        // Reset clergy
-        await supabase.from("paroisse_clergy").delete().eq("paroisse_id", pRow.id);
-        const clergy = [
-          { paroisse_id: pRow.id, full_name: p.cure, role: "cure", display_order: 0 },
-          ...(p.vicaires ?? []).map((v, idx) => ({ paroisse_id: pRow.id, full_name: v, role: "vicaire", display_order: idx + 1 })),
-        ];
-        const { error: cErr } = await supabase.from("paroisse_clergy").insert(clergy);
-        if (cErr) throw cErr;
-        cCount += clergy.length;
-      }
-    }
-
-    return new Response(JSON.stringify({ ok: true, doyennes: dCount, paroisses: pCount, clergy: cCount }), {
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, {
+      global: { headers: { Authorization: authorization } },
+      auth: { persistSession: false, autoRefreshToken: false },
     });
-  } catch (e) {
-    console.error(e);
-    return new Response(JSON.stringify({ error: String(e?.message ?? e) }), {
-      status: 500,
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-    });
+    const { data: { user }, error: authError } = await db.auth.getUser(authorization.slice(7));
+    if (authError || !user) return reply(401, "Session invalide");
+    const { data: admin, error: roleError } = await db.from("user_roles")
+      .select("role").eq("user_id",user.id).eq("role","admin").maybeSingle();
+    if (roleError || !admin) return reply(403, "Accès refusé");
+    const { data, error } = await db.rpc("initialiser_paroisses_2025", { lot: DOYENNES });
+    if (error?.code === "42501") return reply(403, "Accès refusé");
+    if (error?.code === "P0001" || error?.code === "55P03") return reply(409, "Initialisation indisponible");
+    if (error) return reply(500, "Échec de l’initialisation");
+    return Response.json(data, { headers: corsHeaders });
+  } catch {
+    return reply(500, "Service indisponible");
   }
 });

@@ -22,28 +22,39 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [roles, setRoles] = useState<AppRole[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const loadRoles = async (uid: string) => {
-    const { data } = await supabase.from("user_roles").select("role").eq("user_id", uid);
-    setRoles((data?.map((r) => r.role as AppRole)) ?? []);
-  };
-
   useEffect(() => {
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => {
-      setSession(s);
-      setUser(s?.user ?? null);
-      if (s?.user) {
-        setTimeout(() => loadRoles(s.user.id), 0);
-      } else {
+    let version = 0;
+    let currentId: string | undefined;
+    let timer: ReturnType<typeof setTimeout>;
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, next) => {
+      const request = ++version;
+      clearTimeout(timer);
+      const id = next?.user?.id;
+      setSession(next);
+      setUser(next?.user ?? null);
+      if (!id || currentId !== id) {
         setRoles([]);
+        setLoading(Boolean(id));
       }
+      currentId = id;
+      if (!id) return;
+      // Éviter les appels imbriqués dans le verrou d’authentification.
+      timer = setTimeout(async () => {
+        try {
+          const { data, error } = await supabase.from("user_roles").select("role").eq("user_id", id);
+          if (request === version) setRoles(error ? [] : (data ?? []).map(row => row.role));
+        } catch {
+          if (request === version) setRoles([]);
+        } finally {
+          if (request === version) setLoading(false);
+        }
+      }, 0);
     });
-    supabase.auth.getSession().then(({ data: { session: s } }) => {
-      setSession(s);
-      setUser(s?.user ?? null);
-      if (s?.user) loadRoles(s.user.id);
-      setLoading(false);
-    });
-    return () => sub.subscription.unsubscribe();
+    return () => {
+      version++;
+      clearTimeout(timer);
+      sub.subscription.unsubscribe();
+    };
   }, []);
 
   const signOut = async () => {

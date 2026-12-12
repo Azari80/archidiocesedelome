@@ -1,3 +1,4 @@
+import { useAuth } from "@/hooks/useAuth";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { AdminSection } from "./AdminSection";
@@ -18,6 +19,7 @@ type Par = {
 };
 
 export const ParoissesAdmin = () => {
+  const { isAdmin } = useAuth();
   const { toast } = useToast();
   const [doyennes, setDoyennes] = useState<Doy[]>([]);
   const [items, setItems] = useState<Par[]>([]);
@@ -26,6 +28,7 @@ export const ParoissesAdmin = () => {
   const [doyFilter, setDoyFilter] = useState<string>("all");
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Par | null>(null);
+  const [loaded, setLoaded] = useState(false);
   const [seeding, setSeeding] = useState(false);
 
   const [form, setForm] = useState({
@@ -39,12 +42,15 @@ export const ParoissesAdmin = () => {
       supabase.from("doyennes").select("*").order("display_order"),
       supabase.from("paroisses").select("*").order("name"),
     ]);
+    setLoaded(d !== null && p !== null);
     setDoyennes(d ?? []); setItems(p ?? []); setLoading(false);
   };
   useEffect(() => { load(); }, []);
 
+  const canSeed = isAdmin && loaded && !loading && items.length === 0 && doyennes.length === 0;
   const seed = async () => {
-    if (!confirm("Importer les 134 paroisses et 13 doyennés depuis le décret ? Les doublons seront ignorés.")) return;
+    if (!canSeed || seeding) return;
+    if (!confirm("Initialiser cet annuaire vide avec les données historiques de 2025 ?")) return;
     setSeeding(true);
     const { data, error } = await supabase.functions.invoke("seed-paroisses");
     setSeeding(false);
@@ -84,9 +90,9 @@ export const ParoissesAdmin = () => {
       title="Paroisses" description={`${items.length} paroisses · ${doyennes.length} doyennés`} loading={loading}
       action={
         <div className="flex gap-2">
-          <Button size="sm" variant="outline" onClick={seed} disabled={seeding}>
-            <Database className="w-4 h-4 mr-1" /> {seeding ? "Import..." : "Importer décret"}
-          </Button>
+          {canSeed && <Button size="sm" variant="outline" onClick={seed} disabled={seeding}>
+            <Database className="w-4 h-4 mr-1" /> {seeding ? "Import..." : "Initialiser (2025)"}
+          </Button>}
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
               <DialogHeader><DialogTitle>Modifier paroisse</DialogTitle></DialogHeader>
@@ -137,7 +143,7 @@ export const ParoissesAdmin = () => {
 
       {filtered.length === 0 ? (
         <p className="text-sm text-muted-foreground text-center py-6">
-          {items.length === 0 ? "Cliquez sur « Importer décret » pour seeder les paroisses." : "Aucune paroisse trouvée."}
+          {canSeed ? "L’annuaire est vide." : "Aucune paroisse trouvée."}
         </p>
       ) : (
         <div className="divide-y divide-border max-h-[600px] overflow-y-auto">
