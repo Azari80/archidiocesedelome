@@ -10,12 +10,12 @@ import {
   servicesData,
   oeuvresData,
 } from "@/data/diocese";
-import { doyennes } from "@/data/paroisses";
+
 import { useConseilPresbyteral } from '@/hooks/useConseilPresbyteral';
 
 type StaticEntry = { label: string; href: string; section: string };
 type PersonEntry = { name: string; role: string; href: string; section: string };
-type ParoisseEntry = { nom: string; cure: string; doyenne: string; href: string };
+type ParoisseEntry = { nom: string; team: string; doyenne: string; href: string };
 
 const STATIC_PAGES: StaticEntry[] = [
   { label: "Accueil", href: "/", section: "Site" },
@@ -84,13 +84,13 @@ const PEOPLE: PersonEntry[] = (() => {
     sante: "/services/sante",
     caritas: "/services/ocdi",
   };
-  Object.entries(servicesData).forEach(([key, svc]: [string, any]) => {
+  Object.entries(servicesData).forEach(([key, svc]: [string, { title: string; members?: {name: string; role: string}[]; sections?: {title: string; members?: {name: string; role: string}[]}[] }]) => {
     const href = svcMap[key] ?? "/archidiocese/services";
-    (svc.members ?? []).forEach((m: any) =>
+    (svc.members ?? []).forEach((m) =>
       list.push({ name: m.name, role: m.role, href, section: svc.title }),
     );
-    (svc.sections ?? []).forEach((sec: any) =>
-      (sec.members ?? []).forEach((m: any) =>
+    (svc.sections ?? []).forEach((sec) =>
+      (sec.members ?? []).forEach((m) =>
         list.push({ name: m.name, role: m.role, href: "/archidiocese/services", section: sec.title }),
       ),
     );
@@ -110,12 +110,24 @@ const OEUVRES_ITEMS: StaticEntry[] = oeuvresData.flatMap((g) =>
   g.items.map((it) => ({ label: it, href: "/oeuvres-aumoneries-institutions", section: g.category })),
 );
 
-const PAROISSES: ParoisseEntry[] = doyennes.flatMap((d) =>
-  d.paroisses.map((p) => ({ nom: p.nom, cure: p.cure, doyenne: d.nom, href: "/paroisses" })),
-);
-
 const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v: boolean) => void }) => {
   const publishedCouncil = useConseilPresbyteral(undefined,open);
+  const [parishes, setParishes] = useState<ParoisseEntry[]>([]);
+  useEffect(() => {
+    if (!open) return;
+    let cancelled = false;
+    supabase.from("paroisses")
+      .select("name,slug,doyennes(name),paroisse_clergy(full_name)")
+      .eq("status", "published").order("name")
+      .then(({ data }) => {
+        if (!cancelled) setParishes((data ?? []).map(p => ({
+          nom: p.name, doyenne: p.doyennes?.name ?? "",
+          team: p.paroisse_clergy.map(c => c.full_name).join(" · "),
+          href: "/paroisses/" + encodeURIComponent(p.slug),
+        })));
+      });
+    return () => { cancelled = true; };
+  }, [open]);
   const [q, setQ] = useState("");
   const [articles, setArticles] = useState<{ title: string; slug: string; excerpt: string | null }[]>([]);
 
@@ -158,15 +170,15 @@ const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
     return {
       pages: STATIC_PAGES.filter((p) => norm(p.label).includes(nq) || norm(p.section).includes(nq)).slice(0, 8),
       people: (publishedCouncil.data ? [...PEOPLE.filter(p=>p.section!=='Conseil presbytéral'),{name:publishedCouncil.data.term.president_name,role:'Président — Archevêque de Lomé',href:'/organisation/conseil-presbyteral',section:'Conseil presbytéral'},...publishedCouncil.data.members.filter(m=>m.status==='active').map(m=>({name:m.official_name,role:m.decree_function??publishedCouncil.data?.categories.find(c=>c.id===m.category_id)?.label??'Membre',href:'/organisation/conseil-presbyteral',section:'Conseil presbytéral'}))] : PEOPLE).filter((p) => norm(p.name).includes(nq) || norm(p.role).includes(nq)).slice(0, 10),
-      paroisses: PAROISSES.filter(
-        (p) => norm(p.nom).includes(nq) || norm(p.cure).includes(nq) || norm(p.doyenne).includes(nq),
+      paroisses: parishes.filter(
+        (p) => norm(p.nom).includes(nq) || norm(p.team).includes(nq) || norm(p.doyenne).includes(nq),
       ).slice(0, 10),
       oeuvres: OEUVRES_ITEMS.filter((o) => norm(o.label).includes(nq)).slice(0, 8),
       arts: articles
         .filter((a) => norm(a.title).includes(nq) || norm(a.excerpt ?? "").includes(nq))
         .slice(0, 6),
     };
-  }, [q, articles,publishedCouncil.data]);
+  }, [q, parishes, articles,publishedCouncil.data]);
 
   if (!open) return null;
 
@@ -258,7 +270,7 @@ const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
                       <Church className="w-4 h-4 text-gold-dark shrink-0 mt-0.5" />
                       <span className="min-w-0 flex-1">
                         <span className="block text-sm text-foreground font-medium truncate">{p.nom}</span>
-                        <span className="block text-xs text-muted-foreground truncate">{p.cure}</span>
+                        <span className="block text-xs text-muted-foreground truncate">{p.team}</span>
                       </span>
                       <span className="text-[10px] text-muted-foreground uppercase tracking-wider hidden sm:inline whitespace-nowrap">{p.doyenne.replace(/^[IVX]+\.\s*/, "")}</span>
                     </Link>

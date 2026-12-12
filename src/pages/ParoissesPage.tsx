@@ -3,51 +3,62 @@ import { Search, MapPin, Clock, Church, Phone, Mail, Globe, Facebook, MessageCir
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Seo from "@/components/Seo";
-import { useParoissesData, useParoisseDetail, type ParoisseRow } from "@/hooks/useParoisses";
+import { useParoissesData, useParoisseDetail } from "@/hooks/useParoisses";
+
+import { useNavigate, useParams } from "react-router-dom";
+
+const normalize = (value: string) => value.toLowerCase().normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/[^a-z0-9]+/g, " ").trim();
+const types: Record<string,string> = {
+  paroisse: "Paroisse", "quasi-paroisse": "Quasi-paroisse", communaute: "Communauté",
+};
+const roles: Record<string,string> = {
+  cure: "Curé", pretre: "Prêtre", vicaire: "Vicaire", diacre: "Diacre", religieux: "Religieux",
+};
 
 const ParoissesPage = () => {
-  const { paroisses, loading } = useParoissesData();
+  const { paroisses, doyennes, loading, error } = useParoissesData();
 
   const [search, setSearch] = useState("");
   const [activeDoyenne, setActiveDoyenne] = useState<string | null>(null);
-  const [selected, setSelected] = useState<ParoisseRow | null>(null);
-  const { clergy } = useParoisseDetail(selected?.id ?? null);
-
+  const [kind, setKind] = useState("");
+  const { slug } = useParams();
+  const navigate = useNavigate();
+  const selected = paroisses.find(p => p.slug === slug);
+  const { clergy, loading: loadingTeam } = useParoisseDetail(selected?.id ?? null);
   useEffect(() => {
-    if (selected) {
-      console.log("Paroisse ouverte", {
-        id: selected.id,
-        name: selected.name,
-        messes_semaine: selected.messes_semaine,
-        messes_samedi: selected.messes_samedi,
-        messes_dimanche: selected.messes_dimanche,
-        adoration: selected.adoration,
-        langues_messes: selected.langues_messes,
-      });
-    }
-  }, [selected]);
+    if (!selected) return;
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") navigate("/paroisses", { replace: true });
+    };
+    const old = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", escape);
+    return () => {
+      document.body.style.overflow = old;
+      window.removeEventListener("keydown", escape);
+    };
+  }, [selected, navigate]);
 
   const hasValue = (value: string | null | undefined) => Boolean(value?.trim());
   const hasMassSchedule = Boolean(
     hasValue(selected?.messes_semaine) ||
       hasValue(selected?.messes_samedi) ||
-      hasValue(selected?.messes_dimanche) ||
-      hasValue(selected?.adoration) ||
-      hasValue(selected?.langues_messes)
+      hasValue(selected?.messes_dimanche)
   );
 
   const filtered = useMemo(() => {
     let list = paroisses;
     if (activeDoyenne) list = list.filter((p) => p.doyenne_name === activeDoyenne);
+    if (kind) list = list.filter(p => p.type === kind);
     if (search.trim()) {
-      const q = search.toLowerCase();
-      list = list.filter((p) => p.name.toLowerCase().includes(q) || p.doyenne_name.toLowerCase().includes(q));
+      const q = normalize(search);
+      list = list.filter((p) => normalize([p.name,p.doyenne_name,p.city,p.address,p.patron].join(" ")).includes(q));
     }
     return list;
-  }, [search, activeDoyenne, paroisses]);
+  }, [search, kind, activeDoyenne, paroisses]);
 
-  const doyenneNames = useMemo(() => Array.from(new Set(paroisses.map((p) => p.doyenne_name))), [paroisses]);
-
+  const doyenneNames = doyennes.map(d => d.name);
   const mapsQuery = selected
     ? selected.google_maps_url
       ? null
@@ -77,20 +88,20 @@ const ParoissesPage = () => {
           <div className="inline-flex items-center gap-2 mb-4 px-3 py-1.5 rounded-full border border-gold-light/30 bg-gold/10">
             <Church className="w-3.5 h-3.5 text-gold-light" />
             <span className="text-gold-light text-xs font-semibold tracking-wider uppercase">
-              {paroisses.length} paroisses · {doyenneNames.length} doyennés
+              {paroisses.length} structures · {doyenneNames.length} doyennés
             </span>
           </div>
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-primary-foreground mb-3">
             Paroisses de l'<span className="gold-text">Archidiocèse de Lomé</span>
           </h1>
           <p className="text-primary-foreground/60 text-sm md:text-base max-w-xl mx-auto mb-8">
-            Trouvez votre paroisse par nom, par doyenné, et accédez à sa fiche détaillée.
+            Retrouvez une communauté, son équipe et les horaires des messes.
           </p>
           <div className="relative max-w-md mx-auto">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <input
               type="search"
-              placeholder="Rechercher une paroisse…"
+              aria-label="Rechercher une paroisse" placeholder="Nom, localité ou doyenné…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full pl-11 pr-4 py-3 rounded-xl bg-card border border-border text-foreground text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-gold/40"
@@ -125,31 +136,40 @@ const ParoissesPage = () => {
       {/* List */}
       <section className="py-12 md:py-16 px-4 bg-ivory">
         <div className="max-w-6xl mx-auto">
-          <p className="text-muted-foreground text-sm mb-6 text-center">
-            {loading
-              ? "Chargement…"
-              : activeDoyenne
-              ? `${filtered.length} paroisse${filtered.length > 1 ? "s" : ""} dans ce doyenné`
-              : `${filtered.length} paroisses`}
-          </p>
+          <div className="flex flex-wrap justify-center gap-2 mb-5">
+            {Object.entries({"": "Toutes", ...types}).map(([key,label]) => (
+              <button key={key} aria-pressed={kind === key} onClick={() => setKind(key)}
+                className={"rounded-full border px-4 py-2 text-sm " + (kind === key ? "bg-navy-dark text-white" : "bg-card text-foreground")}>
+                {label}
+              </button>
+            ))}
+          </div>
+          <div role="status" className="text-muted-foreground text-sm mb-6 text-center">
+            {error ? "Chargement incomplet. Veuillez réessayer." : loading ? "Chargement…" :
+              slug && !selected ? "Fiche introuvable." : filtered.length ? filtered.length + " résultat" + (filtered.length > 1 ? "s" : "") : "Aucun résultat."}
+            {(search || kind || activeDoyenne || slug) && <button className="ml-3 underline" onClick={() => {
+              setSearch(""); setKind(""); setActiveDoyenne(null); navigate("/paroisses", { replace: true });
+            }}>Tout afficher</button>}
+          </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {filtered.map((p) => (
               <button
                 key={p.id}
-                onClick={() => setSelected(p)}
-                className="text-left p-5 rounded-xl bg-card border border-border card-hover group"
+                onClick={() => navigate("/paroisses/" + encodeURIComponent(p.slug))}
+                className="text-left p-5 shadow-sm border-t-2 hover:border-gold rounded-xl bg-card border border-border card-hover group"
               >
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 rounded-lg gold-gradient flex items-center justify-center flex-shrink-0">
                     <Church className="w-5 h-5 text-navy-dark" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-serif font-semibold text-foreground text-sm leading-snug mb-1.5 group-hover:text-gold-dark transition-colors">
+                    <span className="text-xs font-semibold text-gold-dark">{types[p.type] ?? p.type}</span>
+                    <h3 className="font-serif font-semibold text-foreground text-lg leading-snug mb-1.5 group-hover:text-gold-dark transition-colors">
                       {p.name}
                     </h3>
                     <div className="flex items-center gap-1 text-muted-foreground text-xs mb-1">
-                      <MapPin className="w-3 h-3" /> Doyenné de {p.doyenne_name}
+                      <MapPin className="w-3 h-3" /> {p.doyenne_name}
                     </div>
                     {p.patron && (
                       <div className="flex items-center gap-1 text-muted-foreground text-xs">
@@ -168,39 +188,40 @@ const ParoissesPage = () => {
       {/* Detail dialog */}
       {selected && (
         <div
-          role="dialog"
+          role="dialog" aria-label={selected.name}
           aria-modal="true"
           className="fixed inset-0 z-[60] flex items-end md:items-center justify-center p-0 md:p-4 animate-fade-in"
         >
-          <div className="absolute inset-0 bg-navy-dark/70 backdrop-blur-sm" onClick={() => setSelected(null)} />
+          <div className="absolute inset-0 bg-navy-dark/70 backdrop-blur-sm" onClick={() => navigate("/paroisses", { replace: true })} />
           <div className="relative bg-ivory w-full md:max-w-3xl max-h-[92vh] md:rounded-2xl overflow-hidden shadow-2xl flex flex-col">
             <div className="bg-navy-dark text-primary-foreground p-6 relative">
               <button
-                onClick={() => setSelected(null)}
+                onClick={() => navigate("/paroisses", { replace: true })}
                 className="absolute top-4 right-4 w-9 h-9 rounded-full bg-primary-foreground/10 hover:bg-primary-foreground/20 flex items-center justify-center transition-colors"
-                aria-label="Fermer"
+                autoFocus aria-label="Fermer"
               >
                 <X className="w-4 h-4" />
               </button>
               <p className="text-xs font-semibold tracking-[0.18em] uppercase text-gold-light mb-1">
-                Doyenné de {selected.doyenne_name}
+                {selected.doyenne_name}
               </p>
               <h2 className="font-serif text-xl md:text-2xl font-bold pr-10">{selected.name}</h2>
             </div>
 
             <div className="overflow-y-auto p-6 space-y-6">
+              {selected.image_url && <img src={selected.image_url} alt={selected.name} className="w-full rounded-xl max-h-72 object-contain" />}
               {/* Clergé */}
               <section>
-                <h3 className="font-serif text-base font-bold text-foreground mb-3">Clergé</h3>
+                <h3 className="font-serif text-base font-bold text-foreground mb-3">Équipe pastorale</h3>
                 <div className="space-y-2">
-                  {clergy.length === 0 ? (
-                    <p className="text-sm text-muted-foreground italic">À venir</p>
+                  {loadingTeam ? "Chargement…" : clergy.length === 0 ? (
+                    <p className="text-sm text-muted-foreground italic">Équipe à confirmer</p>
                   ) : (
                     clergy.map((c) => (
                       <div key={c.id} className="flex items-center gap-3 p-3 rounded-lg bg-card border border-border">
                         <div className="w-9 h-9 rounded-full bg-gold/10 flex items-center justify-center"><User className="w-4 h-4 text-gold-dark" /></div>
                         <div>
-                          <p className="text-xs text-muted-foreground capitalize">{c.role}</p>
+                          <p className="text-xs text-muted-foreground">{c.fonction_canonique?.trim() || roles[c.role] || c.role}</p>
                           <p className="text-sm font-serif font-semibold text-foreground">{c.full_name}</p>
                         </div>
                       </div>
@@ -237,9 +258,10 @@ const ParoissesPage = () => {
               )}
 
               {/* Horaires des messes */}
+              {!hasMassSchedule && <p className="text-sm">Horaires des messes à confirmer auprès de la communauté.</p>}
               {hasMassSchedule && (
                 <section>
-                  <h3 className="font-serif text-base font-bold text-foreground mb-3">🕐 Horaires des messes</h3>
+                  <h3 className="font-serif text-base font-bold text-foreground mb-3">Horaires des messes</h3>
                   <div className="rounded-lg border border-border overflow-hidden">
                     {selected.messes_semaine && (
                       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 px-4 py-3 odd:bg-card even:bg-ivory border-b last:border-b-0 border-border">
@@ -271,7 +293,7 @@ const ParoissesPage = () => {
               {/* Adoration / Confessions */}
               {selected.adoration && (
                 <section>
-                  <h3 className="font-serif text-base font-bold text-foreground mb-3">🙏 Adoration / Confessions</h3>
+                  <h3 className="font-serif text-base font-bold text-foreground mb-3">Adoration / Confessions</h3>
                   <p className="text-sm text-foreground">{selected.adoration}</p>
                 </section>
               )}
@@ -279,7 +301,7 @@ const ParoissesPage = () => {
               {/* Réseaux sociaux */}
               {(selected.facebook || selected.youtube || selected.tiktok || selected.instagram || selected.whatsapp || selected.site_web) && (
                 <section>
-                  <h3 className="font-serif text-base font-bold text-foreground mb-3">🌐 Réseaux sociaux</h3>
+                  <h3 className="font-serif text-base font-bold text-foreground mb-3">Réseaux sociaux</h3>
                   <div className="flex flex-wrap items-center gap-2">
                     {selected.site_web && (
                       <a href={selected.site_web} target="_blank" rel="noopener noreferrer" aria-label="Site web" className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-card border border-border text-gold-dark hover:bg-gold/10 transition-colors"><Globe className="w-4 h-4" /></a>
