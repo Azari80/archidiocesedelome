@@ -3,13 +3,8 @@ import { HeroBanner, SectionTitle } from "@/components/services/ServiceBlocks";
 import { Globe2 } from "lucide-react";
 import img from "@/assets/services/missions.jpg";
 
-const zones = [
-  { region: "Afrique", responsable: "R.P. Clément Asser MENSAH" },
-  { region: "France · Corse · Guadeloupe", responsable: "R.P. Gilbert ADJASSOU" },
-  { region: "Italie", responsable: "R.P. Cyprien AKLI" },
-  { region: "Allemagne", responsable: "R.P. Emmanuel LOSSOU" },
-  { region: "USA & Canada", responsable: "R.P. Félicien HOUNDJAME" },
-];
+import { zones } from "@/data/responsabilites";
+import { Link } from "react-router-dom";
 
 const MissionEtrangerPage = () => (
   <SectionPage
@@ -24,6 +19,7 @@ const MissionEtrangerPage = () => (
   >
     <HeroBanner image={img} alt="Mission à l'étranger" />
 
+    <Link className="inline-block mb-6 text-gold-dark underline" to="/organisation/annuaire?categorie=Missions%20%C3%A0%20l%E2%80%99%C3%A9tranger">Consulter les missions par pays</Link>
     <SectionTitle kicker="Coordination">Responsables par région</SectionTitle>
     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
       {zones.map((z) => (

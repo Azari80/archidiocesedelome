@@ -23,6 +23,7 @@ const menuItems: MenuItem[] = [
         href: "/archidiocese/organisation",
         children: [
           { label: "Curie diocésaine", href: "/organisation/curie" },
+          { label: "Annuaire du clergé", href: "/organisation/annuaire" },
           { label: "Conseil presbytéral", href: "/organisation/conseil-presbyteral" },
           { label: "Office de la Liturgie", href: "/organisation/office-liturgie" },
           { label: "Conseil pour les Affaires Économiques (CDAE)", href: "/organisation/cdae" },

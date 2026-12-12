@@ -1,3 +1,4 @@
+import records from "@/data/decret249a.json";
 import { publishedTeam } from "@/data/annuaire2026";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -25,6 +26,7 @@ const STATIC_PAGES: StaticEntry[] = [
   { label: "Histoire", href: "/archidiocese/histoire", section: "Archidiocèse" },
   { label: "Organisation", href: "/archidiocese/organisation", section: "Archidiocèse" },
   { label: "Curie diocésaine", href: "/organisation/curie", section: "Organisation" },
+  { label: "Annuaire du clergé", href: "/organisation/annuaire", section: "Organisation" },
   { label: "Conseil presbytéral", href: "/organisation/conseil-presbyteral", section: "Organisation" },
   { label: "Office de la Liturgie", href: "/organisation/office-liturgie", section: "Organisation" },
   { label: "CDAE", href: "/organisation/cdae", section: "Organisation" },
@@ -97,6 +99,10 @@ const PEOPLE: PersonEntry[] = (() => {
     );
   });
 
+  records.forEach(r => list.push({
+    name: r.name, role: r.role + " · " + r.place, section: r.category,
+    href: "/organisation/annuaire",
+  }));
   // dedupe by name+role+href
   const seen = new Set<string>();
   return list.filter((p) => {
@@ -241,6 +247,7 @@ const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
                   <li key={`${p.name}-${i}`}>
                     <Link
                       to={p.href}
+                      state={p.href === "/organisation/annuaire" ? { person: p.name } : undefined}
                       onClick={() => onOpenChange(false)}
                       className="flex items-start gap-2.5 px-3 py-2.5 rounded-lg hover:bg-gold/10"
                     >

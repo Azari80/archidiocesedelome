@@ -8,6 +8,7 @@ import Index from "./pages/Index.tsx";
 import AnnouncePage from "./pages/AnnouncePage.tsx";
 import ArchbishopPage from "./pages/ArchbishopPage.tsx";
 import PrisePossessionCanoniquePage from "./pages/PrisePossessionCanoniquePage.tsx";
+import AnnuairePage from "./pages/organisation/AnnuairePage";
 import ParoissesPage from "./pages/ParoissesPage.tsx";
 import ArticlePage from "./pages/ArticlePage.tsx";
 import CentreMediaPage from "./pages/CentreMediaPage.tsx";
@@ -128,6 +129,7 @@ const App = () => (
           <Route path="/archidiocese/services" element={<ServicesDiocesainsPage />} />
 
           {/* Organisation — sous-pages */}
+          <Route path="/organisation/annuaire" element={<AnnuairePage />} />
           <Route path="/organisation/curie" element={<CuriePage />} />
           <Route path="/organisation/conseil-presbyteral" element={<ConseilPresbyteralPage />} />
           <Route path="/organisation/office-liturgie" element={<OfficeLiturgiePage />} />

@@ -8,7 +8,15 @@ import imgConseil from "@/assets/organisation/conseil-presbyteral.png";
 import imgLiturgie from "@/assets/services/liturgie.jpg";
 import imgCdae from "@/assets/organisation/cdae.png";
 
+import imgClerge from "@/assets/services/jeunes-pretres.jpg";
+
 const organes = [
+  {
+    image: imgClerge,
+    title: "Annuaire du clergé",
+    desc: "Rechercher une mission, une affectation paroissiale ou un service diocésain.",
+    href: "/organisation/annuaire",
+  },
   {
     image: imgCurie,
     title: "Curie diocésaine",
