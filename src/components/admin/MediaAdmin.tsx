@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { uploadOptimizedImage } from "@/lib/uploadImage";
 import { AdminSection } from "./AdminSection";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -28,13 +29,16 @@ export const MediaAdmin = () => {
 
   const onUpload = async (file: File) => {
     setUploading(true);
-    const path = `${Date.now()}-${file.name}`;
-    const { error } = await supabase.storage.from("archidiocese-media").upload(path, file);
-    if (error) { setUploading(false); return toast({ title: "Erreur upload", description: error.message, variant: "destructive" }); }
-    const { data: { publicUrl } } = supabase.storage.from("archidiocese-media").getPublicUrl(path);
-    setForm((f) => ({ ...f, url: publicUrl }));
-    setUploading(false);
-    toast({ title: "Fichier téléversé" });
+    try {
+      // Les images sont converties en WebP ; vidéos et PDF partent tels quels.
+      const up = await uploadOptimizedImage(file);
+      setForm((f) => ({ ...f, url: up.publicUrl }));
+      toast({ title: "Fichier téléversé", description: up.summary });
+    } catch (e) {
+      toast({ title: "Erreur upload", description: (e as Error).message, variant: "destructive" });
+    } finally {
+      setUploading(false);
+    }
   };
 
   const save = async () => {

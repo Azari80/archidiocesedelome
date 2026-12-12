@@ -2,12 +2,12 @@ import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import { ArrowLeft, Calendar, Cross, Share2, Copy, Check } from "lucide-react";
 import { useState } from "react";
-import archbishopImg from "@/assets/archbishop-portrait.jpg";
-import coatOfArms from "@/assets/coat-of-arms.jpg";
-import galleryCathedral from "@/assets/gallery-cathedral.jpg";
-import galleryInterior from "@/assets/gallery-interior.jpg";
-import galleryCathedralPalm from "@/assets/gallery-cathedral-palm.jpg";
-import parallaxBg from "@/assets/parallax-spiritual.jpg";
+import archbishopImg from "@/assets/archbishop-portrait.webp";
+import coatOfArms from "@/assets/coat-of-arms.webp";
+import galleryCathedral from "@/assets/gallery-cathedral.webp";
+import galleryInterior from "@/assets/gallery-interior.webp";
+import galleryCathedralPalm from "@/assets/gallery-cathedral-palm.webp";
+import parallaxBg from "@/assets/parallax-spiritual.webp";
 
 const biographyItems = [
   { year: "1958", text: "Né le 7 octobre 1958" },
@@ -215,7 +215,7 @@ const AnnouncePage = () => {
                 <img
                   src={img.src}
                   alt={img.alt}
-                  loading="lazy"
+                  loading="lazy" decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">

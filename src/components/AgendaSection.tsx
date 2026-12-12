@@ -77,7 +77,7 @@ const AgendaSection = () => {
                   <h3 className="font-serif font-semibold text-foreground text-base leading-snug mb-2 line-clamp-2">
                     {ev.title}
                   </h3>
-                  <p className="text-xs text-muted-foreground/90 leading-relaxed mb-3 line-clamp-2 text-left">
+                  <p className="text-xs text-muted-foreground leading-relaxed mb-3 line-clamp-2 text-left">
                     {ev.description}
                   </p>
 

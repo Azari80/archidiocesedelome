@@ -2,7 +2,7 @@ import SectionPage from "@/components/SectionPage";
 import { servicesData } from "@/data/diocese";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { HeroBanner, SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
-import img from "@/assets/services/sante.jpg";
+import img from "@/assets/services/sante.webp";
 
 const SantePage = () => {
   const s = servicesData.sante;

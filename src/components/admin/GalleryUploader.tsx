@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { uploadOptimizedImage } from "@/lib/uploadImage";
 import { Loader2, Upload, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -19,21 +19,16 @@ export const GalleryUploader = ({
     setUploading(true);
     const uploaded: string[] = [];
     for (const file of Array.from(files)) {
-      const path = `gallery/${Date.now()}-${Math.random().toString(36).slice(2)}-${file.name.replace(/[^a-zA-Z0-9.\-_]/g, "_")}`;
-      const { error } = await supabase.storage.from("archidiocese-media").upload(path, file, {
-        cacheControl: "3600",
-        upsert: false,
-      });
-      if (error) {
-        toast({ title: "Erreur upload", description: error.message, variant: "destructive" });
-        continue;
+      try {
+        const up = await uploadOptimizedImage(file, "gallery/");
+        uploaded.push(up.publicUrl);
+      } catch (e) {
+        toast({ title: "Erreur upload", description: (e as Error).message, variant: "destructive" });
       }
-      const { data } = supabase.storage.from("archidiocese-media").getPublicUrl(path);
-      uploaded.push(data.publicUrl);
     }
     onChange([...value, ...uploaded]);
     setUploading(false);
-    if (uploaded.length) toast({ title: `${uploaded.length} image(s) ajoutée(s)` });
+    if (uploaded.length) toast({ title: `${uploaded.length} image(s) ajoutée(s)`, description: "Optimisées automatiquement en WebP" });
   };
 
   const removeAt = (i: number) => onChange(value.filter((_, idx) => idx !== i));

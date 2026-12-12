@@ -1,6 +1,6 @@
 import SectionPage from "@/components/SectionPage";
 import { HeroBanner, SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
-import img from "@/assets/services/ecole.jpg";
+import img from "@/assets/services/ecole.webp";
 
 const EnseignementCatholiquePage = () => {
   const team = [

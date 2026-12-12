@@ -22,7 +22,7 @@
     --secondary-foreground: 220 25% 18%;
 
     --muted: 40 20% 94%;
-    --muted-foreground: 220 10% 45%;
+    --muted-foreground: 220 10% 40%;
 
     --accent: 40 60% 50%;
     --accent-foreground: 220 25% 12%;
@@ -38,7 +38,7 @@
 
     --gold: 40 70% 55%;
     --gold-light: 40 60% 75%;
-    --gold-dark: 40 70% 35%;
+    --gold-dark: 40 75% 29%;
     --ivory: 40 33% 97%;
     --navy: 220 30% 15%;
     --navy-dark: 220 35% 10%;

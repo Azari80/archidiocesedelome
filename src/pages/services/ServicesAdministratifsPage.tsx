@@ -2,7 +2,7 @@ import SectionPage from "@/components/SectionPage";
 import { servicesData } from "@/data/diocese";
 import { MapPin, Phone, Mail, Clock, Globe } from "lucide-react";
 import { HeroBanner, SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
-import img from "@/assets/services/administratif.jpg";
+import img from "@/assets/services/administratif.webp";
 
 const ServicesAdministratifsPage = () => {
   const s = servicesData.administratifs as typeof servicesData.administratifs & {

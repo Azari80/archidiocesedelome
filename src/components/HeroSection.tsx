@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import heroBg from "@/assets/hero-cathedral.jpg";
+import heroBg from "@/assets/hero-cathedral.webp";
 
 const HeroSection = () => {
   return (

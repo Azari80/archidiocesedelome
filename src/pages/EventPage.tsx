@@ -169,7 +169,7 @@ const EventPage = () => {
                       <img
                         src={src}
                         alt={`${event.title} — photo ${i + 1}`}
-                        loading="lazy"
+                        loading="lazy" decoding="async"
                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     </a>
@@ -202,7 +202,7 @@ const EventPage = () => {
                       <img
                         src={ev.imageUrl}
                         alt={ev.title}
-                        loading="lazy"
+                        loading="lazy" decoding="async"
                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     ) : (

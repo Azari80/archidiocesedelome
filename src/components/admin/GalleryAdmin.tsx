@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { uploadOptimizedImage } from "@/lib/uploadImage";
 import { AdminSection } from "./AdminSection";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -48,14 +49,13 @@ export const GalleryAdmin = () => {
     const rows: any[] = [];
     let idx = 0;
     for (const file of Array.from(files)) {
-      const path = `gallery/${ALBUM}/${Date.now()}-${idx}-${file.name.replace(/[^a-zA-Z0-9.\-_]/g, "_")}`;
-      const { error: upErr } = await supabase.storage.from("archidiocese-media").upload(path, file, {
-        cacheControl: "3600", upsert: false, contentType: file.type || "image/jpeg",
-      });
-      if (upErr) { toast({ title: "Erreur upload", description: upErr.message, variant: "destructive" }); continue; }
-      const { data } = supabase.storage.from("archidiocese-media").getPublicUrl(path);
-      rows.push({ album: ALBUM, image_url: data.publicUrl, display_order: maxOrder + 1 + idx, status: "published" });
-      idx++;
+      try {
+        const up = await uploadOptimizedImage(file, `gallery/${ALBUM}/`);
+        rows.push({ album: ALBUM, image_url: up.publicUrl, display_order: maxOrder + 1 + idx, status: "published" });
+        idx++;
+      } catch (e) {
+        toast({ title: "Erreur upload", description: (e as Error).message, variant: "destructive" });
+      }
     }
     if (rows.length) {
       const { error } = await (supabase as any).from("gallery_photos").insert(rows);
@@ -121,7 +121,7 @@ export const GalleryAdmin = () => {
           {photos.map((p, i) => (
             <div key={p.id} className="rounded-lg border border-border bg-card overflow-hidden">
               <div className="relative aspect-video bg-muted">
-                <img src={p.image_url} alt={p.title ?? ""} className="w-full h-full object-cover" loading="lazy" />
+                <img src={p.image_url} alt={p.title ?? ""} className="w-full h-full object-cover" loading="lazy" decoding="async" />
                 <Badge className="absolute top-2 left-2" variant={p.status === "published" ? "default" : "secondary"}>
                   {p.status === "published" ? "Publié" : "Brouillon"}
                 </Badge>

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import SectionPage from "@/components/SectionPage";
 import ShareButtons from "@/components/ShareButtons";
 import { Quote, ArrowRight } from "lucide-react";
-import portrait from "@/assets/gaglo-officiel-portrait.png";
+import portrait from "@/assets/gaglo-officiel-portrait.webp";
 
 const ArchbishopMessagePage = () => (
   <SectionPage

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Play, Youtube } from "lucide-react";
-import coverOverlay from "@/assets/slide-prise-possession.png";
+import coverOverlay from "@/assets/slide-prise-possession.webp";
 import { useCurrentLive } from "@/hooks/useLiveStream";
 
 const CHANNEL_URL = "https://www.youtube.com/@cathedraledelomeofficiel5865";
@@ -57,7 +57,7 @@ const LiveSection = () => {
                   src={thumbnail}
                   alt="Couverture chaîne YouTube — Cathédrale de Lomé"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover/play:scale-105"
-                  loading="lazy"
+                  loading="lazy" decoding="async"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/90 via-navy-dark/40 to-navy-dark/30" />
 

@@ -39,6 +39,7 @@ const Index = () => {
       </h1>
       <TopAnnouncementBar />
       <Navbar />
+      <main id="contenu">
       <HeroSlider />
 
       <FeaturedNewsSection />
@@ -56,6 +57,7 @@ const Index = () => {
       <ParallaxSection />
       <QuickAccessSection />
       <PortalLaunchSection />
+      </main>
       <Footer />
       <WelcomeModal />
     </div>

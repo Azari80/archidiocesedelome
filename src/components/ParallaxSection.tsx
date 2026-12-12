@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import parallaxBg from "@/assets/parallax-spiritual.jpg";
+import parallaxBg from "@/assets/parallax-spiritual.webp";
 
 type Props = {
   quote?: string;

@@ -1,5 +1,5 @@
 import { Heart, Users, BookOpen, Sun, Flame } from "lucide-react";
-import parallaxBg from "@/assets/parallax-spiritual.jpg";
+import parallaxBg from "@/assets/parallax-spiritual.webp";
 
 const pillars = [
   { icon: Users, label: "Communauté vivante", text: "Une Église proche de son peuple, enracinée dans la fraternité." },

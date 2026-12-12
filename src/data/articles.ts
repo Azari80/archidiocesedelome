@@ -1,11 +1,11 @@
 import slideNomination from "@/assets/mgr-gaglo-portrait.webp";
-import slideChrismale from "@/assets/slide-messe-chrismale.png";
-import slideCathedral from "@/assets/hero-cathedral.jpg";
-import slideOfficiel from "@/assets/gaglo-officiel-portrait.png";
-import galleryMass from "@/assets/gallery-mass.jpg";
-import galleryChoir from "@/assets/gallery-choir.jpg";
-import galleryInterior from "@/assets/gallery-interior.jpg";
-import galleryCathedral from "@/assets/gallery-cathedral.jpg";
+import slideChrismale from "@/assets/slide-messe-chrismale.webp";
+import slideCathedral from "@/assets/hero-cathedral.webp";
+import slideOfficiel from "@/assets/gaglo-officiel-portrait.webp";
+import galleryMass from "@/assets/gallery-mass.webp";
+import galleryChoir from "@/assets/gallery-choir.webp";
+import galleryInterior from "@/assets/gallery-interior.webp";
+import galleryCathedral from "@/assets/gallery-cathedral.webp";
 
 export type Article = {
   slug: string;

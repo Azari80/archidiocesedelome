@@ -1,10 +1,10 @@
-import bishopStrebler from "@/assets/bishop-strebler.png";
-import bishopCessou from "@/assets/bishop-cessou.png";
-import bishopDosseh from "@/assets/bishop-dosseh.png";
-import bishopKpodzro from "@/assets/bishop-kpodzro.png";
-import bishopDzakpah from "@/assets/bishop-dzakpah.png";
-import bishopBarrigah from "@/assets/bishop-barrigah.jpg";
-import bishopGbikpi from "@/assets/bishop-gbikpi-benissan.png";
+import bishopStrebler from "@/assets/bishop-strebler.webp";
+import bishopCessou from "@/assets/bishop-cessou.webp";
+import bishopDosseh from "@/assets/bishop-dosseh.webp";
+import bishopKpodzro from "@/assets/bishop-kpodzro.webp";
+import bishopDzakpah from "@/assets/bishop-dzakpah.webp";
+import bishopBarrigah from "@/assets/bishop-barrigah.webp";
+import bishopGbikpi from "@/assets/bishop-gbikpi-benissan.webp";
 
 export type EmeriteRecord = {
   slug: string;
