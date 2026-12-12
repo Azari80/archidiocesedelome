@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Newspaper, Images, Video, FileText, ArrowRight, LayoutGrid } from "lucide-react";
 import { useFeaturedArticles } from "@/hooks/useArticles";
-import cathedralImg from "@/assets/hero-cathedral.jpg";
+import cathedralImg from "@/assets/hero-cathedral.webp";
 
 type Col = {
   icon: typeof Newspaper;
@@ -70,7 +70,7 @@ const MegaMenuMedia = ({ onNavigate }: Props) => {
 
         {/* Publication mise en avant */}
         <aside className="hidden lg:flex col-span-4 flex-col bg-gradient-to-br from-ivory via-ivory to-gold/5 border-l border-gold-light/20 p-6">
-          <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-gold-dark/80 mb-3">
+          <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-gold-dark mb-3">
             ⭐ À la une
           </p>
           <Link
@@ -82,7 +82,7 @@ const MegaMenuMedia = ({ onNavigate }: Props) => {
               <img
                 src={featured?.image || cathedralImg}
                 alt={featured?.title ?? "Archidiocèse de Lomé"}
-                loading="lazy"
+                loading="lazy" decoding="async"
                 className="w-full h-36 object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/70 via-navy-dark/10 to-transparent" />

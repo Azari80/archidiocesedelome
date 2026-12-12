@@ -3,12 +3,12 @@ import Footer from "@/components/Footer";
 import BackButton from "@/components/BackButton";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import imgCurie from "@/assets/organisation/curie.png";
-import imgConseil from "@/assets/organisation/conseil-presbyteral.png";
-import imgLiturgie from "@/assets/services/liturgie.jpg";
-import imgCdae from "@/assets/organisation/cdae.png";
+import imgCurie from "@/assets/organisation/curie.webp";
+import imgConseil from "@/assets/organisation/conseil-presbyteral.webp";
+import imgLiturgie from "@/assets/services/liturgie.webp";
+import imgCdae from "@/assets/organisation/cdae.webp";
 
-import imgClerge from "@/assets/services/jeunes-pretres.jpg";
+import imgClerge from "@/assets/services/jeunes-pretres.webp";
 
 const organes = [
   {
@@ -78,7 +78,7 @@ const OrganisationPage = () => {
                   <img
                     src={image}
                     alt={title}
-                    loading="lazy"
+                    loading="lazy" decoding="async"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/85 via-navy-dark/20 to-transparent" />

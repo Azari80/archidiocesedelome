@@ -1,21 +1,21 @@
 // Index of all "Services diocésains" with image, route and category.
 // Used by the hub page and the navigation menu.
 
-import administratifImg from "@/assets/services/administratif.jpg";
-import communicationsImg from "@/assets/services/communications.jpg";
-import droitImg from "@/assets/services/droit.jpg";
-import catecheseImg from "@/assets/services/catechese.jpg";
-import familleImg from "@/assets/services/famille.jpg";
-import jeunesPretresImg from "@/assets/services/jeunes-pretres.jpg";
-import jeunesImg from "@/assets/services/jeunes.jpg";
-import santeImg from "@/assets/services/sante.jpg";
-import ocdiImg from "@/assets/services/ocdi.jpg";
-import ecoleImg from "@/assets/services/ecole.jpg";
-import vocationsImg from "@/assets/services/vocations.jpg";
-import missionsImg from "@/assets/services/missions.jpg";
-import liturgieImg from "@/assets/services/liturgie.jpg";
-import secretariatsImg from "@/assets/services/secretariats.jpg";
-import oeuvresImg from "@/assets/services/oeuvres.jpg";
+import administratifImg from "@/assets/services/administratif.webp";
+import communicationsImg from "@/assets/services/communications.webp";
+import droitImg from "@/assets/services/droit.webp";
+import catecheseImg from "@/assets/services/catechese.webp";
+import familleImg from "@/assets/services/famille.webp";
+import jeunesPretresImg from "@/assets/services/jeunes-pretres.webp";
+import jeunesImg from "@/assets/services/jeunes.webp";
+import santeImg from "@/assets/services/sante.webp";
+import ocdiImg from "@/assets/services/ocdi.webp";
+import ecoleImg from "@/assets/services/ecole.webp";
+import vocationsImg from "@/assets/services/vocations.webp";
+import missionsImg from "@/assets/services/missions.webp";
+import liturgieImg from "@/assets/services/liturgie.webp";
+import secretariatsImg from "@/assets/services/secretariats.webp";
+import oeuvresImg from "@/assets/services/oeuvres.webp";
 
 export type ServiceCategory =
   | "Administration"

@@ -76,7 +76,7 @@ export const renderRichText = (content: string): React.ReactNode => {
     if (line.startsWith("> ")) { flushPara(); flushList(); blocks.push(<blockquote key={`q-${k++}`} className="border-l-4 border-gold pl-5 my-6 italic font-serif text-lg md:text-xl text-foreground/80">{inline(line.slice(2), `q${k}`)}</blockquote>); continue; }
     if (/^[-*] /.test(line)) { flushPara(); list.push(line.slice(2)); continue; }
     const img = line.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
-    if (img) { flushPara(); flushList(); blocks.push(<img key={`img-${k++}`} src={img[2]} alt={img[1]} loading="lazy" className="w-full rounded-xl border border-border my-6" />); continue; }
+    if (img) { flushPara(); flushList(); blocks.push(<img key={`img-${k++}`} src={img[2]} alt={img[1]} loading="lazy" decoding="async" className="w-full rounded-xl border border-border my-6" />); continue; }
     const yt = line.match(/^@youtube\((.+)\)$/);
     if (yt) {
       flushPara(); flushList();

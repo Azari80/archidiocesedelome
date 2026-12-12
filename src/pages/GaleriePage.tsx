@@ -140,7 +140,7 @@ const GaleriePage = () => {
                         <img
                           src={p.image_url}
                           alt={p.title ?? p.caption ?? album.label}
-                          loading="lazy"
+                          loading="lazy" decoding="async"
                           className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                         {(p.title || p.caption) && (

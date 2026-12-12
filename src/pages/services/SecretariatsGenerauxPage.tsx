@@ -2,7 +2,7 @@ import SectionPage from "@/components/SectionPage";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { HeroBanner, SectionTitle } from "@/components/services/ServiceBlocks";
 import { oeuvresData } from "@/data/diocese";
-import img from "@/assets/services/secretariats.jpg";
+import img from "@/assets/services/secretariats.webp";
 
 const SecretariatsGenerauxPage = () => (
   <SectionPage

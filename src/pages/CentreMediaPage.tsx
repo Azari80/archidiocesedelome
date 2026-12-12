@@ -84,7 +84,7 @@ const CentreMediaPage = () => {
                   <img
                     src={featured.image}
                     alt={featured.title}
-                    loading="lazy"
+                    loading="lazy" decoding="async"
                     style={{ objectPosition: featured.slideObjectPosition ?? "center center" }}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
@@ -190,7 +190,7 @@ const CentreMediaPage = () => {
                       <img
                         src={item.image}
                         alt={item.title}
-                        loading="lazy"
+                        loading="lazy" decoding="async"
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                     ) : (
