@@ -1,7 +1,4 @@
-import slideNomination from "@/assets/mgr-gaglo-portrait.webp";
-import slideChrismale from "@/assets/slide-messe-chrismale.webp";
 import slideCathedral from "@/assets/hero-cathedral.webp";
-import slideOfficiel from "@/assets/gaglo-officiel-portrait.webp";
 import galleryMass from "@/assets/gallery-mass.webp";
 import galleryChoir from "@/assets/gallery-choir.webp";
 import galleryInterior from "@/assets/gallery-interior.webp";
@@ -78,7 +75,7 @@ export const articles: Article[] = [
   },
   {
     slug: "nomination-archeveque-lome",
-    image: slideNomination,
+    image: galleryInterior,
     badge: "Annonce officielle",
     category: "Communiqué",
     title: "Nomination de l'Archevêque de Lomé",
@@ -87,7 +84,7 @@ export const articles: Article[] = [
     date: "10 avril 2026",
     cta: "Lire l'annonce",
     slideObjectPosition: "center 25%",
-    gallery: [slideNomination, galleryCathedral, galleryInterior, galleryMass],
+    gallery: [galleryCathedral, galleryInterior, galleryMass],
     body: [
       "Le Saint-Siège, par l'intermédiaire du Nonce Apostolique au Togo, a annoncé la nomination de Mgr Isaac Jogues Kodjo Agbéménya Gaglo comme Archevêque de Lomé.",
       "Appelé à guider le Peuple de Dieu dans la foi, l'espérance et la charité, le nouvel Archevêque succède à une longue lignée de pasteurs au service de l'Église à Lomé.",
@@ -96,7 +93,7 @@ export const articles: Article[] = [
   },
   {
     slug: "messe-chrismale-2026",
-    image: slideChrismale,
+    image: galleryCathedral,
     badge: "Liturgie",
     category: "Spiritualité",
     title: "Messe chrismale — 31 mars 2026",
@@ -104,7 +101,7 @@ export const articles: Article[] = [
       "Plus de quatre cents prêtres rassemblés autour de leur pasteur pour la consécration des huiles saintes.",
     date: "31 mars 2026",
     cta: "Voir les photos",
-    gallery: [slideChrismale, galleryChoir, galleryMass, galleryInterior],
+    gallery: [galleryChoir, galleryMass, galleryInterior],
     body: [
       "Dans une profonde communion sacerdotale, plus de quatre cents prêtres se sont rassemblés autour de leur pasteur.",
       "Présidée par Mgr Isaac Jogues Gaglo, en présence de Mgr Denis Komivi Amouzou-Dzakpah, archevêque émérite, cette célébration a manifesté l'unité et la vitalité spirituelle de l'Église à Lomé.",
@@ -130,7 +127,7 @@ export const articles: Article[] = [
   },
   {
     slug: "portrait-officiel-archeveque",
-    image: slideOfficiel,
+    image: galleryInterior,
     badge: "Portrait officiel",
     category: "Archevêque",
     title: "Son Excellence Mgr Isaac Jogues Kodjo Agbéménya Gaglo",
@@ -140,7 +137,7 @@ export const articles: Article[] = [
     cta: "Découvrir l'archevêque",
     slideObjectFit: "cover",
     slideObjectPosition: "center top",
-    gallery: [slideOfficiel, galleryCathedral],
+    gallery: [galleryInterior, galleryCathedral],
     body: [
       "Portrait officiel de Son Excellence Mgr Isaac Jogues Kodjo Agbéménya Gaglo, Archevêque métropolitain de Lomé.",
       "« In finem dilexit eos » — Il les aima jusqu'au bout (Jn 13, 1).",

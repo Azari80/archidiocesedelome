@@ -3,7 +3,7 @@ import { oeuvresData } from "@/data/diocese";
 import { useMemo, useState } from "react";
 import { Search, ChevronDown } from "lucide-react";
 import { HeroBanner } from "@/components/services/ServiceBlocks";
-import oeuvresBanner from "@/assets/organisation/oeuvres.webp";
+import oeuvresBanner from "@/assets/chapelle.svg";
 
 const OeuvresPage = () => {
   const [q, setQ] = useState("");

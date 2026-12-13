@@ -3,7 +3,7 @@ import { directeurCentreChrist } from "@/data/diocese";
 import SectionPage from "@/components/SectionPage";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { HeroBanner, SectionTitle } from "@/components/services/ServiceBlocks";
-import img from "@/assets/services/oeuvres.webp";
+import img from "@/assets/chapelle.svg";
 
 type Oeuvre = { title: string; lead?: string; desc?: string };
 

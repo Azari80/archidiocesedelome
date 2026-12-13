@@ -1,7 +1,7 @@
 import { useNearViewport } from "@/hooks/useNearViewport";
 import { useState } from "react";
 import { Play, Youtube } from "lucide-react";
-import coverOverlay from "@/assets/slide-prise-possession.webp";
+import coverOverlay from "@/assets/gallery-interior.webp";
 import { useCurrentLive } from "@/hooks/useLiveStream";
 
 const CHANNEL_URL = "https://www.youtube.com/@cathedraledelomeofficiel5865";
@@ -23,7 +23,7 @@ const LiveSection = () => {
     >
       <div className="absolute top-0 left-0 right-0 h-px gold-gradient opacity-60" />
 
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-3xl mx-auto">
         <div className="text-center mb-10">
           <div className="inline-flex items-center gap-2 mb-4 px-3 py-1.5 rounded-full border border-gold-light/40 bg-gold/10">
             <span className="text-gold text-xs font-semibold tracking-[0.2em] uppercase">

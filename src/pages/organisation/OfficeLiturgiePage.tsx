@@ -2,7 +2,7 @@ import SectionPage from "@/components/SectionPage";
 import { officeLiturgie } from "@/data/diocese";
 import { User } from "lucide-react";
 import { HeroBanner } from "@/components/services/ServiceBlocks";
-import img from "@/assets/services/liturgie.webp";
+import img from "@/assets/calice.svg";
 
 const OfficeLiturgiePage = () => (
   <SectionPage

@@ -2,7 +2,7 @@ import SectionPage from "@/components/SectionPage";
 import { servicesData } from "@/data/diocese";
 import { BookOpen, MapPin } from "lucide-react";
 import { HeroBanner, SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
-import img from "@/assets/services/catechese.webp";
+import img from "@/assets/chapelle.svg";
 
 const CatechesePage = () => {
   const s = servicesData.catechese;

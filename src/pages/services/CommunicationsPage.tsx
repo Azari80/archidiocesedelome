@@ -2,7 +2,7 @@ import SectionPage from "@/components/SectionPage";
 import { servicesData } from "@/data/diocese";
 import { Radio, BookOpen, Users, Tv } from "lucide-react";
 import { HeroBanner, SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
-import img from "@/assets/services/communications.webp";
+import img from "@/assets/chapelle.svg";
 
 const ICONS = [Tv, BookOpen, Users, Radio];
 

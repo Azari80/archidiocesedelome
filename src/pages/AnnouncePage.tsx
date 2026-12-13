@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import { ArrowLeft, Calendar, Cross, Share2, Copy, Check } from "lucide-react";
 import { useState } from "react";
-import archbishopImg from "@/assets/archbishop-portrait.webp";
 import coatOfArms from "@/assets/coat-of-arms.webp";
 import galleryCathedral from "@/assets/gallery-cathedral.webp";
 import galleryInterior from "@/assets/gallery-interior.webp";
@@ -75,8 +74,8 @@ const AnnouncePage = () => {
       {/* Hero */}
       <section className="relative min-h-[75vh] flex items-end overflow-hidden pt-28 md:pt-32 lg:pt-36">
         <img
-          src={archbishopImg}
-          alt="Mgr Isaac Jogues Kodjo Agbéménya Gaglo"
+          src={galleryInterior}
+          alt=""
           className="absolute inset-0 w-full h-full object-cover object-top"
           width={1920}
           height={900}

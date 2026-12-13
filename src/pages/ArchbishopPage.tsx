@@ -3,8 +3,6 @@ import { ArrowLeft, Cross, Mail, Newspaper } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Seo from "@/components/Seo";
-import { usePhotosPublished } from "@/hooks/usePhotosPublished";
-import archbishopImg from "@/assets/gaglo-officiel-portrait.webp";
 import armoiries from "@/assets/armoiries-mgr-gaglo.webp";
 import galleryCathedral from "@/assets/gallery-cathedral.webp";
 import galleryInterior from "@/assets/gallery-interior.webp";
@@ -30,15 +28,9 @@ const archbishopList = emerites.filter((e) => e.basePath === "archeveques-emerit
 const adminList = emerites.filter((e) => e.basePath === "administrateur-apostolique");
 
 const ArchbishopPage = () => {
-  const { published: photosPublished } = usePhotosPublished();
   const galleryImages = [
     {
-      src: photosPublished ? archbishopImg : armoiries,
-      alt: photosPublished
-        ? "Portrait officiel de Mgr Gaglo"
-        : "Armoiries épiscopales de Mgr Isaac Jogues Gaglo — In finem dilexit eos",
-      caption: photosPublished ? "Portrait officiel" : "Armoiries épiscopales",
-      contain: !photosPublished,
+      src: armoiries, alt: "Armoiries épiscopales de Mgr Gaglo", caption: "Armoiries épiscopales", contain: true,
     },
     ...cathedralGallery.map((g) => ({ ...g, contain: false })),
   ];
@@ -58,17 +50,7 @@ const ArchbishopPage = () => {
           <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16">
             <div className="relative w-64 md:w-80 flex-shrink-0">
               <div className="absolute -inset-3 rounded-2xl gold-gradient opacity-20 blur-sm" />
-              {photosPublished ? (
-                <img
-                  src={archbishopImg}
-                  alt="Son Excellence Mgr Isaac Jogues Kodjo Agbéménya Gaglo"
-                  style={{ objectPosition: "center top" }}
-                  className="relative w-full rounded-2xl shadow-xl object-cover aspect-[3/4]"
-                  loading="eager"
-                  decoding="async"
-                />
-              ) : (
-                <div className="relative w-full rounded-2xl shadow-xl bg-ivory border border-gold-light/30 aspect-[3/4] flex items-center justify-center p-5">
+              <div className="relative w-full rounded-2xl shadow-xl bg-ivory border border-gold-light/30 aspect-[3/4] flex items-center justify-center p-5">
                   <img
                     src={armoiries}
                     alt="Armoiries épiscopales de Mgr Isaac Jogues Kodjo Agbéménya Gaglo — In finem dilexit eos"
@@ -77,7 +59,6 @@ const ArchbishopPage = () => {
                     decoding="async"
                   />
                 </div>
-              )}
             </div>
             <div className="text-center md:text-left flex-1">
               <div className="inline-flex items-center gap-2 mb-4 px-3 py-1.5 rounded-full border border-gold-light/30 bg-gold/10">

@@ -175,7 +175,7 @@ const Navbar = () => {
 
 
           {/* Desktop menu */}
-          <ul className="hidden lg:flex items-center gap-0.5">
+          <ul className="hidden xl:flex items-center gap-0.5">
             {menuItems.map((item) => {
               const active = isActive(item.href) || item.children?.some((c) => isActive(c.href));
               const hasChildren = !!item.children?.length;
@@ -316,7 +316,7 @@ const Navbar = () => {
             </button>
             <button
               onClick={() => setOpen(!open)}
-              className="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded-full text-navy-dark/80 hover:text-gold-dark hover:bg-gold/10 transition-colors"
+              className="xl:hidden w-10 h-10 inline-flex items-center justify-center rounded-full text-navy-dark/80 hover:text-gold-dark hover:bg-gold/10 transition-colors"
               aria-label="Menu" aria-expanded={open}
             >
               {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -326,7 +326,7 @@ const Navbar = () => {
 
         {/* Mobile menu */}
         {open && (
-          <div className="lg:hidden bg-ivory border-t border-gold-light/30 animate-fade-in max-h-[calc(100vh-7rem)] overflow-y-auto">
+          <div className="xl:hidden bg-ivory border-t border-gold-light/30 animate-fade-in max-h-[calc(100vh-7rem)] overflow-y-auto">
             <ul className="px-4 py-4 space-y-1">
               {menuItems.map((item) => {
                 const hasChildren = !!item.children?.length;
