@@ -31,6 +31,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           category: string
@@ -76,7 +77,7 @@ export type Database = {
           created_at: string
           excerpt: string | null
           featured_order: number
-          gallery_urls: Json
+          gallery_urls: NonNullable<Json>
           id: string
           is_featured: boolean
           is_pinned: boolean
@@ -92,6 +93,7 @@ export type Database = {
           updated_at: string
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           article_type?: string | null
           author_id?: string | null
@@ -102,7 +104,7 @@ export type Database = {
           created_at?: string
           excerpt?: string | null
           featured_order?: number
-          gallery_urls?: Json
+          gallery_urls?: NonNullable<Json>
           id?: string
           is_featured?: boolean
           is_pinned?: boolean
@@ -128,7 +130,7 @@ export type Database = {
           created_at?: string
           excerpt?: string | null
           featured_order?: number
-          gallery_urls?: Json
+          gallery_urls?: NonNullable<Json>
           id?: string
           is_featured?: boolean
           is_pinned?: boolean
@@ -154,6 +156,7 @@ export type Database = {
           person_id: string
           source: string
         }
+        ComputedFields: never
         Insert: {
           confirmed?: boolean
           id?: string
@@ -186,6 +189,7 @@ export type Database = {
           label: string
           official_label: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           display_order: number
@@ -213,6 +217,7 @@ export type Database = {
           new_data: Json | null
           old_data: Json | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -241,7 +246,7 @@ export type Database = {
           decree: string | null
           duration_years: number | null
           ends_on: string | null
-          expected_counts: Json
+          expected_counts: NonNullable<Json>
           historical: boolean
           id: string
           president_name: string
@@ -251,12 +256,13 @@ export type Database = {
           status: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           decree?: string | null
           duration_years?: number | null
           ends_on?: string | null
-          expected_counts?: Json
+          expected_counts?: NonNullable<Json>
           historical?: boolean
           id?: string
           president_name: string
@@ -271,7 +277,7 @@ export type Database = {
           decree?: string | null
           duration_years?: number | null
           ends_on?: string | null
-          expected_counts?: Json
+          expected_counts?: NonNullable<Json>
           historical?: boolean
           id?: string
           president_name?: string
@@ -299,6 +305,7 @@ export type Database = {
           source: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           category_id?: string | null
           congregation?: string | null
@@ -366,6 +373,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -395,6 +403,7 @@ export type Database = {
           validity_label: string | null
           verification: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           doyenne?: string | null
@@ -454,6 +463,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -484,6 +494,7 @@ export type Database = {
           slug: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -525,6 +536,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -580,6 +592,7 @@ export type Database = {
           updated_at: string
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           album?: string
           caption?: string | null
@@ -617,6 +630,7 @@ export type Database = {
           paroisse_id: string | null
           type_celebration: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           heure?: string | null
@@ -669,6 +683,7 @@ export type Database = {
           youtube_url: string
           youtube_video_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -713,6 +728,7 @@ export type Database = {
           uploaded_by: string | null
           url: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -751,6 +767,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_order?: number
@@ -788,6 +805,7 @@ export type Database = {
           updated_at: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           category?: string | null
@@ -833,6 +851,7 @@ export type Database = {
           role: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_order?: number
@@ -880,6 +899,7 @@ export type Database = {
           role: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           display_order?: number | null
@@ -910,6 +930,7 @@ export type Database = {
           role: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           display_order?: number | null
@@ -942,6 +963,7 @@ export type Database = {
           role: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           created_at?: string
@@ -977,6 +999,7 @@ export type Database = {
           role: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           display_order?: number | null
@@ -1013,6 +1036,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           day_of_week: string
@@ -1092,6 +1116,7 @@ export type Database = {
           whatsapp: string | null
           youtube: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           adoration?: string | null
@@ -1208,6 +1233,7 @@ export type Database = {
           whatsapp: string | null
           youtube: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           adoration?: string | null
@@ -1298,6 +1324,7 @@ export type Database = {
           updated_at: string | null
           youtube: string | null
         }
+        ComputedFields: never
         Insert: {
           autres_horaires?: string | null
           created_at?: string | null
@@ -1345,6 +1372,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -1376,6 +1404,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -1408,6 +1437,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -1444,6 +1474,7 @@ export type Database = {
           text_value: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bool_value?: boolean
           created_at?: string
@@ -1467,6 +1498,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1497,6 +1529,7 @@ export type Database = {
           status: string | null
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           decree?: string | null
           duration_years?: number | null
@@ -1536,6 +1569,7 @@ export type Database = {
           official_number: number | null
           status: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "conseil_participations_category_id_fkey"
@@ -1570,6 +1604,7 @@ export type Database = {
           pastoral_role: string | null
           validity_label: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "conseil_structures_participation_id_fkey"
@@ -1605,6 +1640,7 @@ export type Database = {
           type_celebration: string | null
           youtube: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
