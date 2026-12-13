@@ -1,7 +1,7 @@
 import { formation, equipe, institution } from "@/data/responsabilites";
 import { directeurCentreChrist } from "@/data/diocese";
 import SectionPage from "@/components/services/ServicePage";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import InstitutionDirectory from "@/components/services/InstitutionDirectory";
 import { SectionTitle } from "@/components/services/ServiceBlocks";
 
 type Oeuvre = { title: string; lead?: string; desc?: string };
@@ -57,25 +57,7 @@ const OeuvresDiocesainesPage = () => (
   >
 
     <SectionTitle kicker="Institutions">Grandes œuvres et directions</SectionTitle>
-    <Accordion type="multiple" className="space-y-3">
-      {groups.map((g) => (
-        <AccordionItem key={g.title} value={g.title} className="rounded-2xl bg-card border border-border overflow-hidden">
-          <AccordionTrigger className="px-5 md:px-6 hover:no-underline text-left">
-            <span className="font-serif font-semibold text-foreground">{g.title}</span>
-          </AccordionTrigger>
-          <AccordionContent className="px-5 md:px-6 pb-5">
-            <div className="grid sm:grid-cols-2 gap-3">
-              {g.items.map((it) => (
-                <div key={it.title} className="p-4 rounded-xl bg-ivory border border-border">
-                  <p className="font-serif font-semibold text-foreground text-sm leading-snug">{it.title}</p>
-                  {it.lead && <p className="text-xs text-gold-dark mt-1.5">{it.lead}</p>}
-                </div>
-              ))}
-            </div>
-          </AccordionContent>
-        </AccordionItem>
-      ))}
-    </Accordion>
+    <InstitutionDirectory groups={groups} />
   </SectionPage>
 );
 
