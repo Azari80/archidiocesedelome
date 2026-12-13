@@ -1,3 +1,4 @@
+import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Heart, HandHeart, Users, GraduationCap, Church, Stethoscope, Sprout, Mail, Phone, CreditCard, Smartphone } from "lucide-react";
@@ -14,6 +15,7 @@ const oeuvres = [
 const ContribuerPage = () => {
   return (
     <div className="min-h-screen bg-background">
+      <Seo title="Contribuer — Archidiocèse de Lomé" description="Découvrez comment soutenir les projets et les œuvres de l’Archidiocèse de Lomé." />
       <Navbar />
 
       <section className="relative pt-32 md:pt-36 pb-12 md:pb-16 px-4 bg-navy-dark text-primary-foreground">

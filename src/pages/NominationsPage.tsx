@@ -1,3 +1,4 @@
+import Seo from "@/components/Seo";
 import { useMemo, useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -29,6 +30,7 @@ const NominationsPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo title="Nominations diocésaines — Archidiocèse de Lomé" description="Consultez les nominations et les actes officiels de l’Archidiocèse de Lomé." />
       <Navbar />
 
       <section className="relative pt-32 md:pt-36 pb-12 md:pb-16 px-4 bg-navy-dark text-primary-foreground">

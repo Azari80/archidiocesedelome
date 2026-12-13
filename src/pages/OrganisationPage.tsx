@@ -1,3 +1,4 @@
+import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BackButton from "@/components/BackButton";
@@ -46,6 +47,7 @@ const organes = [
 const OrganisationPage = () => {
   return (
     <div className="min-h-screen bg-background">
+      <Seo title="Organisation diocésaine — Archidiocèse de Lomé" description="Découvrez la curie, les conseils et les organismes de l’Archidiocèse de Lomé." />
       <Navbar />
 
       <section className="relative pt-32 md:pt-36 pb-12 md:pb-16 px-4 bg-navy-dark text-primary-foreground">

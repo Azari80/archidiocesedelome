@@ -198,3 +198,19 @@
   0% { background-position: -200% center; }
   100% { background-position: 200% center; }
 }
+
+/* Garder les cibles du clavier visibles sous la navigation fixe. */
+html { scroll-padding-top: calc(8rem + var(--topbar-h, 0px)); }
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #174d86 !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

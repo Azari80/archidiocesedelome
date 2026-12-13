@@ -173,6 +173,8 @@ export const useArticleBySlug = (slug: string | undefined) => {
     }
     let cancelled = false;
     (async () => {
+      setLoading(true);
+      setArticle(fallbackArticles.find((a) => a.slug === slug));
       const { data, error } = await supabase
         .from("articles")
         .select("*")

@@ -53,7 +53,7 @@ const LiveSection = () => {
               <button
                 onClick={() => setPlaying(true)}
                 className="absolute inset-0 w-full h-full group/play"
-                aria-label="Lancer la lecture en direct"
+                aria-label="Cliquer pour lancer la diffusion"
               >
                 <img
                   src={ready ? thumbnail : undefined}
