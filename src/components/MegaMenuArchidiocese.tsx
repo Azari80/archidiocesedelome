@@ -1,16 +1,16 @@
 import { Link } from "react-router-dom";
 import { ChevronRight, ArrowRight } from "lucide-react";
-import curieImg from "@/assets/organisation/curie.webp";
-import conseilImg from "@/assets/organisation/conseil-presbyteral.webp";
-import cdaeImg from "@/assets/organisation/cdae.webp";
-import oeuvresImg from "@/assets/organisation/oeuvres.webp";
-import liturgieImg from "@/assets/services/liturgie.webp";
-import communicationsImg from "@/assets/services/communications.webp";
-import santeImg from "@/assets/services/sante.webp";
-import jeunesImg from "@/assets/services/jeunes.webp";
-import ecoleImg from "@/assets/services/ecole.webp";
-import ocdiImg from "@/assets/services/ocdi.webp";
-import familleImg from "@/assets/services/famille.webp";
+import curieImg from "@/assets/chapelle.svg";
+import conseilImg from "@/assets/calice.svg";
+import cdaeImg from "@/assets/olivier.svg";
+import oeuvresImg from "@/assets/chapelle.svg";
+import liturgieImg from "@/assets/calice.svg";
+import communicationsImg from "@/assets/chapelle.svg";
+import santeImg from "@/assets/olivier.svg";
+import jeunesImg from "@/assets/calice.svg";
+import ecoleImg from "@/assets/olivier.svg";
+import ocdiImg from "@/assets/olivier.svg";
+import familleImg from "@/assets/olivier.svg";
 import cathedralImg from "@/assets/hero-cathedral-800.webp";
 
 type Item = { label: string; href: string };

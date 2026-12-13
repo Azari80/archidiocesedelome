@@ -77,7 +77,7 @@ const fetchHomeArticles = async (): Promise<Article[]> => {
   return (data ?? []).map(toArticle);
 };
 
-const useHomeArticlesQuery = () =>
+export const useHomeArticlesQuery = () =>
   useQuery({
     queryKey: ["home-articles"],
     queryFn: fetchHomeArticles,

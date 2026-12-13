@@ -25,58 +25,6 @@ export type AppEvent = {
 
 const monthsShort = ["Jan", "Fév", "Mar", "Avr", "Mai", "Juin", "Juil", "Août", "Sep", "Oct", "Nov", "Déc"];
 
-const fallbackEvents: AppEvent[] = [
-  {
-    id: "fb-1",
-    title: "Messe chrismale",
-    description:
-      "Célébration de la Messe chrismale avec le presbyterium diocésain, les consacrés et les fidèles de l'Archidiocèse.",
-    location: "Cathédrale du Sacré-Cœur de Lomé",
-    startDate: new Date("2026-03-31T10:00:00Z"),
-    eventType: "Liturgie",
-    galleryImages: [],
-    featured: false,
-    displayOrder: 0,
-    date: "31",
-    month: "Mar",
-    time: "10h00",
-    fullDate: "31 mars 2026",
-  },
-  {
-    id: "fb-2",
-    title: "Prise de possession canonique du siège métropolitain",
-    description:
-      "Prise de possession canonique de Son Excellence Mgr Isaac Jogues Kodjo Agbéménya Gaglo comme Archevêque métropolitain de Lomé.",
-    location: "Cathédrale du Sacré-Cœur de Lomé",
-    startDate: new Date("2026-05-30T09:00:00Z"),
-    eventType: "Événement majeur",
-    galleryImages: [],
-    featured: false,
-    displayOrder: 0,
-    date: "30",
-    month: "Mai",
-    time: "9h00",
-    fullDate: "30 mai 2026",
-  },
-  {
-    id: "fb-3",
-    title: "Journées Nationales de la Jeunesse",
-    description:
-      "Rassemblement national des jeunes autour du thème : « Prenez courage. Moi, j'ai vaincu le monde » (Jn 16, 33).",
-    location: "Archidiocèse de Lomé",
-    startDate: new Date("2026-07-30T08:00:00Z"),
-    endDate: new Date("2026-08-02T20:00:00Z"),
-    eventType: "Rassemblement",
-    galleryImages: [],
-    featured: false,
-    displayOrder: 0,
-    date: "30",
-    month: "Juil",
-    time: "Du 30 juillet au 2 août 2026",
-    fullDate: "30 juillet — 2 août 2026",
-  },
-];
-
 const formatTime = (d: Date) =>
   d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }).replace(":", "h");
 
@@ -119,7 +67,7 @@ export const mapEvent = (e: EventSummary): AppEvent => {
 };
 
 export const useEvents = (limit = 6, enabled = true) => {
-  const [events, setEvents] = useState<AppEvent[]>(fallbackEvents);
+  const [events, setEvents] = useState<AppEvent[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -132,7 +80,7 @@ export const useEvents = (limit = 6, enabled = true) => {
         .select("id,title,description,location,start_date,end_date,event_type,image_url,featured,display_order")
         .eq("status", "published")
         .or(`publish_at.is.null,publish_at.lte.${nowIso}`)
-        .gte("start_date", new Date(Date.now() - 24 * 3600 * 1000).toISOString())
+        .gte("start_date", nowIso)
         .order("featured", { ascending: false })
         .order("display_order", { ascending: true })
         .order("start_date", { ascending: true })

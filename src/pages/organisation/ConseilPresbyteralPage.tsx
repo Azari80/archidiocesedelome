@@ -3,7 +3,7 @@ import { conseilPresbyteral } from "@/data/diocese";
 import { useMemo, useState } from "react";
 import { Search, Crown } from "lucide-react";
 import { HeroBanner } from "@/components/services/ServiceBlocks";
-import img from "@/assets/organisation/conseil-presbyteral.webp";
+import img from "@/assets/calice.svg";
 import { useConseilPresbyteral } from '@/hooks/useConseilPresbyteral';
 import { CouncilComposition } from '@/components/conseil/CouncilComposition';
 

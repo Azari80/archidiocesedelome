@@ -2,7 +2,7 @@ import SectionPage from "@/components/SectionPage";
 import { servicesData } from "@/data/diocese";
 import { HeroBanner, SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
 import { MapPin, Phone, Mail, HandHeart } from "lucide-react";
-import img from "@/assets/services/ocdi.webp";
+import img from "@/assets/olivier.svg";
 
 const OcdiPage = () => {
   const s = servicesData.caritas;

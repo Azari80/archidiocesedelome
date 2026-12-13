@@ -2,7 +2,7 @@ import { useNearViewport } from "@/hooks/useNearViewport";
 import { Link } from "react-router-dom";
 import { CalendarDays, UserRound, Radio, Images, ArrowRight } from "lucide-react";
 import cathedral from "@/assets/hero-cathedral-800.webp";
-import portrait from "@/assets/gaglo-officiel-portrait.webp";
+import portrait from "@/assets/armoiries-gaglo.webp";
 import mass from "@/assets/gallery-mass.webp";
 import choir from "@/assets/gallery-choir.webp";
 
@@ -43,7 +43,7 @@ const EventHighlightSection = () => {
                   src={ready ? c.image : undefined}
                   alt={c.title}
                   loading="lazy" decoding="async"
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] group-hover:scale-110"
+                  className="absolute inset-0 w-full h-full object-contain transition-transform duration-[1200ms] group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-dark via-navy-dark/55 to-navy-dark/10" />
                 <div className="absolute top-4 left-4 w-10 h-10 rounded-full gold-gradient flex items-center justify-center shadow-lg">

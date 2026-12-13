@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import SectionPage from "@/components/SectionPage";
 import ShareButtons from "@/components/ShareButtons";
 import { Quote, ArrowRight } from "lucide-react";
-import portrait from "@/assets/gaglo-officiel-portrait.webp";
+import portrait from "@/assets/armoiries-gaglo.webp";
 
 const ArchbishopMessagePage = () => (
   <SectionPage
@@ -20,9 +20,9 @@ const ArchbishopMessagePage = () => (
         <div className="flex flex-col sm:flex-row items-center gap-6 mb-8 pb-8 border-b border-border">
           <img
             src={portrait}
-            alt="Mgr Isaac Jogues Kodjo Agbéménya Gaglo"
+            alt="Armoiries de Mgr Gaglo"
             style={{ objectPosition: "center top" }}
-            className="w-28 h-36 object-cover rounded-xl shadow-md flex-shrink-0"
+            className="w-28 h-36 object-contain rounded-xl shadow-md flex-shrink-0"
           />
           <div className="text-center sm:text-left">
             <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-gold-dark mb-1">

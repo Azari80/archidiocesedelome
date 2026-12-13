@@ -1,7 +1,7 @@
 import SectionPage from "@/components/SectionPage";
 import { HeroBanner, SectionTitle } from "@/components/services/ServiceBlocks";
 import { Globe2 } from "lucide-react";
-import img from "@/assets/services/missions.webp";
+import img from "@/assets/olivier.svg";
 
 import { zones } from "@/data/responsabilites";
 import { Link } from "react-router-dom";

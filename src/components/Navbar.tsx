@@ -88,7 +88,7 @@ const Navbar = () => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         if (!event.repeat) setSearchOpen((value) => !value);
-      } else if (event.key === "Escape") setSearchOpen(false);
+      } else if (event.key === "Escape") { setSearchOpen(false); setOpen(false); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -112,16 +112,8 @@ const Navbar = () => {
   const scheduleCloseNested = () => { clearNestedTimer(); nestedTimer.current = setTimeout(() => { setOpenNested(null); }, CLOSE_DELAY); };
   const closeAllMenus = () => { clearSubTimer(); clearNestedTimer(); setOpenSub(null); setOpenNested(null); };
 
-  return (
-    <>
-      {searchOpen && (
-        <Suspense fallback={<span role="status" className="fixed top-3 right-3 z-[200] rounded bg-ivory p-3">Chargement de la recherche…</span>}>
-          <SearchDialog open onOpenChange={setSearchOpen} />
-        </Suspense>
-      )}
-      <nav className="fixed left-0 right-0 z-[100] bg-ivory/90 backdrop-blur-xl border-b border-gold-light/30 shadow-[0_2px_20px_-8px_hsl(var(--gold)/0.15)]" style={{ top: "var(--topbar-h, 0px)" }}>
-        {/* Top utility bar */}
-        <div className="bg-navy-dark text-primary-foreground/90 text-xs">
+  const utilityBar = (
+    <div className="bg-navy-dark text-primary-foreground/90 text-xs">
           <div className="max-w-7xl mx-auto px-4 h-9 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 md:gap-5">
               <Link to="/contact" aria-label="Nous joindre" className="inline-flex items-center gap-1.5 hover:text-gold-light transition-colors">
@@ -147,10 +139,20 @@ const Navbar = () => {
             </div>
           </div>
         </div>
+  );
 
-        <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-16 md:h-[4.5rem] lg:h-20">
+  return (
+    <>
+      {searchOpen && (
+        <Suspense fallback={<span role="status" className="fixed top-3 right-3 z-[200] rounded bg-ivory p-3">Chargement de la recherche…</span>}>
+          <SearchDialog open onOpenChange={setSearchOpen} />
+        </Suspense>
+      )}
+      <nav className="fixed left-0 right-0 z-[100] bg-ivory/90 backdrop-blur-xl border-b border-gold-light/30 shadow-[0_2px_20px_-8px_hsl(var(--gold)/0.15)]" style={{ top: "var(--topbar-h, 0px)" }}>
+        <div className="hidden lg:block">{utilityBar}</div>
+        <div className="max-w-7xl mx-auto px-2 sm:px-4 flex items-center justify-between h-16 md:h-[4.5rem] lg:h-20">
           {/* Logo — institutional medallion */}
-          <Link to="/" className="flex items-center gap-3 md:gap-4 group" onClick={() => setOpen(false)}>
+          <Link to="/" className="flex items-center gap-1.5 sm:gap-3 md:gap-4 group" onClick={() => setOpen(false)}>
             <div className="relative shrink-0">
               <div className="absolute -inset-[2px] rounded-full bg-gradient-to-br from-gold via-gold-light to-gold-dark opacity-60 group-hover:opacity-90 transition-opacity blur-[1px]" />
               <div className="relative w-11 h-11 md:w-[3.25rem] md:h-[3.25rem] lg:w-14 lg:h-14 rounded-full bg-gradient-to-b from-ivory to-background ring-1 ring-gold-light/40 shadow-[inset_0_1px_2px_rgba(255,255,255,0.6),0_2px_8px_-2px_hsl(var(--gold)/0.25)] overflow-hidden flex items-center justify-center">
@@ -175,18 +177,18 @@ const Navbar = () => {
 
 
           {/* Desktop menu */}
-          <ul className="hidden lg:flex items-center gap-0.5">
+          <ul className="hidden lg:flex whitespace-nowrap items-center gap-0.5">
             {menuItems.map((item) => {
               const active = isActive(item.href) || item.children?.some((c) => isActive(c.href));
               const hasChildren = !!item.children?.length;
               if (item.highlight) {
                 return (
-                  <li key={item.label} className="ml-2">
+                  <li key={item.label} className="ml-1 xl:ml-2">
                     <Link
                       to={item.href}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full gold-gradient text-navy-dark text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-opacity shadow-sm"
+                      className="inline-flex items-center gap-1.5 px-3 xl:px-4 py-2 rounded-full gold-gradient text-navy-dark text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-opacity shadow-sm"
                     >
-                      <Heart className="w-3.5 h-3.5" /> {item.label}
+                      <Heart className="w-3.5 h-3.5" /><span className="xl:hidden">Contribuer</span><span className="hidden xl:inline">{item.label}</span>
                     </Link>
                   </li>
                 );
@@ -209,7 +211,7 @@ const Navbar = () => {
                     to={item.href}
                     aria-expanded={hasChildren ? openSub === item.label : undefined}
                     onFocus={() => { if (hasChildren) openSubMenu(item.label); }}
-                    className={`relative inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold tracking-[0.12em] uppercase transition-colors ${
+                    className={`relative inline-flex items-center gap-1 px-1.5 xl:px-3 py-2 text-xs font-semibold tracking-wide xl:tracking-[0.12em] uppercase transition-colors ${
                       active ? "text-gold-dark" : "text-navy-dark/80 hover:text-gold-dark"
                     }`}
                   >
@@ -316,17 +318,26 @@ const Navbar = () => {
             </button>
             <button
               onClick={() => setOpen(!open)}
-              className="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded-full text-navy-dark/80 hover:text-gold-dark hover:bg-gold/10 transition-colors"
+              className="lg:hidden shrink-0 px-2 h-10 inline-flex gap-1 items-center justify-center rounded-lg bg-navy-dark text-white font-semibold text-xs hover:text-gold-dark hover:bg-gold/10 transition-colors"
               aria-label="Menu" aria-expanded={open}
             >
-              {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {open ? <X size={17} /> : <Menu size={17} />} Menu
             </button>
           </div>
         </div>
 
+        <div className="lg:hidden flex h-9 items-stretch justify-evenly bg-navy-dark text-white text-xs sm:text-sm font-medium">
+          {menuItems.filter(item => !item.highlight).map(item => (
+            <Link key={item.href} to={item.href} onClick={() => setOpen(false)}
+              className={`items-center px-1 hover:text-gold-light focus-visible:text-gold-light ${["Accueil", "Ressources"].includes(item.label) ? "hidden sm:flex" : "flex"}`}>
+              {item.label === "Centre Média" ? "Médias" : item.label}
+            </Link>
+          ))}
+        </div>
         {/* Mobile menu */}
         {open && (
           <div className="lg:hidden bg-ivory border-t border-gold-light/30 animate-fade-in max-h-[calc(100vh-7rem)] overflow-y-auto">
+            {utilityBar}
             <ul className="px-4 py-4 space-y-1">
               {menuItems.map((item) => {
                 const hasChildren = !!item.children?.length;

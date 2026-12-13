@@ -14,7 +14,7 @@ const toGCalDate = (d: Date) =>
 
 const AgendaSection = () => {
   const { ref, ready } = useNearViewport<HTMLElement>();
-  const { events } = useEvents(6, ready);
+  const { events, loading } = useEvents(6, ready);
 
   const addToCalendar = (event: AppEvent) => {
     const start = toGCalDate(event.startDate);
@@ -36,6 +36,7 @@ const AgendaSection = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {!loading && !events.length && <p className="col-span-full text-center">Aucun prochain rendez-vous à afficher.</p>}
           {events.map((ev) => {
             const isReal = !ev.id.startsWith("fb-");
             return (

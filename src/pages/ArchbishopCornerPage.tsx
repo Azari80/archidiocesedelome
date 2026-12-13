@@ -3,7 +3,7 @@ import SectionPage from "@/components/SectionPage";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useArchbishopPosts, type ArchbishopCategory, type ArchbishopPost } from "@/hooks/useArchbishopPosts";
 import { CalendarDays, BookOpen, Mic, ScrollText, FileText, MessageCircle, Download, ArrowRight } from "lucide-react";
-import archbishopImg from "@/assets/gaglo-officiel-portrait.webp";
+import archbishopImg from "@/assets/armoiries-gaglo.webp";
 
 const TABS: { key: ArchbishopCategory; label: string; Icon: typeof CalendarDays }[] = [
   { key: "agenda", label: "Agenda", Icon: CalendarDays },
@@ -141,9 +141,9 @@ const ArchbishopCornerPage = () => (
     <div className="flex flex-col md:flex-row items-center gap-8 mb-10 p-6 md:p-8 rounded-2xl bg-card border border-border">
       <img
         src={archbishopImg}
-        alt="Mgr Gaglo"
+        alt="Armoiries de Mgr Gaglo"
         style={{ objectPosition: "center top" }}
-        className="w-32 md:w-40 aspect-[3/4] object-cover rounded-xl shadow-lg"
+        className="w-32 md:w-40 aspect-[3/4] object-contain rounded-xl shadow-lg"
       />
       <div className="text-center md:text-left">
         <p className="text-[11px] font-bold tracking-[0.18em] uppercase text-gold-dark mb-2">Archevêque métropolitain</p>

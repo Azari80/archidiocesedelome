@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450">
+  <defs>
+    <radialGradient id="light"><stop stop-color="#753c49"/><stop offset="1" stop-color="#311629"/></radialGradient>
+    <g id="ray"><path d="M0 -90 Q-74 -146 0 -192 Q74 -146 0 -90Z"/><path d="M0 -115 Q-38 -146 0 -174 Q38 -146 0 -115Z"/><path d="M0 -200V-700" opacity=".45"/></g>
+    <g id="quarter"><use href="#ray"/><use href="#ray" transform="rotate(30)"/><use href="#ray" transform="rotate(60)"/></g>
+    <g id="arch"><path d="M-110 255V0Q-110 -100 0 -163Q110 -100 110 0V255M-97 255V0Q-97 -88 0 -148Q97 -88 97 0V255"/><circle r="42"/><path d="M0 -42V255M-42 0V255M42 0V255"/></g>
+  </defs>
+  <rect width="1200" height="450" fill="url(#light)"/>
+  <g transform="translate(600 225)" stroke="#eac781" fill="none">
+    <g opacity=".45"><use href="#arch" x="-360"/><use href="#arch" x="360"/><use href="#arch" x="-580"/><use href="#arch" x="580"/></g>
+    <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/><use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+    <circle r="200"/><circle r="195"/><circle r="86"/><circle r="78"/>
+    <path d="M0 -59V59M-36 -20H36" stroke-width="7"/>
+  </g>
+</svg>

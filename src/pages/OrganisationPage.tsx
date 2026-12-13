@@ -4,12 +4,12 @@ import Footer from "@/components/Footer";
 import BackButton from "@/components/BackButton";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import imgCurie from "@/assets/organisation/curie.webp";
-import imgConseil from "@/assets/organisation/conseil-presbyteral.webp";
-import imgLiturgie from "@/assets/services/liturgie.webp";
-import imgCdae from "@/assets/organisation/cdae.webp";
+import imgCurie from "@/assets/chapelle.svg";
+import imgConseil from "@/assets/calice.svg";
+import imgLiturgie from "@/assets/calice.svg";
+import imgCdae from "@/assets/olivier.svg";
 
-import imgClerge from "@/assets/services/jeunes-pretres.webp";
+import imgClerge from "@/assets/chapelle.svg";
 
 const organes = [
   {

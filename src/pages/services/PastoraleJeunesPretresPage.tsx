@@ -1,6 +1,6 @@
 import SectionPage from "@/components/SectionPage";
 import { HeroBanner, SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
-import img from "@/assets/services/jeunes-pretres.webp";
+import img from "@/assets/chapelle.svg";
 
 const PastoraleJeunesPretresPage = () => {
   const team = [
