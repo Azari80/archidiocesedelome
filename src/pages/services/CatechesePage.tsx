@@ -1,8 +1,7 @@
-import SectionPage from "@/components/SectionPage";
+import SectionPage from "@/components/services/ServicePage";
 import { servicesData } from "@/data/diocese";
 import { BookOpen, MapPin } from "lucide-react";
-import { HeroBanner, SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
-import img from "@/assets/chapelle.svg";
+import { SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
 
 const CatechesePage = () => {
   const s = servicesData.catechese;
@@ -17,7 +16,6 @@ const CatechesePage = () => {
         { label: "Catéchèse" },
       ]}
     >
-      <HeroBanner image={img} alt="Catéchèse paroissiale" />
 
       <section className="rounded-2xl bg-navy-dark text-primary-foreground p-7 md:p-9 relative overflow-hidden mb-12">
         <div className="absolute top-0 left-0 right-0 h-1 gold-gradient" />

@@ -7,7 +7,7 @@ export const equipe = (place: string) =>
 export const formation = Array.from(new Set(records.filter(r => r.category === "Formation").map(r => r.place)))
   .map(title => ({
     title,
-    lead: (title.includes("UCAO-UUT") ? "R.P. Charles KUZO · Secrétaire général / " : "") + equipe(title),
+    lead: equipe(title),
   }));
 export const zones = records.filter(r => r.category === "Coordination")
   .map(r => ({ region: r.place, responsable: r.name }));

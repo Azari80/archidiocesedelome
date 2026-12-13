@@ -1,8 +1,7 @@
-import SectionPage from "@/components/SectionPage";
+import SectionPage from "@/components/services/ServicePage";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { HeroBanner, SectionTitle } from "@/components/services/ServiceBlocks";
+import { SectionTitle } from "@/components/services/ServiceBlocks";
 import { oeuvresData } from "@/data/diocese";
-import img from "@/assets/chapelle.svg";
 
 const SecretariatsGenerauxPage = () => (
   <SectionPage
@@ -15,7 +14,6 @@ const SecretariatsGenerauxPage = () => (
       { label: "Secrétariats généraux" },
     ]}
   >
-    <HeroBanner image={img} alt="Bibles et registres" />
 
     <SectionTitle kicker="Organisation">Conseils, secrétariats et institutions</SectionTitle>
     <Accordion type="multiple" className="space-y-3">

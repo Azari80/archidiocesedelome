@@ -1,9 +1,8 @@
 import { formation, equipe, institution } from "@/data/responsabilites";
 import { directeurCentreChrist } from "@/data/diocese";
-import SectionPage from "@/components/SectionPage";
+import SectionPage from "@/components/services/ServicePage";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { HeroBanner, SectionTitle } from "@/components/services/ServiceBlocks";
-import img from "@/assets/chapelle.svg";
+import { SectionTitle } from "@/components/services/ServiceBlocks";
 
 type Oeuvre = { title: string; lead?: string; desc?: string };
 
@@ -56,7 +55,6 @@ const OeuvresDiocesainesPage = () => (
       { label: "Œuvres diocésaines" },
     ]}
   >
-    <HeroBanner image={img} alt="Église catholique" />
 
     <SectionTitle kicker="Institutions">Grandes œuvres et directions</SectionTitle>
     <Accordion type="multiple" className="space-y-3">

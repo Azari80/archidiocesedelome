@@ -1,8 +1,7 @@
-import SectionPage from "@/components/SectionPage";
+import SectionPage from "@/components/services/ServicePage";
 import { servicesData } from "@/data/diocese";
-import { HeroBanner, SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
+import { SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
 import { MapPin, Phone, Mail, HandHeart } from "lucide-react";
-import img from "@/assets/olivier.svg";
 
 const OcdiPage = () => {
   const s = servicesData.caritas;
@@ -17,7 +16,6 @@ const OcdiPage = () => {
         { label: "OCDI / DHI" },
       ]}
     >
-      <HeroBanner image={img} alt="Action de l'OCDI auprès des familles" />
 
       <div className="grid md:grid-cols-2 gap-8 mb-10">
         <section>

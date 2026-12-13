@@ -1,7 +1,6 @@
-import SectionPage from "@/components/SectionPage";
+import SectionPage from "@/components/services/ServicePage";
 import { servicesData } from "@/data/diocese";
-import { HeroBanner, SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
-import img from "@/assets/olivier.svg";
+import { SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
 
 const PastoraleFamillePage = () => {
   const fam = servicesData.pastorales.sections.find((x) => x.title.includes("famille"))!;
@@ -16,7 +15,6 @@ const PastoraleFamillePage = () => {
         { label: "Pastorale de la famille" },
       ]}
     >
-      <HeroBanner image={img} alt="Famille catholique en prière" />
       <section>
         <SectionTitle kicker="Responsables">Équipe diocésaine</SectionTitle>
         <PeopleGrid people={fam.members} cols={2} />
