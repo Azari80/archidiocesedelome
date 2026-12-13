@@ -1,3 +1,5 @@
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "@/hooks/use-toast";
 import { useState } from "react";
 import { Navigate, Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
@@ -39,7 +41,7 @@ type SectionKey = "conseil" | "articles" | "featured" | "categories" | "events" 
 
 const sections: { key: SectionKey; label: string; icon: typeof Newspaper; adminOnly?: boolean }[] = [
   { key: "conseil", label: "Conseil presbytéral", icon: Users },
-  { key: "articles", label: "Actualités", icon: Newspaper },
+  { key: "articles", label: "Tableau de bord", icon: Newspaper },
   { key: "featured", label: "À la Une", icon: Star },
   { key: "categories", label: "Catégories", icon: Tag },
   { key: "events", label: "Agenda", icon: Calendar },
@@ -57,7 +59,7 @@ const sections: { key: SectionKey; label: string; icon: typeof Newspaper; adminO
 
 const sectionTitles: Record<SectionKey, string> = {
   conseil: "Conseil presbytéral",
-  articles: "Actualités",
+  articles: "Tableau de bord",
   featured: "À la Une de l'accueil",
   categories: "Catégories du Centre Média",
   events: "Agenda",
@@ -95,6 +97,10 @@ const AdminPage = () => {
             Votre compte ({user.email}) ne dispose pas encore des permissions d'édition.
             Veuillez contacter un administrateur de l'Archidiocèse.
           </p>
+          <Button className="mt-6 mr-2" onClick={async () => {
+            const { error } = await supabase.auth.signOut({ scope: "local" });
+            if (error) return toast({ title: "Déconnexion impossible. Réessayez.", variant: "destructive" });
+          }}>Changer de compte</Button>
           <Button asChild variant="outline" className="mt-6">
             <Link to="/"><Home className="w-4 h-4 mr-2" /> Retour au site</Link>
           </Button>
@@ -188,13 +194,13 @@ const AdminPage = () => {
           </SidebarFooter>
         </Sidebar>
 
-        <SidebarInset>
+        <SidebarInset className="min-w-0">
           <header className="h-14 border-b border-border bg-card sticky top-0 z-40 flex items-center gap-3 px-4">
             <SidebarTrigger />
             <div className="h-6 w-px bg-border" />
-            <h1 className="font-serif text-lg font-bold text-navy-dark">{sectionTitles[active]}</h1>
+            <h1 className="font-serif text-lg font-bold text-navy-dark">{sectionTitles[active]}</h1><span className="ml-auto rounded-full bg-navy-dark text-white px-3 py-1 text-xs">{isAdmin ? "Administrateur" : "Éditeur"}</span>
           </header>
-          <main className="p-4 md:p-6 max-w-6xl mx-auto w-full">
+          <main key={user.id} className="p-4 md:p-6 max-w-6xl mx-auto w-full">
             {renderSection()}
           </main>
         </SidebarInset>
