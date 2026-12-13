@@ -1,8 +1,8 @@
-import SectionPage from "@/components/SectionPage";
+import SectionPage from "./AssemblyPage";
 import { curieDiocesaine } from "@/data/diocese";
 import { User } from "lucide-react";
-import { HeroBanner } from "@/components/services/ServiceBlocks";
-import img from "@/assets/chapelle.svg";
+
+
 
 const CuriePage = () => (
   <SectionPage
@@ -15,7 +15,7 @@ const CuriePage = () => (
       { label: "Curie diocésaine" },
     ]}
   >
-    <HeroBanner image={img} alt="Curie diocésaine" />
+    
     <div className="space-y-12">
       {curieDiocesaine.map((sec) => (
         <section key={sec.title}>
