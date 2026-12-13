@@ -1,3 +1,4 @@
+import { useDialogFocus } from "@/hooks/useDialogFocus";
 import { aliases, publishedTeam } from "@/data/annuaire2026";
 import { useEffect, useMemo, useState } from "react";
 import { Search, MapPin, Clock, Church, Phone, Mail, Globe, Facebook, MessageCircle, X, ChevronRight, User, Youtube, Instagram, Music2 } from "lucide-react";
@@ -6,7 +7,7 @@ import Footer from "@/components/Footer";
 import Seo from "@/components/Seo";
 import { useParoissesData, useParoisseDetail } from "@/hooks/useParoisses";
 
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 
 const normalize = (value: string) => value.toLowerCase().normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/[^a-z0-9]+/g, " ").trim();
@@ -28,6 +29,8 @@ const ParoissesPage = () => {
   const selected = paroisses.find(p => p.slug === slug) ?? paroisses.find(p => slug && p.slug === aliases[slug]);
   const { clergy: team, loading: loadingTeam } = useParoisseDetail(selected?.id ?? null);
   const clergy = publishedTeam(team);
+  const dialog = useDialogFocus(Boolean(selected));
+  const path = selected ? "/paroisses/" + encodeURIComponent(selected.slug) : "/paroisses";
   useEffect(() => {
     if (!selected) return;
     const escape = (e: KeyboardEvent) => {
@@ -70,20 +73,21 @@ const ParoissesPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <Seo
-        title="Paroisses et doyennés — Archidiocèse de Lomé"
-        description="Annuaire des paroisses et doyennés de l'Archidiocèse de Lomé : recherchez votre paroisse et accédez à sa fiche détaillée."
+        title={selected ? selected.name + " — Archidiocèse de Lomé" : "Paroisses et doyennés — Archidiocèse de Lomé"}
+        description={selected ? [selected.name, selected.doyenne_name, selected.address, "Horaires des messes et équipe sacerdotale"].filter(Boolean).join(" · ")
+          : "Recherchez une paroisse, une quasi-paroisse ou une communauté de Lomé par nom, localité ou doyenné."}
+        noindex={Boolean(slug && !loading && !error && !selected)}
+        canonicalPath={selected || !slug ? path : undefined}
+        image={selected?.image_url ?? undefined}
         jsonLd={{
           "@context": "https://schema.org",
-          "@type": "CollectionPage",
-          name: "Paroisses de l'Archidiocèse de Lomé",
-          description:
-            "Annuaire des paroisses et doyennés de l'Archidiocèse de Lomé.",
-          url: "https://archidiocesedelome.tg/paroisses",
+          "@type": selected ? "WebPage" : "CollectionPage",
+          name: selected?.name ?? "Paroisses de l’Archidiocèse de Lomé",
+          url: "https://archidiocesedelome.tg" + path,
         }}
       />
       <Navbar />
-
-
+      <main id="contenu">
       {/* Hero */}
       <section className="bg-navy-dark pt-32 md:pt-36 pb-12 px-4">
         <div className="max-w-5xl mx-auto text-center">
@@ -94,7 +98,7 @@ const ParoissesPage = () => {
             </span>
           </div>
           <h1 className="text-3xl md:text-5xl font-serif font-bold text-primary-foreground mb-3">
-            Paroisses de l'<span className="gold-text">Archidiocèse de Lomé</span>
+            {selected ? selected.name : <>Paroisses de l’<span className="gold-text">Archidiocèse de Lomé</span></>}
           </h1>
           <p className="text-primary-foreground/60 text-sm md:text-base max-w-xl mx-auto mb-8">
             Retrouvez une communauté, son équipe et les horaires des messes.
@@ -156,9 +160,9 @@ const ParoissesPage = () => {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {filtered.map((p) => (
-              <button
+              <Link
                 key={p.id}
-                onClick={() => navigate("/paroisses/" + encodeURIComponent(p.slug))}
+                to={"/paroisses/" + encodeURIComponent(p.slug)}
                 className="text-left p-5 shadow-sm border-t-2 hover:border-gold rounded-xl bg-card border border-border card-hover group"
               >
                 <div className="flex items-start gap-3">
@@ -181,16 +185,17 @@ const ParoissesPage = () => {
                   </div>
                   <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-gold-dark transition-colors flex-shrink-0" />
                 </div>
-              </button>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
+      </main>
       {/* Detail dialog */}
       {selected && (
         <div
-          role="dialog" aria-label={selected.name}
+          ref={dialog} role="dialog" aria-label={selected.name}
           aria-modal="true"
           className="fixed inset-0 z-[150] flex items-end md:items-center justify-center p-0 md:p-4 animate-fade-in"
         >
@@ -200,7 +205,7 @@ const ParoissesPage = () => {
               <button
                 onClick={() => navigate("/paroisses", { replace: true })}
                 className="absolute top-4 right-4 w-9 h-9 rounded-full bg-primary-foreground/10 hover:bg-primary-foreground/20 flex items-center justify-center transition-colors"
-                autoFocus aria-label="Fermer"
+                data-initial-focus aria-label="Fermer"
               >
                 <X className="w-4 h-4" />
               </button>

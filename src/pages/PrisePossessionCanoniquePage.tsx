@@ -1,3 +1,4 @@
+import Seo from "@/components/Seo";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -88,6 +89,7 @@ const PrisePossessionCanoniquePage = () => {
       </Helmet>
 
       <TopAnnouncementBar />
+      <Seo title="Prise de possession canonique du 30 mai 2026 — Archidiocèse de Lomé" description="Revivez la prise de possession canonique de Mgr Isaac Jogues Gaglo à Lomé." />
       <Navbar />
 
       {/* HERO */}

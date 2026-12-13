@@ -1,3 +1,4 @@
+import Seo from "@/components/Seo";
 import { ReactNode } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -17,13 +18,15 @@ interface SectionPageProps {
 
 const SectionPage = ({ title, subtitle, intro, breadcrumbs, children }: SectionPageProps) => (
   <div className="min-h-screen bg-background">
+    <Seo title={title + " — Archidiocèse de Lomé"}
+      description={intro || [title, subtitle, "Archidiocèse de Lomé, Togo"].filter(Boolean).join(" · ")} />
     <Navbar />
 
     <section className="relative pt-32 md:pt-36 pb-12 md:pb-16 px-4 bg-navy-dark text-primary-foreground overflow-hidden">
       <div className="absolute inset-0 opacity-[0.04] pointer-events-none" style={{ backgroundImage: "radial-gradient(circle at 20% 20%, white 1px, transparent 1px)", backgroundSize: "24px 24px" }} />
       <div className="relative max-w-5xl mx-auto text-center">
         {breadcrumbs && breadcrumbs.length > 0 && (
-          <nav aria-label="breadcrumb" className="mb-5 flex items-center justify-center flex-wrap gap-1 text-xs text-primary-foreground/60">
+          <nav aria-label="Fil d’Ariane" className="mb-5 flex items-center justify-center flex-wrap gap-1 text-xs text-primary-foreground/60">
             {breadcrumbs.map((c, i) => (
               <span key={i} className="inline-flex items-center gap-1">
                 {c.href ? (
@@ -47,7 +50,7 @@ const SectionPage = ({ title, subtitle, intro, breadcrumbs, children }: SectionP
       </div>
     </section>
 
-    <main className="py-14 md:py-20 px-4 bg-ivory">
+    <main id="contenu" className="py-14 md:py-20 px-4 bg-ivory">
       <div className="max-w-5xl mx-auto prose-justify">
         <div className="mb-6"><BackButton /></div>
         {children}

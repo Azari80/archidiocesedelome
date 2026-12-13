@@ -1,3 +1,4 @@
+import Seo from "@/components/Seo";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Suspense, useEffect } from "react";
@@ -68,16 +69,17 @@ const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
   useEffect(() => {
     if (hash) {
-      setTimeout(() => {
-        const el = document.querySelector(hash);
+      const timer = setTimeout(() => {
+        const el = document.getElementById(hash.slice(1));
         if (el) {
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          el.scrollIntoView({ behavior: "auto", block: "start" });
           return;
         }
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: "auto" });
       }, 80);
+      return () => clearTimeout(timer);
     } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "auto" });
     }
   }, [pathname, hash]);
   return null;
@@ -116,9 +118,9 @@ const App = () => (
         <Analytics />
         <Suspense fallback={<RouteFallback />}>
         <Routes>
-          <Route path="/auth" element={<AuthPage />} />
-          <Route path="/reinitialiser-mot-de-passe" element={<ResetPasswordPage />} />
-          <Route path="/admin" element={<AdminPage />} />
+          <Route path="/auth" element={<><Seo title="Connexion — Archidiocèse de Lomé" noindex /><AuthPage /></>} />
+          <Route path="/reinitialiser-mot-de-passe" element={<><Seo title="Réinitialisation du mot de passe — Archidiocèse de Lomé" noindex /><ResetPasswordPage /></>} />
+          <Route path="/admin" element={<><Seo title="Administration — Archidiocèse de Lomé" noindex /><AdminPage /></>} />
           <Route path="/admin/conseil-presbyteral/apercu/:id" element={<CouncilPreviewPage />} />
           <Route path="/" element={<Index />} />
           <Route path="/nomination-archeveque-lome-2026" element={<AnnouncePage />} />

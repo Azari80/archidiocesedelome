@@ -1,3 +1,4 @@
+import Seo from "@/components/Seo";
 import { useMemo, useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -17,6 +18,7 @@ const ServicesDiocesainsPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo title="Services diocésains — Archidiocèse de Lomé" description="Retrouvez les services de pastorale, de formation et d’accompagnement du diocèse de Lomé." />
       <Navbar />
 
       {/* Hero */}

@@ -1,3 +1,4 @@
+import { useDialogFocus } from "@/hooks/useDialogFocus";
 import records from "@/data/decret249a.json";
 import { publishedTeam } from "@/data/annuaire2026";
 import { useEffect, useMemo, useState } from "react";
@@ -118,6 +119,7 @@ const OEUVRES_ITEMS: StaticEntry[] = oeuvresData.flatMap((g) =>
 );
 
 const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v: boolean) => void }) => {
+  const dialog = useDialogFocus(open);
   const publishedCouncil = useConseilPresbyteral(undefined,open);
   const [parishes, setParishes] = useState<ParoisseEntry[]>([]);
   useEffect(() => {
@@ -185,17 +187,17 @@ const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
     results.arts.length;
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-start justify-center pt-20 md:pt-28 px-4 animate-fade-in" role="dialog" aria-modal>
-      <button aria-label="Fermer" className="absolute inset-0 bg-navy-dark/60 backdrop-blur-sm" onClick={() => onOpenChange(false)} />
+    <div ref={dialog} aria-label="Recherche sur le site" className="fixed inset-0 z-[160] flex items-start justify-center pt-20 md:pt-28 px-4 animate-fade-in" role="dialog" aria-modal>
+      <button tabIndex={-1} aria-hidden="true" className="absolute inset-0 bg-navy-dark/60 backdrop-blur-sm" onClick={() => onOpenChange(false)} />
       <div className="relative w-full max-w-2xl rounded-2xl bg-ivory border border-gold-light/40 shadow-2xl overflow-hidden">
         <div className="flex items-center gap-3 px-5 py-4 border-b border-gold-light/30">
           <Search className="w-5 h-5 text-gold-dark shrink-0" />
           <input
-            autoFocus
+            data-initial-focus aria-label="Votre recherche"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Rechercher un nom, une paroisse, un service, une actualité…"
-            className="flex-1 bg-transparent outline-none text-foreground placeholder:text-muted-foreground text-base"
+            className="min-w-0 flex-1 bg-transparent outline-none text-foreground placeholder:text-muted-foreground text-base"
           />
           <button onClick={() => onOpenChange(false)} className="text-muted-foreground hover:text-foreground" aria-label="Fermer">
             <X className="w-5 h-5" />

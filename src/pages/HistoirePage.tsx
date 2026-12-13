@@ -1,3 +1,4 @@
+import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
@@ -14,6 +15,7 @@ const milestones = [
 const HistoirePage = () => {
   return (
     <div className="min-h-screen bg-background">
+      <Seo title="Histoire de l’Archidiocèse — Archidiocèse de Lomé" description="Parcourez les grandes étapes de l’histoire de l’Église catholique à Lomé." />
       <Navbar />
 
       <section className="relative pt-32 md:pt-36 pb-12 md:pb-16 px-4 bg-navy-dark text-primary-foreground">

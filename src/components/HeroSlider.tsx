@@ -36,6 +36,7 @@ const HeroSlider = () => {
     document.addEventListener("visibilitychange", update);
     return () => document.removeEventListener("visibilitychange", update);
   }, []);
+  const [stopped, setStopped] = useState(() => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
   const [paused, setPaused] = useState(false);
   // Seules la diapositive affichée, la suivante et celles déjà vues chargent leur image :
   // inutile de télécharger toutes les photos du carrousel dès l'ouverture de la page.
@@ -64,10 +65,10 @@ const HeroSlider = () => {
   }, [index]);
 
   useEffect(() => {
-    if (!visible || paused || slides.length <= 1) return;
+    if (!visible || stopped || paused || slides.length <= 1) return;
     const id = setInterval(() => setIndex((i) => (i + 1) % slides.length), 7000);
     return () => clearInterval(id);
-  }, [visible, paused, slides.length]);
+  }, [visible, stopped, paused, slides.length]);
 
   const go = (dir: 1 | -1) =>
     setIndex((i) => (i + dir + slides.length) % slides.length);
@@ -89,8 +90,16 @@ const HeroSlider = () => {
       onMouseLeave={() => setPaused(false)}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
-      aria-roledescription="carousel"
+      aria-label="Actualités à la une" aria-roledescription="carrousel"
+      onFocus={(event) => { if (!event.target.closest("[data-rotation]")) setStopped(true); }}
     >
+      {slides.length > 1 && (
+        <button type="button" data-rotation onClick={() => setStopped(value => !value)}
+          className="absolute bottom-4 right-4 z-30 rounded-full bg-navy-dark px-3 py-2 text-xs text-white"
+          aria-label={stopped ? "Lecture du carrousel" : "Pause du carrousel"}>
+          {stopped ? "Lecture" : "Pause"}
+        </button>
+      )}
       {/* Gold top line */}
       <div className="absolute top-0 left-0 right-0 h-1 gold-gradient opacity-80 z-30" />
 
@@ -106,6 +115,7 @@ const HeroSlider = () => {
               active ? "opacity-100 z-10" : "opacity-0 z-0"
             }`}
             aria-hidden={!active}
+            ref={node => { if (node) node.inert = !active; }}
           >
             {shouldLoad && isContain && (
               <div
@@ -238,8 +248,9 @@ const HeroSlider = () => {
               <button
                 key={i}
                 onClick={() => setIndex(i)}
-                aria-label={`Aller au slide ${i + 1}`}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
+                aria-current={i === index ? "true" : undefined}
+                aria-label={`Afficher la diapositive ${i + 1}`}
+                className={`relative before:absolute before:-inset-y-3 before:-inset-x-1 h-1.5 rounded-full transition-all duration-300 ${
                   i === index ? "w-10 gold-gradient" : "w-2 bg-primary-foreground/40 hover:bg-primary-foreground/70"
                 }`}
               />

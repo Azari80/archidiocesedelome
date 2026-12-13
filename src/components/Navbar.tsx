@@ -124,7 +124,7 @@ const Navbar = () => {
         <div className="bg-navy-dark text-primary-foreground/90 text-xs">
           <div className="max-w-7xl mx-auto px-4 h-9 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 md:gap-5">
-              <Link to="/contact" className="inline-flex items-center gap-1.5 hover:text-gold-light transition-colors">
+              <Link to="/contact" aria-label="Nous joindre" className="inline-flex items-center gap-1.5 hover:text-gold-light transition-colors">
                 <Mail className="w-3.5 h-3.5" /> <span className="hidden sm:inline">Nous joindre</span>
               </Link>
               <a href="tel:+22822212272" className="hidden md:inline-flex items-center gap-1.5 hover:text-gold-light transition-colors">
@@ -195,11 +195,20 @@ const Navbar = () => {
                 <li
                   key={item.label}
                   className="relative"
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape" && openSub === item.label) {
+                      event.currentTarget.querySelector("a")?.focus();
+                      closeAllMenus();
+                    }
+                  }}
+                  onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) closeAllMenus(); }}
                   onMouseEnter={() => hasChildren && openSubMenu(item.label)}
                   onMouseLeave={() => hasChildren && scheduleCloseSub()}
                 >
                   <Link
                     to={item.href}
+                    aria-expanded={hasChildren ? openSub === item.label : undefined}
+                    onFocus={() => { if (hasChildren) openSubMenu(item.label); }}
                     className={`relative inline-flex items-center gap-1 px-3 py-2 text-xs font-semibold tracking-[0.12em] uppercase transition-colors ${
                       active ? "text-gold-dark" : "text-navy-dark/80 hover:text-gold-dark"
                     }`}
@@ -250,6 +259,7 @@ const Navbar = () => {
                             >
                               <Link
                                 to={child.href}
+                                onFocus={() => { if (hasNested) openNestedMenu(child.label); else setOpenNested(null); }}
                                 onClick={closeAllMenus}
                                 className={`flex items-center justify-between gap-3 px-4 py-2.5 text-sm font-medium transition-colors ${
                                   isActive(child.href) || (hasNested && openNested === child.label)
@@ -307,7 +317,7 @@ const Navbar = () => {
             <button
               onClick={() => setOpen(!open)}
               className="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded-full text-navy-dark/80 hover:text-gold-dark hover:bg-gold/10 transition-colors"
-              aria-label="Menu"
+              aria-label="Menu" aria-expanded={open}
             >
               {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -335,7 +345,7 @@ const Navbar = () => {
                       </Link>
                       {hasChildren && (
                         <button
-                          aria-label={subOpen ? "Fermer" : "Ouvrir"}
+                          aria-expanded={subOpen} aria-label={subOpen ? "Fermer" : "Ouvrir"}
                           onClick={() => setMobileSub(subOpen ? null : item.label)}
                           className="w-10 h-10 inline-flex items-center justify-center rounded-full text-navy-dark/70 hover:text-gold-dark hover:bg-gold/10 transition-colors"
                         >
@@ -360,7 +370,7 @@ const Navbar = () => {
                                 </Link>
                                 {hasNested && (
                                   <button
-                                    aria-label={nestedOpen ? "Fermer" : "Ouvrir"}
+                                    aria-expanded={nestedOpen} aria-label={nestedOpen ? "Fermer" : "Ouvrir"}
                                     onClick={() => setMobileNested(nestedOpen ? null : child.label)}
                                     className="w-9 h-9 inline-flex items-center justify-center rounded-full text-navy-dark/60 hover:text-gold-dark hover:bg-gold/10 transition-colors"
                                   >

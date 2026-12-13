@@ -2,7 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Calendar } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import Seo from "@/components/Seo";
+import Seo, { socialImage } from "@/components/Seo";
 import { useArticleBySlug, useArticles } from "@/hooks/useArticles";
 import { renderRichText, youtubeId } from "@/lib/richText";
 import NotFound from "./NotFound";
@@ -30,12 +30,16 @@ const ArticlePage = () => {
         title={article.title}
         description={article.excerpt}
         type="article"
+        image={article.image}
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "Article",
           headline: article.title,
           description: article.excerpt,
-          datePublished: article.date,
+          datePublished: article.publishedAt && Number.isFinite(Date.parse(article.publishedAt))
+            ? new Date(article.publishedAt).toISOString() : undefined,
+          image: article.image ? socialImage(article.image) : undefined,
+          mainEntityOfPage: "https://archidiocesedelome.tg/actualites/" + encodeURIComponent(article.slug),
           author: { "@type": "Organization", name: "Archidiocèse de Lomé" },
           publisher: {
             "@type": "Organization",
@@ -44,6 +48,7 @@ const ArticlePage = () => {
         }}
       />
       <Navbar />
+      <main id="contenu">
 
 
       {/* Hero */}
@@ -190,6 +195,7 @@ const ArticlePage = () => {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

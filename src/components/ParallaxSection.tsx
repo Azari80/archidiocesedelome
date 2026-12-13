@@ -86,7 +86,7 @@ const ParallaxSection = ({
       />
 
       {/* Stronger contrast on mobile to keep text crisp over busy imagery */}
-      <div className="absolute inset-0 bg-navy-dark/75 md:bg-navy-dark/65" />
+      <div className="absolute inset-0 bg-navy-dark/80" />
 
       {/* Subtle gold lines for elegance */}
       <div className="absolute top-0 left-0 right-0 h-px gold-gradient opacity-60" />

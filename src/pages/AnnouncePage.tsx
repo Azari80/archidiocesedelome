@@ -1,3 +1,4 @@
+import Seo from "@/components/Seo";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import { ArrowLeft, Calendar, Cross, Share2, Copy, Check } from "lucide-react";
@@ -69,6 +70,7 @@ const ShareButtons = () => {
 const AnnouncePage = () => {
   return (
     <div className="min-h-screen bg-background">
+      <Seo title="Nomination de l’archevêque de Lomé — Archidiocèse de Lomé" description="Retrouvez l’annonce de la nomination de Mgr Isaac Jogues Gaglo à la tête de l’Archidiocèse de Lomé." />
       <Navbar />
       {/* Hero */}
       <section className="relative min-h-[75vh] flex items-end overflow-hidden pt-28 md:pt-32 lg:pt-36">

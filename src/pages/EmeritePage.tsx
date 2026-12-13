@@ -1,3 +1,4 @@
+import Seo from "@/components/Seo";
 import { Link, useParams, Navigate } from "react-router-dom";
 import { ArrowLeft, Cross } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -11,6 +12,7 @@ const EmeritePage = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Seo title={e.name + " — Archidiocèse de Lomé"} description={"Biographie de " + e.name + " et ministère épiscopal à Lomé."} />
       <Navbar />
       <section className="relative bg-ivory pt-28 md:pt-32 lg:pt-36 pb-16 md:pb-24">
         <div className="absolute top-0 left-0 right-0 h-1 gold-gradient opacity-80" />
