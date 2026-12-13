@@ -43,6 +43,13 @@
       "when": 1794674943400,
       "tag": "0005_council_private_rows_public_projections",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797133779559,
+      "tag": "0006_mission_03_initialisation_et_lectures",
+      "breakpoints": true
     }
   ]
 }

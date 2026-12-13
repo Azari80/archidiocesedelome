@@ -1649,6 +1649,7 @@ export type Database = {
         Args: { next_status: string; term_id: string }
         Returns: undefined
       }
+      initialiser_paroisses_2025: { Args: { lot: Json }; Returns: Json }
     }
     Enums: {
       app_role: "admin" | "editor" | "viewer"
