@@ -1,3 +1,4 @@
+import { tones } from "./ServiceSymbol";
 import { Link, useLocation } from "react-router-dom";
 import type { ComponentProps } from "react";
 import type SectionPage from "@/components/SectionPage";
@@ -18,8 +19,14 @@ export function ServiceHero({
 }: Omit<ComponentProps<typeof SectionPage>, "children">) {
   const path = useLocation().pathname.replace(/\/$/, "");
   const service = servicesIndex.find((s) => s.href === path);
+  const symbol =
+    service?.id ?? (path.startsWith("/services/") ? path.slice(10) : "index");
   return (
-    <header className="service-hero" data-theme={service?.category}>
+    <header
+      style={{ "--tone": tones[symbol] } as React.CSSProperties}
+      className="service-hero"
+      data-theme={service?.category}
+    >
       <div className="service-wrap service-banner">
         <div>
           {breadcrumbs && (
@@ -42,7 +49,7 @@ export function ServiceHero({
           <h1>{title}</h1>
           <p>{intro}</p>
         </div>
-        <PastoralArt name={service?.id ?? "index"} />
+        <PastoralArt key={symbol} name={symbol} />
       </div>
     </header>
   );

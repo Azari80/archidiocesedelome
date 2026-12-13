@@ -1,3 +1,4 @@
+import { ServiceSymbol, tones } from "./ServiceSymbol";
 import { useId } from "react";
 import {
   BadgeCheck,
@@ -42,11 +43,13 @@ export function Emblem({ name }: { name: string }) {
 
 export function PastoralArt({ name }: { name: string }) {
   const id = useId().replace(/:/g, "");
-  const chalice = ["liturgie", "vocations", "jeunes-pretres"].includes(name);
+  const chalice = name === "jeunes-pretres";
   return (
     <svg
       viewBox="0 0 460 320"
       className="pastoral-art"
+      data-symbol={name}
+      style={{ color: tones[name] }}
       aria-hidden="true"
       fill="none"
     >
@@ -109,7 +112,9 @@ export function PastoralArt({ name }: { name: string }) {
         opacity=".42"
       />
       <g fill={"url(#" + id + "gold)"}>
-        {chalice ? (
+        {name !== "index" && !chalice ? (
+          <ServiceSymbol name={name} gold={"url(#" + id + "gold)"} />
+        ) : chalice ? (
           <g>
             <circle cx="230" cy="91" r="38" fill="#fff4d7" />
             <path d="M230 67v49m-15 -34h30" stroke="#c69247" strokeWidth="4" />

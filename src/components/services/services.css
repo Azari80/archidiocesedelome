@@ -26,7 +26,8 @@
   padding-top: 116px;
   color: white;
   background:
-    radial-gradient(ellipse at 78% 65%, var(--tone, #173d60), transparent 60%), #08192b;
+    radial-gradient(ellipse at 78% 65%, var(--tone, #173d60), transparent 60%),
+    #08192b;
   border-bottom: 3px solid #cfa95d;
 }
 .service-banner {
@@ -308,5 +309,43 @@
   .service-body .card-hover {
     transform: none;
     transition: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pastoral-art .justice {
+    transform-origin: 230px 96px;
+    animation: balanceJustice 3s ease-in-out;
+  }
+  .pastoral-art .accent {
+    animation: liftAccent 2s ease-in-out 2;
+  }
+  .pastoral-art .string {
+    animation: pluckString 1.3s ease-in-out 2;
+  }
+}
+@keyframes balanceJustice {
+  0% {
+    transform: rotate(-6deg);
+  }
+  40% {
+    transform: rotate(4deg);
+  }
+  75% {
+    transform: rotate(-2deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+@keyframes liftAccent {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes pluckString {
+  50% {
+    transform: translateX(2px);
+    stroke: #fff;
+    stroke-width: 4;
   }
 }
