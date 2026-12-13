@@ -15,6 +15,34 @@ const organs = [
   ["annuaire","Annuaire du clergé",Church,"#324e64","Annuaire"],
 ] as const;
 
+function Communion() {
+  return <svg viewBox="0 0 340 320" className="w-48 min-[761px]:w-full" role="img" aria-label="Une seule vigne autour de la croix, symbole de communion dans le Christ">
+    <defs>
+      <linearGradient id="orCep" x2="0" y2="1"><stop stopColor="#fff3ba"/><stop offset="1" stopColor="#e9a644"/></linearGradient>
+      <linearGradient id="feuilleCep" x2=".7" y2="1"><stop stopColor="#b8e7ae"/><stop offset="1" stopColor="#3fb69e"/></linearGradient>
+      <g id="feuille">
+        <path fill="url(#feuilleCep)" d="M0 0 Q-27 3 -34 -20 L-23 -19 L-32 -39 L-14 -34 L-8 -59 L5 -37 L19 -47 L16 -28 L29 -31 Q27 -9 0 0Z"/>
+        <path d="M0 0L-7 -44M-2 -14L-22 -28M-2 -14L13 -30" stroke="#146054" fill="none" strokeWidth="1.7"/>
+      </g>
+      <g id="sarment">
+        <path d="M170 276 C168 211 50 237 55 143 Q56 115 78 101 M97 209 Q73 185 98 152 M61 178 Q42 158 30 158 M128 222 Q104 244 65 232 C42 224 55 205 66 216" stroke="#f7d48c" strokeWidth="4" fill="none" strokeLinecap="round"/>
+        <use href="#feuille" transform="translate(75 108) rotate(-12) scale(.93)"/>
+        <use href="#feuille" transform="translate(55 152) rotate(-34) scale(.86)"/>
+        <use href="#feuille" transform="translate(92 163) rotate(34) scale(.85)"/>
+        <use href="#feuille" transform="translate(128 222) rotate(205) scale(.9)"/>
+        <path d="M115 216 Q138 199 130 170" stroke="#ffda89" strokeWidth="3" fill="none"/>
+        {[[118,165],[136,165],[109,179],[126,179],[143,179],[118,193],[135,193],[127,207]].map(([x,y],i)=>
+          <circle key={i} cx={x} cy={y} r="8.5" fill={i%2 ? "#d8b4ed":"#b996d8"} stroke="#103844" strokeWidth="1.6"/>)}
+      </g>
+    </defs>
+    <circle cx="170" cy="85" r="54" fill="none" stroke="#f8d790" opacity=".5"/>
+    <path fill="url(#orCep)" d="M158 17 H182 L179 76 L232 73 V97 L179 94 L175 260 L170 285 L165 260 L161 94 L108 97 V73 L161 76Z"/>
+    <use href="#sarment"/><use href="#sarment" transform="translate(340 0) scale(-1 1)"/>
+    <path fill="#fff9dc" d="M170 65 Q172 83 190 85 Q172 87 170 105 Q168 87 150 85 Q168 83 170 65Z"/>
+    <text x="170" y="311" textAnchor="middle" fill="#ffe4ac" fontSize="14" letterSpacing="2">Jn 15, 5</text>
+  </svg>;
+}
+
 function Rose({ index }: { index: number }) {
   const Icon = organs[index][2];
   const colors = ["#f7bc52","#eb7756","#37b7ab","#72cddd","#f8dc88","#718dd5"];
@@ -52,7 +80,7 @@ export default function AssemblyPage({title,subtitle,intro,children,breadcrumbs}
           <h1 className="font-serif font-semibold">{title}</h1>
           {intro && <p className="mt-4 leading-relaxed text-white/90 max-w-2xl">{intro}</p>}
         </div>
-        <Rose index={index}/>
+        {index === 0 ? <Communion/> : <Rose index={index}/>}
       </div>
     </header>
     <main id="contenu" className="assembly-body">
