@@ -44,11 +44,13 @@ export function CouncilAttachments({
   rows,
   participationId,
   admin = false,
+  omitParishLabel = false,
   decreeFunction,
 }: {
   rows: CouncilStructure[];
   participationId: string;
   admin?: boolean;
+  omitParishLabel?: boolean;
   decreeFunction?: string | null;
 }) {
   const attachments = memberStructures(rows, participationId);
@@ -56,10 +58,11 @@ export function CouncilAttachments({
   const [primary, ...rest] = attachments;
   // Le titre du groupe annonce déjà la communauté : la nature n'est pas répétée
   // dans la présentation publique, mais reste visible dans l'administration.
-  const hideKind = !admin && attachments.every(s => s.kind === 'institut');
+  const community = attachments.every(s => s.kind === 'institut');
+  const hideKind = (s: CouncilStructure) => !admin && (community || (omitParishLabel && s.kind === 'paroisse'));
   return (
     <div className="space-y-3">
-      <AttachmentBlock structure={primary} admin={admin} hideKind={hideKind} decreeFunction={decreeFunction} />
+      <AttachmentBlock structure={primary} admin={admin} hideKind={hideKind(primary)} decreeFunction={decreeFunction} />
       {rest.length > 0 && (
         <details className="group border-t border-border pt-2">
           <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-xs font-semibold text-gold-dark">
@@ -68,7 +71,7 @@ export function CouncilAttachments({
           </summary>
           <div className="mt-3 space-y-3 border-l border-gold-light pl-3">
             {rest.map(s => (
-              <AttachmentBlock key={s.id} structure={s} admin={admin} hideKind={hideKind} decreeFunction={decreeFunction} />
+              <AttachmentBlock key={s.id} structure={s} admin={admin} hideKind={hideKind(s)} decreeFunction={decreeFunction} />
             ))}
           </div>
         </details>

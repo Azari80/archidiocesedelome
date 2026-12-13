@@ -1,9 +1,9 @@
-import SectionPage from "@/components/SectionPage";
+import SectionPage from "./AssemblyPage";
 import { conseilPresbyteral } from "@/data/diocese";
 import { useMemo, useState } from "react";
 import { Search, Crown } from "lucide-react";
-import { HeroBanner } from "@/components/services/ServiceBlocks";
-import img from "@/assets/calice.svg";
+
+
 import { useConseilPresbyteral } from '@/hooks/useConseilPresbyteral';
 import { CouncilComposition } from '@/components/conseil/CouncilComposition';
 
@@ -18,7 +18,7 @@ const ConseilPresbyteralPage = () => {
     [q]
   );
 
-  if (published.data) return <SectionPage title="Conseil presbytéral" breadcrumbs={[{label:'Organisation',href:'/archidiocese/organisation'},{label:'Conseil presbytéral'}]}><HeroBanner image={img} alt="Conseil presbytéral"/><CouncilComposition data={published.data}/></SectionPage>;
+  if (published.data) return <SectionPage title="Conseil presbytéral" breadcrumbs={[{label:'Organisation',href:'/archidiocese/organisation'},{label:'Conseil presbytéral'}]}><CouncilComposition data={published.data}/></SectionPage>;
   return (
     <SectionPage
       title="Conseil presbytéral"
@@ -30,7 +30,7 @@ const ConseilPresbyteralPage = () => {
         { label: "Conseil presbytéral" },
       ]}
     >
-      <HeroBanner image={img} alt="Conseil presbytéral" />
+      
       {/* Président */}
       <section className="mb-10 rounded-2xl bg-card border border-gold-light/40 p-6 md:p-8 shadow-sm relative overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-1 gold-gradient" />
