@@ -23,6 +23,16 @@ const ParallaxSection = ({
       : "h-56 sm:h-72 md:h-80";
 
   const ref = useRef<HTMLDivElement>(null);
+  const [nearby, setNearby] = useState(false);
+  useEffect(() => {
+    if (!ref.current || typeof IntersectionObserver === "undefined") {
+      setNearby(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => setNearby(entry.isIntersecting), { rootMargin: "600px" });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
   const [offset, setOffset] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -36,7 +46,7 @@ const ParallaxSection = ({
 
   // Lightweight JS parallax on mobile (iOS does not support background-attachment: fixed reliably)
   useEffect(() => {
-    if (!isMobile) return;
+    if (!isMobile || !nearby) return;
     let raf = 0;
     const onScroll = () => {
       cancelAnimationFrame(raf);
@@ -55,7 +65,7 @@ const ParallaxSection = ({
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(raf);
     };
-  }, [isMobile]);
+  }, [isMobile, nearby]);
 
   return (
     <section
@@ -68,7 +78,7 @@ const ParallaxSection = ({
           isMobile ? "" : "md:bg-fixed"
         }`}
         style={{
-          backgroundImage: `url(${image})`,
+          backgroundImage: nearby ? `url(${image})` : undefined,
           transform: isMobile ? `translate3d(0, ${offset}%, 0)` : undefined,
           willChange: isMobile ? "transform" : undefined,
         }}

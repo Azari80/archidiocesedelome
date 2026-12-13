@@ -1,3 +1,4 @@
+import { useNearViewport } from "@/hooks/useNearViewport";
 import { useState } from "react";
 import { Play, Youtube } from "lucide-react";
 import coverOverlay from "@/assets/slide-prise-possession.webp";
@@ -6,8 +7,9 @@ import { useCurrentLive } from "@/hooks/useLiveStream";
 const CHANNEL_URL = "https://www.youtube.com/@cathedraledelomeofficiel5865";
 
 const LiveSection = () => {
+  const { ref, ready } = useNearViewport<HTMLElement>();
   const [playing, setPlaying] = useState(false);
-  const { live } = useCurrentLive();
+  const { live } = useCurrentLive(ready);
   const embedUrl = live.youtubeVideoId
     ? `https://www.youtube.com/embed/${live.youtubeVideoId}?autoplay=1`
     : live.youtubeUrl;
@@ -15,7 +17,7 @@ const LiveSection = () => {
   const thumbnail = live.thumbnailUrl || coverOverlay;
 
   return (
-    <section
+    <section ref={ref}
       className="relative py-16 md:py-24 px-4 bg-gradient-to-b from-navy-dark via-navy to-navy-dark"
       id="medias"
     >
@@ -54,7 +56,7 @@ const LiveSection = () => {
                 aria-label="Lancer la lecture en direct"
               >
                 <img
-                  src={thumbnail}
+                  src={ready ? thumbnail : undefined}
                   alt="Couverture chaîne YouTube — Cathédrale de Lomé"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover/play:scale-105"
                   loading="lazy" decoding="async"

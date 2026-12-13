@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Newspaper, Images, Video, FileText, ArrowRight, LayoutGrid } from "lucide-react";
 import { useFeaturedArticles } from "@/hooks/useArticles";
-import cathedralImg from "@/assets/hero-cathedral.webp";
+import cathedralImg from "@/assets/hero-cathedral-800.webp";
 
 type Col = {
   icon: typeof Newspaper;

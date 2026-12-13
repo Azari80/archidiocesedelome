@@ -9,7 +9,7 @@ import { articles as fallbackArticles, type Article } from "@/data/articles";
  */
 
 const HOME_COLUMNS =
-  "id, slug, title, excerpt, category, cover_image_url, published_at, created_at, is_featured, is_pinned, featured_order, show_in_slider, slider_order, slider_position";
+  "slug, title, excerpt, category, cover_image_url, published_at, created_at, is_featured, is_pinned, featured_order, show_in_slider, slider_order, slider_position";
 
 type HomeRow = {
   slug: string;

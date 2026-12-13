@@ -1,8 +1,8 @@
-import { useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ChevronDown, ChevronRight, Search, Facebook, Youtube, Instagram, Mail, Phone, Heart } from "lucide-react";
-import armoiries from "@/assets/armoiries-gaglo.webp";
-import SearchDialog from "@/components/SearchDialog";
+import armoiries from "@/assets/armoiries-gaglo-160.webp";
+import { lazyWithRetry } from "@/lib/lazyWithRetry";
 import MegaMenuArchidiocese from "@/components/MegaMenuArchidiocese";
 import MegaMenuMedia from "@/components/MegaMenuMedia";
 
@@ -74,6 +74,8 @@ const menuItems: MenuItem[] = [
 
 const CLOSE_DELAY = 180;
 
+const SearchDialog = lazyWithRetry(() => import("./SearchDialog"));
+
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [openSub, setOpenSub] = useState<string | null>(null);
@@ -81,6 +83,16 @@ const Navbar = () => {
   const [mobileSub, setMobileSub] = useState<string | null>(null);
   const [mobileNested, setMobileNested] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (!event.repeat) setSearchOpen((value) => !value);
+      } else if (event.key === "Escape") setSearchOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
   const subTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const nestedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const location = useLocation();
@@ -102,7 +114,11 @@ const Navbar = () => {
 
   return (
     <>
-      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
+      {searchOpen && (
+        <Suspense fallback={<span role="status" className="fixed top-3 right-3 z-[200] rounded bg-ivory p-3">Chargement de la recherche…</span>}>
+          <SearchDialog open onOpenChange={setSearchOpen} />
+        </Suspense>
+      )}
       <nav className="fixed left-0 right-0 z-[100] bg-ivory/90 backdrop-blur-xl border-b border-gold-light/30 shadow-[0_2px_20px_-8px_hsl(var(--gold)/0.15)]" style={{ top: "var(--topbar-h, 0px)" }}>
         {/* Top utility bar */}
         <div className="bg-navy-dark text-primary-foreground/90 text-xs">

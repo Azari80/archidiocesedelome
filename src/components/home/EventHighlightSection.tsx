@@ -1,6 +1,7 @@
+import { useNearViewport } from "@/hooks/useNearViewport";
 import { Link } from "react-router-dom";
 import { CalendarDays, UserRound, Radio, Images, ArrowRight } from "lucide-react";
-import cathedral from "@/assets/hero-cathedral.webp";
+import cathedral from "@/assets/hero-cathedral-800.webp";
 import portrait from "@/assets/gaglo-officiel-portrait.webp";
 import mass from "@/assets/gallery-mass.webp";
 import choir from "@/assets/gallery-choir.webp";
@@ -13,6 +14,7 @@ const cards = [
 ];
 
 const EventHighlightSection = () => {
+  const { ref, ready } = useNearViewport<HTMLDivElement>(450);
   return (
     <section className="py-20 md:py-24 bg-ivory">
       <div className="max-w-7xl mx-auto px-4">
@@ -28,7 +30,7 @@ const EventHighlightSection = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {cards.map((c) => {
             const Icon = c.icon;
             return (
@@ -38,7 +40,7 @@ const EventHighlightSection = () => {
                 className="group relative block rounded-2xl overflow-hidden border border-gold-light/30 bg-navy-dark shadow-md hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 aspect-[4/5]"
               >
                 <img
-                  src={c.image}
+                  src={ready ? c.image : undefined}
                   alt={c.title}
                   loading="lazy" decoding="async"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] group-hover:scale-110"

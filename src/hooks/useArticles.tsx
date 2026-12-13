@@ -7,7 +7,7 @@ type DbArticle = {
   slug: string;
   title: string;
   excerpt: string | null;
-  content: string;
+  content?: string;
   cover_image_url: string | null;
   category: string | null;
   status: string;
@@ -71,6 +71,9 @@ const toArticle = (row: DbArticle): Article => ({
   body: (row.content || "").split(/\n\s*\n/).filter(Boolean),
 });
 
+// La recherche du Centre Média nécessite le corps des articles. Les cartes seules peuvent s'en passer.
+const CARD_FIELDS = "id,slug,title,excerpt,cover_image_url,category,status,published_at,created_at,slider_position,article_type";
+
 export const useArticles = (limit?: number) => {
   const [articles, setArticles] = useState<Article[]>(fallbackArticles.slice(0, limit ?? fallbackArticles.length));
   const [loading, setLoading] = useState(true);
@@ -78,9 +81,8 @@ export const useArticles = (limit?: number) => {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      let query = supabase
-        .from("articles")
-        .select("*")
+      const source = supabase.from("articles");
+      let query = (limit ? source.select(CARD_FIELDS) : source.select("*"))
         .eq("status", "published")
         .lte("published_at", new Date().toISOString())
         .order("published_at", { ascending: false, nullsFirst: false })
@@ -116,7 +118,7 @@ export const useFeaturedArticles = (limit = 6) => {
       // 1) Articles explicitement mis à la une
       const { data: featured } = await supabase
         .from("articles")
-        .select("*")
+        .select(CARD_FIELDS)
         .eq("status", "published")
         .eq("is_featured", true)
         .lte("published_at", nowIso)
@@ -135,7 +137,7 @@ export const useFeaturedArticles = (limit = 6) => {
       // 2) Repli : les plus récents publiés
       const { data: latest } = await supabase
         .from("articles")
-        .select("*")
+        .select(CARD_FIELDS)
         .eq("status", "published")
         .lte("published_at", nowIso)
         .order("published_at", { ascending: false, nullsFirst: false })

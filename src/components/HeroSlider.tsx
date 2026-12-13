@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, ArrowRight, Play, Camera, Newspaper } from "lucide-react";
 import { useHomeSliderArticles } from "@/hooks/useHomeArticles";
 import heroCathedral from "@/assets/hero-cathedral.webp";
+import mobileCathedral from "@/assets/hero-cathedral-800.webp";
 
 type Slide = {
   image: string;
@@ -28,6 +29,13 @@ const historicalSlide: Slide = {
 const HeroSlider = () => {
   const { articles } = useHomeSliderArticles();
   const [index, setIndex] = useState(0);
+  const [visible, setVisible] = useState(() => !document.hidden);
+  const [ready, setReady] = useState("");
+  useEffect(() => {
+    const update = () => setVisible(!document.hidden);
+    document.addEventListener("visibilitychange", update);
+    return () => document.removeEventListener("visibilitychange", update);
+  }, []);
   const [paused, setPaused] = useState(false);
   // Seules la diapositive affichée, la suivante et celles déjà vues chargent leur image :
   // inutile de télécharger toutes les photos du carrousel dès l'ouverture de la page.
@@ -56,10 +64,10 @@ const HeroSlider = () => {
   }, [index]);
 
   useEffect(() => {
-    if (paused || slides.length <= 1) return;
+    if (!visible || paused || slides.length <= 1) return;
     const id = setInterval(() => setIndex((i) => (i + 1) % slides.length), 7000);
     return () => clearInterval(id);
-  }, [paused, slides.length]);
+  }, [visible, paused, slides.length]);
 
   const go = (dir: 1 | -1) =>
     setIndex((i) => (i + dir + slides.length) % slides.length);
@@ -89,7 +97,8 @@ const HeroSlider = () => {
       {slides.map((slide, i) => {
         const active = i === index;
         const isContain = slide.objectFit === "contain";
-        const shouldLoad = active || i === (index + 1) % slides.length || visited.has(i);
+        const preloadNext = visible && ready === slides[index]?.image && i === (index + 1) % slides.length;
+        const shouldLoad = active || preloadNext || visited.has(i);
         return (
           <div
             key={i}
@@ -109,6 +118,8 @@ const HeroSlider = () => {
             {shouldLoad && (
             <img
               src={slide.image}
+              srcSet={slide.archive ? `${mobileCathedral} 800w, ${heroCathedral} 1920w` : undefined}
+              sizes={slide.archive ? "100vw" : undefined}
               alt={slide.title}
               width={1920}
               height={1080}
@@ -119,8 +130,9 @@ const HeroSlider = () => {
               className={`absolute inset-0 w-full h-full transition-transform duration-[8000ms] ease-out ${
                 active && !isContain ? "scale-105" : "scale-100"
               }`}
-              loading={i === 0 ? "eager" : "lazy"}
-              fetchPriority={i === 0 ? "high" : "auto"}
+              onLoad={() => { if (active) setReady(slide.image); }}
+              loading={active ? "eager" : "lazy"}
+              fetchPriority={active ? "high" : "low"}
               decoding="async"
             />
             )}

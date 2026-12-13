@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi, afterEach } from "vitest";
 import { computeTargetSize, formatBytes, optimizeImage, toSafeBaseName } from "@/lib/imageOptimize";
 
 describe("computeTargetSize", () => {
@@ -59,5 +59,34 @@ describe("formatBytes", () => {
     expect(formatBytes(512)).toBe("512 o");
     expect(formatBytes(180 * 1024)).toBe("180 Ko");
     expect(formatBytes(3.1 * 1024 * 1024)).toBe("3,1 Mo");
+  });
+});
+
+describe("Mission 04 — contraintes de taille", () => {
+  it("limite la hauteur des photos verticales longues", () => {
+    expect(computeTargetSize(1200, 6000)).toEqual({ width: 480, height: 2400 });
+  });
+
+  it("préserve le rapport 2:3 à la largeur maximale", () => {
+    expect(computeTargetSize(2000, 3000)).toEqual({ width: 1600, height: 2400 });
+  });
+});
+
+describe("Encodage WebP", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+  it.each([4, 10, 20])("ne remplace la source que si le résultat est plus léger (%i octets)", async (size) => {
+    const close = vi.fn();
+    vi.stubGlobal("createImageBitmap", async () => ({ width: 800, height: 600, close }));
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({ drawImage: vi.fn() } as unknown as CanvasRenderingContext2D);
+    vi.spyOn(HTMLCanvasElement.prototype, "toBlob").mockImplementation((callback) =>
+      callback(new Blob([new Uint8Array(size)], { type: "image/webp" })));
+    const file = new File([new Uint8Array(10)], "photo.jpg", { type: "image/jpeg" });
+    const result = await optimizeImage(file);
+    expect(result.converted).toBe(size < 10);
+    expect(result.finalBytes).toBe(Math.min(10, size));
+    expect(close).toHaveBeenCalledOnce();
   });
 });
