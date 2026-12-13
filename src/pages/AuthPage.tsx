@@ -10,8 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 import armoiries from "@/assets/armoiries-gaglo.webp";
 import { Loader2 } from "lucide-react";
 
-// Google temporairement masqué (configuration OAuth conservée)
-const SHOW_GOOGLE = false;
+const SHOW_GOOGLE = true;
 
 const AuthPage = () => {
   const navigate = useNavigate();
