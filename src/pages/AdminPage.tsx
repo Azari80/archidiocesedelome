@@ -39,7 +39,7 @@ type SectionKey = "conseil" | "articles" | "featured" | "categories" | "events" 
 
 const sections: { key: SectionKey; label: string; icon: typeof Newspaper; adminOnly?: boolean }[] = [
   { key: "conseil", label: "Conseil presbytéral", icon: Users },
-  { key: "articles", label: "Actualités", icon: Newspaper },
+  { key: "articles", label: "Tableau de bord", icon: Newspaper },
   { key: "featured", label: "À la Une", icon: Star },
   { key: "categories", label: "Catégories", icon: Tag },
   { key: "events", label: "Agenda", icon: Calendar },
@@ -57,7 +57,7 @@ const sections: { key: SectionKey; label: string; icon: typeof Newspaper; adminO
 
 const sectionTitles: Record<SectionKey, string> = {
   conseil: "Conseil presbytéral",
-  articles: "Actualités",
+  articles: "Tableau de bord",
   featured: "À la Une de l'accueil",
   categories: "Catégories du Centre Média",
   events: "Agenda",
@@ -188,13 +188,13 @@ const AdminPage = () => {
           </SidebarFooter>
         </Sidebar>
 
-        <SidebarInset>
+        <SidebarInset className="min-w-0">
           <header className="h-14 border-b border-border bg-card sticky top-0 z-40 flex items-center gap-3 px-4">
             <SidebarTrigger />
             <div className="h-6 w-px bg-border" />
-            <h1 className="font-serif text-lg font-bold text-navy-dark">{sectionTitles[active]}</h1>
+            <h1 className="font-serif text-lg font-bold text-navy-dark">{sectionTitles[active]}</h1><span className="ml-auto rounded-full bg-navy-dark text-white px-3 py-1 text-xs">{isAdmin ? "Administrateur" : "Éditeur"}</span>
           </header>
-          <main className="p-4 md:p-6 max-w-6xl mx-auto w-full">
+          <main key={user.id} className="p-4 md:p-6 max-w-6xl mx-auto w-full">
             {renderSection()}
           </main>
         </SidebarInset>

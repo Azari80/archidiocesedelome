@@ -7,16 +7,19 @@ export const ImageUploader = ({
   value,
   onChange,
   label = "Image",
+  onTransfer,
 }: {
   value: string;
   onChange: (url: string) => void;
   label?: string;
+  onTransfer?: (delta: number) => void;
 }) => {
   const { toast } = useToast();
   const [uploading, setUploading] = useState(false);
 
   const handleFile = async (file: File) => {
     setUploading(true);
+    onTransfer?.(1);
     try {
       const up = await uploadOptimizedImage(file);
       onChange(up.publicUrl);
@@ -25,6 +28,7 @@ export const ImageUploader = ({
       toast({ title: "Erreur upload", description: (e as Error).message, variant: "destructive" });
     } finally {
       setUploading(false);
+      onTransfer?.(-1);
     }
   };
 
@@ -35,7 +39,7 @@ export const ImageUploader = ({
         <div className="relative w-full aspect-video rounded-md overflow-hidden border border-border bg-muted">
           <img src={value} alt="" className="w-full h-full object-cover" />
           <button
-            type="button"
+            type="button" aria-label="Retirer cette image"
             onClick={() => onChange("")}
             className="absolute top-2 right-2 w-8 h-8 rounded-full bg-background/90 hover:bg-background flex items-center justify-center shadow"
           >
@@ -54,7 +58,7 @@ export const ImageUploader = ({
           )}
           <input
             type="file"
-            accept="image/*"
+            accept="image/*" disabled={uploading}
             className="hidden"
             onChange={(e) => e.target.files?.[0] && handleFile(e.target.files[0])}
           />
@@ -62,7 +66,7 @@ export const ImageUploader = ({
       )}
       <input
         type="text"
-        placeholder="ou collez une URL"
+        aria-label={label + " — URL"} placeholder="ou collez une URL"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="w-full h-9 px-3 rounded-md border border-input bg-background text-sm"

@@ -16,7 +16,7 @@ export const AdminSection = ({
   children: ReactNode;
 }) => (
   <Card className="border-border">
-    <CardHeader className="flex flex-row items-start justify-between gap-4">
+    <CardHeader className="flex flex-wrap flex-row items-start justify-between gap-4">
       <div>
         <CardTitle className="font-serif text-xl text-navy-dark">{title}</CardTitle>
         {description && <p className="text-sm text-muted-foreground mt-1">{description}</p>}

@@ -50,11 +50,11 @@ export const FeaturedAdmin = () => {
   return (
     <AdminSection
       title="À la Une"
-      description="Sélectionnez les articles mis en avant sur la page d'accueil (section « À la Une de l'Archidiocèse »)"
+      description="Priorité des cartes Actualités sous le carrousel. Les articles et photos déjà à la une sont écartés."
       loading={loading}
     >
       <p className="text-sm text-muted-foreground mb-4">
-        {featuredCount} article{featuredCount > 1 ? "s" : ""} à la Une. Recommandé : 3 à 6. L'ordre suit le numéro indiqué (plus petit = en premier).
+        {featuredCount} article{featuredCount > 1 ? "s" : ""} à la Une. Trois cartes au maximum. L'ordre suit le numéro indiqué (plus petit = en premier).
       </p>
       {items.length === 0 ? (
         <p className="text-sm text-muted-foreground text-center py-6">Aucun article. Créez d'abord des actualités.</p>

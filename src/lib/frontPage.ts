@@ -1,9 +1,20 @@
 import type { Article } from "@/data/articles";
 
-export function selectFrontPage(rows: Article[]) {
+export function selectFrontPage<
+  T extends Pick<
+    Article,
+    | "slug"
+    | "title"
+    | "image"
+    | "showInSlider"
+    | "sliderOrder"
+    | "isFeatured"
+    | "featuredOrder"
+  >,
+>(rows: T[]) {
   const seen = new Set<string>();
-  function take(items: Article[], limit: number) {
-    const result: Article[] = [];
+  function take(items: T[], limit: number) {
+    const result: T[] = [];
     for (const item of items) {
       const keys = [
         item.slug,
