@@ -1,3 +1,5 @@
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "@/hooks/use-toast";
 import { useState } from "react";
 import { Navigate, Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
@@ -95,6 +97,10 @@ const AdminPage = () => {
             Votre compte ({user.email}) ne dispose pas encore des permissions d'édition.
             Veuillez contacter un administrateur de l'Archidiocèse.
           </p>
+          <Button className="mt-6 mr-2" onClick={async () => {
+            const { error } = await supabase.auth.signOut({ scope: "local" });
+            if (error) return toast({ title: "Déconnexion impossible. Réessayez.", variant: "destructive" });
+          }}>Changer de compte</Button>
           <Button asChild variant="outline" className="mt-6">
             <Link to="/"><Home className="w-4 h-4 mr-2" /> Retour au site</Link>
           </Button>
