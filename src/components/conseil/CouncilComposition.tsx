@@ -1,3 +1,4 @@
+import { matchesCouncil, publicRoles } from '@/lib/conseilPublic';
 import { useState } from 'react';
 import { Crown, FileText, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
@@ -63,9 +64,11 @@ export function CouncilComposition({ data, preview = false }: { data: Data; prev
   const [q, setQ] = useState(''), [cat, setCat] = useState('all'), [doy, setDoy] = useState('all'), [institution, setInstitution] = useState('all');
   const categoryLabel = (label: string) => !preview && data.term.starts_on?.startsWith('2026-') && !data.term.historical && /^(elus\s*[-–—]\s*)?ecoles?$/.test(normalizeCouncil(label.trim()))
     ? 'Élus — Enseignement catholique et formation sacerdotale' : label;
-  const structures = verifiedStructures(data.structures);
+  const current = !preview && !data.term.historical && data.term.decree === '341/2026/IJKAG';
+  const verified = verifiedStructures(data.structures);
+  const structures = current ? publicRoles(verified, data.members) : verified;
   // Complément public limité à ce mandat, sans remplacer une fiche validée.
-  const additions = preview || !data.term.starts_on?.startsWith('2026-') || data.term.historical ? [] :
+  const additions = !current ? [] :
     parishAssignments.flatMap(([number, name, doyenne, label, slug, pastoral_role, expected]) => {
       const member = data.members.find(m => m.official_number === number &&
         normalizeCouncil(m.official_name.trim()) === normalizeCouncil(name) &&
@@ -73,7 +76,7 @@ export function CouncilComposition({ data, preview = false }: { data: Data; prev
       if (!member || structures.some(s => s.participation_id === member.id && (s.kind === 'paroisse' || s.doyenne))) return [];
       return [{ participation_id: member.id, kind: 'paroisse', pastoral_role, doyenne, label, slug }];
     });
-  const services = preview || data.term.historical || !data.term.starts_on?.startsWith('2026-') ? [] :
+  const services = !current ? [] :
     ministries.flatMap(([number, name, pastoral_role, label, page]) => {
       const member = data.members.find(m => m.status === 'active' && m.official_number === number &&
         normalizeCouncil(m.official_name.trim()) === normalizeCouncil(name));
@@ -87,15 +90,19 @@ export function CouncilComposition({ data, preview = false }: { data: Data; prev
   const active = data.members.filter(m => m.status === 'active').sort((a, b) => a.official_number - b.official_number);
   const filtered = active.filter(m => {
     const ss = searchable.filter(s => s.participation_id === m.id);
-    return (cat === 'all' || m.category_id === cat) && (doy === 'all' || ss.some(s => s.doyenne === doy)) && (institution === 'all' || ss.some(s => s.label === institution)) && normalizeCouncil([m.official_name, m.decree_function, m.congregation, ...ss.map(s => `${s.label} ${s.pastoral_role ?? ''} ${s.doyenne ?? ''} ${structureKindLabel(s.kind)}`)].join(' ')).includes(normalizeCouncil(q));
+    return (cat === 'all' || m.category_id === cat) && (doy === 'all' || ss.some(s => s.doyenne === doy)) && (institution === 'all' || ss.some(s => s.label === institution)) && matchesCouncil([m.official_name, m.decree_function, m.congregation, ...ss.map(s => `${s.label} ${s.pastoral_role ?? ''} ${s.doyenne ?? ''} ${structureKindLabel(s.kind)}`)].join(' '), m.official_name, q, current);
   });
   return <div className="space-y-8">
     {preview && <p className="border-l-2 border-gold pl-4 text-gold-dark font-semibold">Présentation publique — aperçu privé, non publié</p>}
     <section className="border-b border-gold-light pb-6 flex gap-4 items-start"><Crown className="text-gold-dark shrink-0 w-8 h-8"/><div className="min-w-0"><p className="text-gold-dark text-xs uppercase">Présidence de l’Archevêque métropolitain</p><h2 className="font-serif text-2xl text-primary break-words">{data.term.president_name}</h2></div></section>
-    <section className="space-y-3"><h2 className="font-serif text-3xl text-primary">Conseil presbytéral de l’Archidiocèse de Lomé</h2>{data.term.starts_on && <p className="text-gold-dark font-semibold">Mandat {data.term.starts_on.slice(0, 4)}–{data.term.ends_on?.slice(0, 4) ?? Number(data.term.starts_on.slice(0, 4)) + (data.term.duration_years ?? 0)}</p>}<p className="text-muted-foreground">Décret n° {data.term.decree ?? 'Non daté'}{data.term.starts_on ? ` du ${new Date(data.term.starts_on + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}</p><p className="text-sm text-muted-foreground">Seules les structures confirmées sont présentées. La catégorie de représentation au Conseil reste distincte de l’affectation actuelle.</p>{data.pdf && <Button asChild variant="outline"><a href={data.pdf} target="_blank" rel="noopener noreferrer"><FileText className="w-4 h-4 mr-2"/>Décret officiel</a></Button>}</section>
+    <section className="space-y-3"><h2 className="font-serif text-3xl text-primary">Conseil presbytéral de l’Archidiocèse de Lomé</h2>{data.term.starts_on && <p className="text-gold-dark font-semibold">Mandat {data.term.starts_on.slice(0, 4)}–{data.term.ends_on?.slice(0, 4) ?? Number(data.term.starts_on.slice(0, 4)) + (data.term.duration_years ?? 0)}</p>}<p className="text-muted-foreground">Décret n° {data.term.decree ?? 'Non daté'}{data.term.starts_on ? ` du ${new Date(data.term.starts_on + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}` : ''}</p><p className="text-sm text-muted-foreground">Seules les structures confirmées sont présentées. Les membres sont présentés selon leur mode de désignation. Leurs ministères sont précisés d’après l’annuaire diocésain.</p>{data.pdf && <Button asChild variant="outline"><a href={data.pdf} target="_blank" rel="noopener noreferrer"><FileText className="w-4 h-4 mr-2"/>Décret officiel</a></Button>}</section>
     <div className="grid grid-cols-2 lg:grid-cols-5 border-y border-border py-4 gap-4">{data.categories.map(c => <div key={c.id}><span className="font-serif text-2xl text-gold-dark">{active.filter(m => m.category_id === c.id).length}</span><p className="text-sm text-primary">{categoryLabel(c.label)}</p></div>)}</div>
-    <div className="grid sm:grid-cols-2 gap-3"><div className="relative"><Search className="absolute left-3 top-3 w-4 h-4 text-muted-foreground"/><Input aria-label="Rechercher dans le Conseil" className="pl-9" placeholder="Nom, ministère, doyenné, institution ou paroisse" value={q} onChange={e => setQ(e.target.value)}/></div><Select value={cat} onValueChange={setCat}><SelectTrigger aria-label="Catégorie du Conseil"><SelectValue/></SelectTrigger><SelectContent><SelectItem value="all">Toutes les catégories</SelectItem>{data.categories.map(c => <SelectItem key={c.id} value={c.id}>{categoryLabel(c.label)}</SelectItem>)}</SelectContent></Select><Select value={doy} onValueChange={setDoy}><SelectTrigger aria-label="Doyenné du Conseil"><SelectValue/></SelectTrigger><SelectContent><SelectItem value="all">Tous les doyennés</SelectItem>{deaneries.map(d => <SelectItem key={d} value={d}>{d}</SelectItem>)}</SelectContent></Select><Select value={institution} onValueChange={setInstitution}><SelectTrigger aria-label="Structure du Conseil" className="[&>span]:truncate"><SelectValue/></SelectTrigger><SelectContent><SelectItem value="all">Toutes les paroisses et institutions</SelectItem>{institutions.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent></Select></div>
+    <div className="grid sm:grid-cols-2 gap-3"><div className="relative"><Search className="absolute left-3 top-3 w-4 h-4 text-muted-foreground"/><Input aria-label="Rechercher dans le Conseil" className="pl-9" placeholder="Nom, ministère ou paroisse" value={q} onChange={e => setQ(e.target.value)}/></div><Select value={cat} onValueChange={setCat}><SelectTrigger aria-label="Catégorie du Conseil"><SelectValue/></SelectTrigger><SelectContent><SelectItem value="all">Toutes les catégories</SelectItem>{data.categories.map(c => <SelectItem key={c.id} value={c.id}>{categoryLabel(c.label)}</SelectItem>)}</SelectContent></Select><Select value={doy} onValueChange={setDoy}><SelectTrigger aria-label="Doyenné du Conseil"><SelectValue/></SelectTrigger><SelectContent><SelectItem value="all">Tous les doyennés</SelectItem>{deaneries.map(d => <SelectItem key={d} value={d}>{d}</SelectItem>)}</SelectContent></Select><Select value={institution} onValueChange={setInstitution}><SelectTrigger aria-label="Structure du Conseil" className="[&>span]:truncate"><SelectValue/></SelectTrigger><SelectContent><SelectItem value="all">Toutes les paroisses et institutions</SelectItem>{institutions.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent></Select></div>
     <p className="text-sm text-muted-foreground">{filtered.length} membres</p>
+    {!preview && (q || cat !== 'all' || doy !== 'all' || institution !== 'all') && <div className="flex flex-wrap justify-between items-center gap-2">
+      <span role="status">{filtered.length} membre{filtered.length === 1 ? '' : 's'}</span>
+      <Button variant="outline" onClick={() => {setQ(''); setCat('all'); setDoy('all'); setInstitution('all');}}>Effacer les filtres</Button>
+    </div>}
     {data.categories.map(category => {
       const group = filtered.filter(m => m.category_id === category.id);
       if (!group.length) return null;
@@ -109,7 +116,7 @@ export function CouncilComposition({ data, preview = false }: { data: Data; prev
           {m.decree_function !== parish.pastoral_role && <p className="text-sm font-medium">{parish.pastoral_role}</p>}
           <p className="text-xs text-muted-foreground">{parish.doyenne}</p>
           <a className="block font-serif text-base leading-snug text-primary hover:underline" href={'/paroisses/' + parish.slug}>{parish.label}</a>
-        </div>}{attachments.length > 0 && <div className="mt-4 ml-10 space-y-2 border border-gold-light/60 bg-ivory p-4">{(preview || attachments.every(s => s.kind === 'institut')) && <p className="text-[11px] uppercase tracking-wider text-gold-dark">{attachmentGroupLabel(attachments)}</p>}<CouncilAttachments omitParishLabel={!preview} rows={structures} participationId={m.id} decreeFunction={m.decree_function}/></div>}{offices.length > 0 && <div className="mt-4 ml-10 border-l-2 border-gold-light pl-4">
+        </div>}{attachments.length > 0 && <div className="mt-4 ml-10 space-y-2 border border-gold-light/60 bg-ivory p-4">{(preview || attachments.every(s => s.kind === 'institut')) && <p className="text-[11px] uppercase tracking-wider text-gold-dark">{preview ? attachmentGroupLabel(attachments) : 'Communauté religieuse'}</p>}<CouncilAttachments omitParishLabel={!preview} rows={structures} participationId={m.id} decreeFunction={m.decree_function}/></div>}{offices.length > 0 && <div className="mt-4 ml-10 border-l-2 border-gold-light pl-4">
           <a className="text-xs font-semibold text-primary underline underline-offset-4" href="/organisation/annuaire">Ministères 2026–2027</a>
           <ul className="mt-2 space-y-2">{offices.map(s => <li key={s.label} className="text-sm break-words">
             <strong className="font-medium">{s.pastoral_role}</strong> · {s.label}

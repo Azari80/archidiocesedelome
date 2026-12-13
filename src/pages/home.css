@@ -1,12 +1,12 @@
 .front {
-  padding-top: 100px;
+  padding-top: 108px;
   color: #10223a;
   background: #fcfaf5;
   --gutter: max(6vw, (100vw - 1200px)/2);
 }
 @media (min-width: 768px) {
   .front {
-    padding-top: 108px;
+    padding-top: 116px;
   }
 }
 @media (min-width: 1024px) {
@@ -257,8 +257,8 @@
     width: clamp(24px, 7vw, 36px);
   }
   .edition-controls button {
-    width: 36px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
   .shortcuts {
     grid-template-columns: repeat(3, 1fr);
@@ -281,4 +281,8 @@
   .pastor .rubric {
     justify-content: center;
   }
+}
+
+@media (max-width: 379px) {
+  .edition-controls span { display: none; }
 }

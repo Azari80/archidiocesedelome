@@ -44,3 +44,17 @@
  .assembly-body article{padding:1rem}
  .assembly-body .grid.grid-cols-2.border-y>div:last-child:nth-child(odd){grid-column:1/-1}
 }
+.assembly-body [data-member-number] summary{min-height:44px;line-height:1.45}
+.assembly-body [data-member-number] a:focus-visible,
+.assembly-body [data-member-number] summary:focus-visible{outline:3px solid #096a68;outline-offset:3px}
+.assembly-body [data-member-number]>.border-l-2{padding:.85rem 1rem;border-color:var(--tone)}
+.assembly-body [data-member-number]>.border-l-2 li{line-height:1.55}
+@media(max-width:767px){
+ .assembly-body [data-member-number] :is(p,li,summary){font-size:.94rem}
+ .assembly-body [data-member-number] h4{font-size:1.23rem}
+ .assembly-body [data-member-number] span.w-7{height:2.25rem;width:2.25rem}
+ .assembly-body [data-member-number] .flex.gap-3{gap:.6rem}
+ .assembly-body .grid:has([aria-label="Catégorie du Conseil"]) input{font-size:16px}
+ .assembly-body .grid.grid-cols-2.border-y>div{padding:.8rem}
+ .assembly-body section.border-b.flex.items-start{padding:1rem}
+}
