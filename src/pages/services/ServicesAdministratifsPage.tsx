@@ -1,8 +1,7 @@
-import SectionPage from "@/components/SectionPage";
+import SectionPage from "@/components/services/ServicePage";
 import { servicesData } from "@/data/diocese";
 import { MapPin, Phone, Mail, Clock, Globe } from "lucide-react";
-import { HeroBanner, SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
-import img from "@/assets/chapelle.svg";
+import { SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
 
 const ServicesAdministratifsPage = () => {
   const s = servicesData.administratifs as typeof servicesData.administratifs & {
@@ -21,7 +20,6 @@ const ServicesAdministratifsPage = () => {
         { label: "Administratifs" },
       ]}
     >
-      <HeroBanner image={img} alt="Bureau de la Chancellerie" />
 
       <div className="grid md:grid-cols-2 gap-8 mb-12">
         <section className="rounded-2xl bg-card border border-border p-7 shadow-sm">

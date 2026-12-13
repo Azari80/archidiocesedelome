@@ -1,6 +1,5 @@
-import SectionPage from "@/components/SectionPage";
-import { HeroBanner, SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
-import img from "@/assets/chapelle.svg";
+import SectionPage from "@/components/services/ServicePage";
+import { SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
 
 const PastoraleJeunesPretresPage = () => {
   const team = [
@@ -17,7 +16,6 @@ const PastoraleJeunesPretresPage = () => {
         { label: "Jeunes prêtres" },
       ]}
     >
-      <HeroBanner image={img} alt="Jeunes prêtres" />
       <section>
         <SectionTitle kicker="Délégation">Responsable diocésain</SectionTitle>
         <PeopleGrid people={team} cols={2} />

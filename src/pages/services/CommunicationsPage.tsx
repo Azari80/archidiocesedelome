@@ -1,8 +1,7 @@
-import SectionPage from "@/components/SectionPage";
+import SectionPage from "@/components/services/ServicePage";
 import { servicesData } from "@/data/diocese";
 import { Radio, BookOpen, Users, Tv } from "lucide-react";
-import { HeroBanner, SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
-import img from "@/assets/chapelle.svg";
+import { SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
 
 const ICONS = [Tv, BookOpen, Users, Radio];
 
@@ -19,7 +18,6 @@ const CommunicationsPage = () => {
         { label: "Communications" },
       ]}
     >
-      <HeroBanner image={img} alt="Studio de communication catholique" />
 
       <section className="mb-12">
         <SectionTitle kicker="Organes">Pôles de communication</SectionTitle>

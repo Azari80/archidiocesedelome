@@ -1,4 +1,4 @@
-import SectionPage from "@/components/SectionPage";
+import SectionPage from "@/components/services/ServicePage";
 import { servicesData } from "@/data/diocese";
 import { Heart, Users, Sparkles, User } from "lucide-react";
 

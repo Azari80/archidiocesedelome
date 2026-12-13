@@ -1,8 +1,7 @@
-import SectionPage from "@/components/SectionPage";
+import SectionPage from "@/components/services/ServicePage";
 import { officeLiturgie } from "@/data/diocese";
-import { HeroBanner, SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
+import { SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
 import { Music2 } from "lucide-react";
-import img from "@/assets/calice.svg";
 
 const LiturgiePage = () => (
   <SectionPage
@@ -15,7 +14,6 @@ const LiturgiePage = () => (
       { label: "Liturgie & musique sacrée" },
     ]}
   >
-    <HeroBanner image={img} alt="Autel et liturgie" />
 
     <section className="mb-10">
       <SectionTitle kicker="Cérémoniaires">Équipe liturgique</SectionTitle>

@@ -1,8 +1,7 @@
-import SectionPage from "@/components/SectionPage";
+import SectionPage from "@/components/services/ServicePage";
 import { servicesData } from "@/data/diocese";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { HeroBanner, SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
-import img from "@/assets/calice.svg";
+import { SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
 
 const DroitPage = () => {
   const s = servicesData.droit;
@@ -17,7 +16,6 @@ const DroitPage = () => {
         { label: "Service du droit" },
       ]}
     >
-      <HeroBanner image={img} alt="Code de droit canonique" />
 
       <section className="mb-12">
         <SectionTitle kicker="Organes">Instances juridiques</SectionTitle>

@@ -1,7 +1,6 @@
-import SectionPage from "@/components/SectionPage";
-import { HeroBanner, SectionTitle } from "@/components/services/ServiceBlocks";
+import SectionPage from "@/components/services/ServicePage";
+import { SectionTitle } from "@/components/services/ServiceBlocks";
 import { Globe2 } from "lucide-react";
-import img from "@/assets/olivier.svg";
 
 import { zones } from "@/data/responsabilites";
 import { Link } from "react-router-dom";
@@ -17,7 +16,6 @@ const MissionEtrangerPage = () => (
       { label: "Mission à l'étranger" },
     ]}
   >
-    <HeroBanner image={img} alt="Mission à l'étranger" />
 
     <Link className="inline-block mb-6 text-gold-dark underline" to="/organisation/annuaire?categorie=Missions%20%C3%A0%20l%E2%80%99%C3%A9tranger">Consulter les missions par pays</Link>
     <SectionTitle kicker="Coordination">Responsables par région</SectionTitle>

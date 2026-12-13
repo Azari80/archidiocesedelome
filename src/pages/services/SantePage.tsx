@@ -1,8 +1,7 @@
-import SectionPage from "@/components/SectionPage";
+import SectionPage from "@/components/services/ServicePage";
 import { servicesData } from "@/data/diocese";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { HeroBanner, SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
-import img from "@/assets/olivier.svg";
+import { SectionTitle, PeopleGrid } from "@/components/services/ServiceBlocks";
 
 const SantePage = () => {
   const s = servicesData.sante;
@@ -23,7 +22,6 @@ const SantePage = () => {
         { label: "Santé" },
       ]}
     >
-      <HeroBanner image={img} alt="Pastorale de la santé" />
 
       <section className="mb-10">
         <SectionTitle kicker="Aumôneries hospitalières">Équipe diocésaine</SectionTitle>

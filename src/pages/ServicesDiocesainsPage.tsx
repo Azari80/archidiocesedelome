@@ -1,78 +1,104 @@
+import BackButton from "@/components/BackButton";
 import Seo from "@/components/Seo";
 import { useMemo, useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import BackButton from "@/components/BackButton";
+import { ServiceHero } from "@/components/services/ServicePage";
+import { Search } from "lucide-react";
 import { ServiceCardItem } from "@/components/ServiceCardItem";
-import { servicesIndex, serviceCategories, ServiceCategory } from "@/data/servicesIndex";
+import {
+  servicesIndex,
+  serviceCategories,
+  ServiceCategory,
+} from "@/data/servicesIndex";
 
 const ServicesDiocesainsPage = () => {
   const [active, setActive] = useState<ServiceCategory | "Tous">("Tous");
 
-  const filtered = useMemo(
-    () => (active === "Tous" ? servicesIndex : servicesIndex.filter((s) => s.category === active)),
-    [active],
-  );
+  const [query, setQuery] = useState("");
+  const filtered = useMemo(() => {
+    const norm = (s: string) =>
+      s
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/œ/g, "oe")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+    const terms = norm(query).split(" ");
+    return servicesIndex.filter(
+      (s) =>
+        (active === "Tous" || s.category === active) &&
+        terms.every((t) =>
+          norm([s.title, s.short, s.category].join(" ")).includes(t),
+        ),
+    );
+  }, [query, active]);
 
   const tabs: ("Tous" | ServiceCategory)[] = ["Tous", ...serviceCategories];
 
   return (
-    <div className="min-h-screen bg-background">
-      <Seo title="Services diocésains — Archidiocèse de Lomé" description="Retrouvez les services de pastorale, de formation et d’accompagnement du diocèse de Lomé." />
+    <div className="services-shell">
+      <Seo
+        title="Services diocésains — Archidiocèse de Lomé"
+        description="Retrouvez les services de pastorale, de formation et d’accompagnement du diocèse de Lomé."
+      />
       <Navbar />
 
-      {/* Hero */}
-      <section className="relative pt-32 md:pt-36 pb-14 md:pb-20 px-4 bg-navy-dark text-primary-foreground overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-[0.05] pointer-events-none"
-          style={{ backgroundImage: "radial-gradient(circle at 20% 20%, white 1px, transparent 1px)", backgroundSize: "26px 26px" }}
-        />
-        <div className="relative max-w-4xl mx-auto text-center">
-          <div className="w-16 h-0.5 gold-gradient mx-auto mb-6" />
-          <p className="gold-text text-xs font-semibold tracking-[0.22em] uppercase mb-3">Au service du Peuple de Dieu</p>
-          <h1 className="text-3xl md:text-5xl font-serif font-bold mb-4">Services diocésains</h1>
-          <p className="text-primary-foreground/75 text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
-            Les services et conseils de l'Archidiocèse de Lomé œuvrent autour de l'Archevêque pour
-            annoncer l'Évangile et accompagner la vie de l'Église dans toutes ses dimensions.
-          </p>
+      <ServiceHero
+        title="Services diocésains"
+        subtitle="Au service du peuple de Dieu"
+        intro="Retrouvez les équipes, les missions et les coordonnées des services de l’Archidiocèse de Lomé."
+      />
+      <main id="contenu" className="service-wrap directory">
+        <div className="mb-4"><BackButton /></div>
+        <div className="directory-head">
+          <h2>Trouver un service</h2>
+          <label>
+            <Search size={18} />
+            <input
+              type="search"
+              aria-label="Rechercher un service"
+              placeholder="Liturgie, famille, enseignement…"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </label>
         </div>
-      </section>
-
-      {/* Filters bar */}
-      <div className="sticky top-20 md:top-24 lg:top-28 z-30 bg-ivory/95 backdrop-blur border-b border-gold-light/30">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center gap-2 overflow-x-auto scrollbar-thin">
+        <div className="directory-filters" role="group" aria-label="Catégories">
           {tabs.map((t) => (
             <button
-              key={t}
               type="button"
+              key={t}
+              aria-pressed={t === active}
               onClick={() => setActive(t)}
-              className={`whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold tracking-[0.12em] uppercase transition-all ${
-                active === t
-                  ? "bg-navy-dark text-primary-foreground shadow"
-                  : "bg-ivory border border-gold-light/40 text-navy-dark/75 hover:text-gold-dark hover:border-gold-light/70"
-              }`}
             >
               {t}
             </button>
           ))}
         </div>
-      </div>
-
-      {/* Grid */}
-      <section className="py-12 md:py-16 px-4 bg-ivory">
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-6"><BackButton /></div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
-            {filtered.map((s) => (
-              <ServiceCardItem key={s.id} service={s} />
-            ))}
-          </div>
+        <p role="status" className="text-sm my-5 text-slate-600">
+          {filtered.length} service{filtered.length !== 1 ? "s" : ""}
+        </p>
+        {!filtered.length && (
+          <button
+            className="service-link"
+            onClick={() => {
+              setQuery("");
+              setActive("Tous");
+            }}
+          >
+            Effacer la recherche et les filtres
+          </button>
+        )}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {filtered.map((s) => (
+            <ServiceCardItem key={s.id} service={s} />
+          ))}
         </div>
-      </section>
-
+      </main>
       <Footer />
     </div>
   );
 };
-
 export default ServicesDiocesainsPage;

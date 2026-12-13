@@ -1,4 +1,4 @@
-import SectionPage from "@/components/SectionPage";
+import SectionPage from "@/components/services/ServicePage";
 import { servicesData } from "@/data/diocese";
 import { MapPin, Phone, Mail, User, HandHeart } from "lucide-react";
 
