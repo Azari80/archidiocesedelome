@@ -1,3 +1,4 @@
+import type { Database } from "@/integrations/supabase/types";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -87,7 +88,10 @@ const formatFullDate = (start: Date, end?: Date | null) => {
   return `${start.toLocaleDateString("fr-FR", { day: "numeric", month: "long" })} — ${end.toLocaleDateString("fr-FR", opts)}`;
 };
 
-export const mapEvent = (e: any): AppEvent => {
+type EventRow = Database["public"]["Tables"]["events"]["Row"];
+type EventSummary = Pick<EventRow, "id" | "title" | "start_date"> & Partial<EventRow>;
+
+export const mapEvent = (e: EventSummary): AppEvent => {
   const start = new Date(e.start_date);
   const end = e.end_date ? new Date(e.end_date) : undefined;
   return {
@@ -114,17 +118,18 @@ export const mapEvent = (e: any): AppEvent => {
   };
 };
 
-export const useEvents = (limit = 6) => {
+export const useEvents = (limit = 6, enabled = true) => {
   const [events, setEvents] = useState<AppEvent[]>(fallbackEvents);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!enabled) return;
     let cancelled = false;
     (async () => {
       const nowIso = new Date().toISOString();
       const { data, error } = await supabase
         .from("events")
-        .select("*")
+        .select("id,title,description,location,start_date,end_date,event_type,image_url,featured,display_order")
         .eq("status", "published")
         .or(`publish_at.is.null,publish_at.lte.${nowIso}`)
         .gte("start_date", new Date(Date.now() - 24 * 3600 * 1000).toISOString())
@@ -142,7 +147,7 @@ export const useEvents = (limit = 6) => {
     return () => {
       cancelled = true;
     };
-  }, [limit]);
+  }, [limit, enabled]);
 
   return { events, loading };
 };

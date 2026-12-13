@@ -27,9 +27,8 @@ export const computeTargetSize = (
   maxWidth: number = MAX_IMAGE_WIDTH,
 ): { width: number; height: number } => {
   if (width <= 0 || height <= 0) return { width, height };
-  if (width <= maxWidth) return { width, height };
-  const ratio = maxWidth / width;
-  return { width: maxWidth, height: Math.max(1, Math.round(height * ratio)) };
+  const ratio = Math.min(1, maxWidth / width, (maxWidth * 1.5) / height);
+  return { width: Math.max(1, Math.round(width * ratio)), height: Math.max(1, Math.round(height * ratio)) };
 };
 
 /** Nom de fichier propre, sans accents ni caractères spéciaux, extension remplacée. */
@@ -85,33 +84,32 @@ export const optimizeImage = async (
 
   try {
     const { source, width, height, close } = await loadBitmap(file);
-    const target = computeTargetSize(width, height, options.maxWidth ?? MAX_IMAGE_WIDTH);
+    try {
+      const target = computeTargetSize(width, height, options.maxWidth ?? MAX_IMAGE_WIDTH);
 
-    const canvas = document.createElement("canvas");
-    canvas.width = target.width;
-    canvas.height = target.height;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) {
+      const canvas = document.createElement("canvas");
+      canvas.width = target.width;
+      canvas.height = target.height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return keep;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(source, 0, 0, target.width, target.height);
+
+      const blob = await canvasToBlob(canvas, "image/webp", options.quality ?? WEBP_QUALITY);
+      // Certains navigateurs anciens ignorent WebP et renvoient du PNG : on garde alors l'original.
+      if (!blob || blob.type !== "image/webp") return keep;
+
+      // Un encodage plus lourd ne doit jamais remplacer le fichier reçu.
+      if (blob.size >= file.size) return keep;
+
+      const optimized = new File([blob], `${toSafeBaseName(file.name)}.webp`, {
+        type: "image/webp",
+        lastModified: Date.now(),
+      });
+      return { file: optimized, converted: true, originalBytes: file.size, finalBytes: optimized.size };
+    } finally {
       close();
-      return keep;
     }
-    ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(source, 0, 0, target.width, target.height);
-    close();
-
-    const blob = await canvasToBlob(canvas, "image/webp", options.quality ?? WEBP_QUALITY);
-    // Certains navigateurs anciens ignorent WebP et renvoient du PNG : on garde alors l'original.
-    if (!blob || blob.type !== "image/webp") return keep;
-
-    // Une image déjà petite et déjà en WebP peut grossir : on garde la plus légère.
-    const alreadySmallerWebp = file.type === "image/webp" && file.size <= blob.size && target.width === width;
-    if (alreadySmallerWebp) return keep;
-
-    const optimized = new File([blob], `${toSafeBaseName(file.name)}.webp`, {
-      type: "image/webp",
-      lastModified: Date.now(),
-    });
-    return { file: optimized, converted: true, originalBytes: file.size, finalBytes: optimized.size };
   } catch {
     return keep;
   }

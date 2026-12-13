@@ -11,7 +11,7 @@ import jeunesImg from "@/assets/services/jeunes.webp";
 import ecoleImg from "@/assets/services/ecole.webp";
 import ocdiImg from "@/assets/services/ocdi.webp";
 import familleImg from "@/assets/services/famille.webp";
-import cathedralImg from "@/assets/hero-cathedral.webp";
+import cathedralImg from "@/assets/hero-cathedral-800.webp";
 
 type Item = { label: string; href: string };
 type Column = { kicker?: string; title: string; items: Item[] };

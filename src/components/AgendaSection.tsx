@@ -1,3 +1,4 @@
+import { useNearViewport } from "@/hooks/useNearViewport";
 import { CalendarDays, CalendarPlus, Clock, MapPin, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useEvents, type AppEvent } from "@/hooks/useEvents";
@@ -12,7 +13,8 @@ const toGCalDate = (d: Date) =>
   d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
 
 const AgendaSection = () => {
-  const { events } = useEvents(6);
+  const { ref, ready } = useNearViewport<HTMLElement>();
+  const { events } = useEvents(6, ready);
 
   const addToCalendar = (event: AppEvent) => {
     const start = toGCalDate(event.startDate);
@@ -22,7 +24,7 @@ const AgendaSection = () => {
   };
 
   return (
-    <section className="py-16 md:py-24 px-4 bg-ivory" id="agenda">
+    <section ref={ref} className="py-16 md:py-24 px-4 bg-ivory" id="agenda">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <div className="w-16 h-0.5 gold-gradient mx-auto mb-6" />
