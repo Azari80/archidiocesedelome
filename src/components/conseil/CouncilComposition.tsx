@@ -7,6 +7,37 @@ import { normalizeCouncil, verifiedStructures } from '@/lib/conseil';
 import { attachmentGroupLabel, duplicatesText, memberStructures, structureKindLabel } from '@/lib/conseilDisplay';
 import { CouncilAttachments } from '@/components/conseil/CouncilAttachments';
 import type { useConseilPresbyteral } from '@/hooks/useConseilPresbyteral';
+// Décret 249a, annuaire 2026–2027. Numéro et libellé du Conseil, fonction, lieu et page.
+// Le n° 13 figure sous le nom développé AGBELEKPO-FIADZE dans l'annuaire.
+const ministries = [
+  [3,"RP Sévérin GAKPE","Vicaire judiciaire et coordinateur","Tribunal ecclésiastique diocésain",3],
+  [3,"RP Sévérin GAKPE","Directeur","Foyer sacerdotal",3],
+  [4,"RP Isidore SASSOU","Directeur","Centre Christ Rédempteur",3],
+  [4,"RP Isidore SASSOU","Directeur diocésain","Œuvres pontificales missionnaires",3],
+  [8,"RP Georges GBAFA","Responsable","Pastorale des vocations",3],
+  [8,"RP Georges GBAFA","Secrétaire du conseil diocésain","Séminaires",4],
+  [10,"RP Robert KPOMADA","Directeur","CESAL",2],
+  [10,"RP Robert KPOMADA","Membre","Santé des prêtres",3],
+  [10,"RP Robert KPOMADA","Responsable","Fraternité du clergé diocésain et Œuvre de solidarité sacerdotale",4],
+  [12,"RP Melchisédech KOUMAZAN","Membre","Santé des prêtres",3],
+  [13,"RP Sylvestre Eloge AGBELEKPO","Aumônier","JEC · Jeunesse étudiante chrétienne",4],
+  [15,"RP Alphonse MENSAH-DAKU","Aumônier","Ordre de Saint Jean International · Grande Commanderie Lomé-Est",4],
+  [17,"RP Placide TEFE","Directeur","Bureau national de la Bible",3],
+  [22,"RP Joseph DZOKPEY","Recteur","Sanctuaire Notre-Dame des Sept Douleurs · Kovié",3],
+  [24,"RP Jean Claude DOH","Chargé de communications","Communications sociales",4],
+  [27,"RP Charles KUZO","Assesseur","Tribunal ecclésiastique diocésain",3],
+  [31,"RP Pierre-Claver CHABI, SVD","Directeur pédagogique","IPR Saint Paul",3],
+  [33,"RP Darius ADJANGBA","Membre","Pastorale des vocations",3],
+  [35,"RP Didier AKPLE","Économe","Grand Séminaire interdiocésain Saint Jean-Paul II · Lomé",16],
+  [36,"RP Crépin KEGUE","Formateur","Grand Séminaire interdiocésain Saint Jean-Paul II · Lomé",16],
+  [37,"RP Jean Prosper AGBAGNON, SVD","Recteur","IPR Saint Paul",3],
+  [39,"RP Thomas HENYO","Secrétaire du Conseil diocésain du développement humain intégral","OCDI-Caritas",3],
+  [40,"RP Martin APETOH","Directeur diocésain","Enseignement religieux",3],
+  [42,"RP Magloire SOWAH","Aumônier","Forces armées togolaises",4],
+  [45,"RP René TETEGAN-BENISSAN","Formateur","Grand Séminaire interdiocésain Saint Jean-Paul II · Lomé",16],
+  [48,"RP David GBLAGODO","Aumônier diocésain","Renouveau charismatique",4],
+] as const;
+
 type Data = NonNullable<ReturnType<typeof useConseilPresbyteral>['data']>;
 // Annuaire diocésain 2026–2027, rubrique Paroisses, filtre « Curé doyen ».
 // Les noms du décret restent inchangés. Les fiches paroissiales développent
@@ -29,7 +60,15 @@ export function CouncilComposition({ data, preview = false }: { data: Data; prev
       if (!member || structures.some(s => s.participation_id === member.id && (s.kind === 'paroisse' || s.doyenne))) return [];
       return [{ participation_id: member.id, kind: 'paroisse', pastoral_role: 'Curé doyen', doyenne, label, slug }];
     });
-  const searchable = [...structures, ...additions];
+  const services = preview || data.term.historical || !data.term.starts_on?.startsWith('2026-') ? [] :
+    ministries.flatMap(([number, name, pastoral_role, label, page]) => {
+      const member = data.members.find(m => m.status === 'active' && m.official_number === number &&
+        normalizeCouncil(m.official_name.trim()) === normalizeCouncil(name));
+      if (!member || structures.some(s => s.participation_id === member.id &&
+        normalizeCouncil(s.label.trim()) === normalizeCouncil(label))) return [];
+      return [{ participation_id: member.id, kind: 'service', pastoral_role, label, page, doyenne: null }];
+    });
+  const searchable = [...structures, ...additions, ...services];
   const deaneries = [...new Set(searchable.map(s => s.doyenne).filter((v): v is string => !!v))].sort();
   const institutions = [...new Set(searchable.map(s => s.label))].sort();
   const active = data.members.filter(m => m.status === 'active').sort((a, b) => a.official_number - b.official_number);
@@ -48,6 +87,7 @@ export function CouncilComposition({ data, preview = false }: { data: Data; prev
       const group = filtered.filter(m => m.category_id === category.id);
       if (!group.length) return null;
       return <section key={category.id} className="space-y-4"><div className="border-b border-gold-light pb-3"><h3 className="font-serif text-2xl text-primary">{category.official_label}</h3><p className="text-[11px] uppercase tracking-wider text-gold-dark">Catégorie de représentation au Conseil</p></div><div className="grid md:grid-cols-2 items-start gap-4">{group.map(m => {
+        const offices = services.filter(s => s.participation_id === m.id);
         const parish = additions.find(s => s.participation_id === m.id);
         const attachments = memberStructures(structures, m.id);
         // La communauté déjà reprise dans le nom ou en tête de bloc n'est pas répétée.
@@ -55,7 +95,13 @@ export function CouncilComposition({ data, preview = false }: { data: Data; prev
         return <article data-member-number={m.official_number} key={m.id} className="border border-border rounded-md bg-card p-5"><div className="flex gap-3 items-start"><span className="font-serif text-xl text-gold-dark w-7 shrink-0">{m.official_number}</span><div className="min-w-0"><h4 className="font-serif text-lg text-primary break-words">{m.official_name}</h4>{m.decree_function && <p className="text-sm mt-1">{m.decree_function}</p>}{showCongregation && <p className="text-xs text-muted-foreground mt-1">{m.congregation}</p>}</div></div>{parish && <div className="mt-4 ml-10 space-y-1 border border-gold-light/60 bg-ivory p-4">
           <p className="text-xs text-muted-foreground">{parish.doyenne}</p>
           <a className="block font-serif text-base leading-snug text-primary hover:underline" href={'/paroisses/' + parish.slug}>{parish.label}</a>
-        </div>}{attachments.length > 0 && <div className="mt-4 ml-10 space-y-2 border border-gold-light/60 bg-ivory p-4">{(preview || attachments.every(s => s.kind === 'institut')) && <p className="text-[11px] uppercase tracking-wider text-gold-dark">{attachmentGroupLabel(attachments)}</p>}<CouncilAttachments omitParishLabel={!preview} rows={structures} participationId={m.id} decreeFunction={m.decree_function}/></div>}</article>;
+        </div>}{attachments.length > 0 && <div className="mt-4 ml-10 space-y-2 border border-gold-light/60 bg-ivory p-4">{(preview || attachments.every(s => s.kind === 'institut')) && <p className="text-[11px] uppercase tracking-wider text-gold-dark">{attachmentGroupLabel(attachments)}</p>}<CouncilAttachments omitParishLabel={!preview} rows={structures} participationId={m.id} decreeFunction={m.decree_function}/></div>}{offices.length > 0 && <div className="mt-4 ml-10 border-l-2 border-gold-light pl-4">
+          <a className="text-xs font-semibold text-primary underline underline-offset-4" href="/organisation/annuaire">Ministères 2026–2027</a>
+          <ul className="mt-2 space-y-2">{offices.map(s => <li key={s.label} className="text-sm break-words">
+            <strong className="font-medium">{s.pastoral_role}</strong> · {s.label}
+            <span className="sr-only"> (Décret 249a, page {s.page})</span>
+          </li>)}</ul>
+        </div>}</article>;
       })}</div></section>;
     })}
     {!filtered.length && <p className="py-8 text-center text-muted-foreground">Aucun membre trouvé.</p>}
