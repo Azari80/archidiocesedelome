@@ -1,5 +1,6 @@
+import SocialLinks from "@/components/SocialLinks";
 import { Link } from "react-router-dom";
-import { MapPin, Phone, Mail, Globe, Clock, Facebook, Youtube, ArrowRight } from "lucide-react";
+import { MapPin, Phone, Mail, Globe, Clock, ArrowRight } from "lucide-react";
 
 const Footer = () => {
   return (
@@ -59,7 +60,8 @@ const Footer = () => {
               { l: "Paroisses", h: "/paroisses" },
               { l: "Sacrements", h: "/sacrements" },
               { l: "Services diocésains", h: "/archidiocese/services" },
-              { l: "Centre Média", h: "/actualites" },
+              { l: "Actualités", h: "/actualites" },
+              { l: "Centre Média", h: "/centre-media" },
               { l: "Contact", h: "/contact" },
             ].map((it) => (
               <li key={it.h}>
@@ -85,15 +87,7 @@ const Footer = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 mb-5">
-            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-9 h-9 rounded-full border border-primary-foreground/15 flex items-center justify-center hover:border-gold-light hover:text-gold-light transition-colors">
-              <Facebook className="w-4 h-4" />
-            </a>
-            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="w-9 h-9 rounded-full border border-primary-foreground/15 flex items-center justify-center hover:border-gold-light hover:text-gold-light transition-colors">
-              <Youtube className="w-4 h-4" />
-            </a>
-          </div>
-
+          <SocialLinks />
           <div className="rounded-xl overflow-hidden border border-primary-foreground/10 shadow-lg">
             <iframe
               title="Localisation Archevêché de Lomé"

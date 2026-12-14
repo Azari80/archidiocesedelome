@@ -1,3 +1,4 @@
+import { matchesCouncil } from '@/lib/conseilPublic';
 import { useDialogFocus } from "@/hooks/useDialogFocus";
 import records from "@/data/decret249a.json";
 import { publishedTeam } from "@/data/annuaire2026";
@@ -7,7 +8,6 @@ import { Search, X, FileText, Newspaper, ArrowRight, User, Church } from "lucide
 import { supabase } from "@/integrations/supabase/client";
 import {
   curieDiocesaine,
-  conseilPresbyteral,
   officeLiturgie,
   cdae,
   servicesData,
@@ -59,15 +59,6 @@ const PEOPLE: PersonEntry[] = (() => {
     (s.members ?? []).forEach((m) =>
       list.push({ name: m.name, role: m.role, href: "/organisation/curie", section: "Curie" }),
     ),
-  );
-  list.push({
-    name: conseilPresbyteral.president.name,
-    role: conseilPresbyteral.president.role,
-    href: "/organisation/conseil-presbyteral",
-    section: "Conseil presbytéral",
-  });
-  conseilPresbyteral.members.forEach((m) =>
-    list.push({ name: m.name, role: m.role, href: "/organisation/conseil-presbyteral", section: "Conseil presbytéral" }),
   );
   officeLiturgie.members.forEach((m) =>
     list.push({ name: m.name, role: m.role, href: "/organisation/office-liturgie", section: "Office Liturgie" }),
@@ -164,9 +155,22 @@ const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
         arts: articles.slice(0, 4),
       };
     const nq = norm(q);
+    const council = publishedCouncil.data;
+    const destination = { href: "/organisation/conseil-presbyteral", section: "Conseil presbytéral" };
+    const representatives: PersonEntry[] = council ? [
+      { ...destination, name: council.term.president_name, role: "Président — Archevêque de Lomé" },
+      ...council.members.filter(m => m.status === "active").map(m => ({
+        ...destination, name: m.official_name,
+        role: m.decree_function || "Membre du Conseil presbytéral",
+      })),
+    ] : [];
+    const current = council?.term.decree === "341/2026/IJKAG" && !council.term.historical;
     return {
       pages: STATIC_PAGES.filter((p) => norm(p.label).includes(nq) || norm(p.section).includes(nq)).slice(0, 8),
-      people: (publishedCouncil.data ? [...PEOPLE.filter(p=>p.section!=='Conseil presbytéral'),{name:publishedCouncil.data.term.president_name,role:'Président — Archevêque de Lomé',href:'/organisation/conseil-presbyteral',section:'Conseil presbytéral'},...publishedCouncil.data.members.filter(m=>m.status==='active').map(m=>({name:m.official_name,role:m.decree_function??publishedCouncil.data?.categories.find(c=>c.id===m.category_id)?.label??'Membre',href:'/organisation/conseil-presbyteral',section:'Conseil presbytéral'}))] : PEOPLE).filter((p) => norm(p.name).includes(nq) || norm(p.role).includes(nq)).slice(0, 10),
+      people: [
+        ...representatives.filter(p => matchesCouncil(p.name + " " + p.role, p.name, q, current)),
+        ...PEOPLE.filter(p => norm(p.name).includes(nq) || norm(p.role).includes(nq)),
+      ].slice(0, 10),
       paroisses: parishes.filter(
         (p) => norm(p.nom).includes(nq) || norm(p.team).includes(nq) || norm(p.doyenne).includes(nq),
       ).slice(0, 10),

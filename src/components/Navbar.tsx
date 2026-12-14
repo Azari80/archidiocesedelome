@@ -1,6 +1,7 @@
+import SocialLinks from "@/components/SocialLinks";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, ChevronDown, ChevronRight, Search, Facebook, Youtube, Instagram, Mail, Phone, Heart } from "lucide-react";
+import { Menu, X, ChevronDown, ChevronRight, Search, Mail, Phone, Heart } from "lucide-react";
 import armoiries from "@/assets/armoiries-gaglo-160.webp";
 import { lazyWithRetry } from "@/lib/lazyWithRetry";
 import MegaMenuArchidiocese from "@/components/MegaMenuArchidiocese";
@@ -58,13 +59,13 @@ const menuItems: MenuItem[] = [
   { label: "Agenda", href: "/#agenda" },
   {
     label: "Centre Média",
-    href: "/mediatheque",
+    href: "/centre-media",
     children: [
       { label: "Actualités", href: "/actualites" },
       { label: "Galerie Photos", href: "/galerie" },
       { label: "Vidéos", href: "/videos" },
       { label: "Documents", href: "/documents" },
-      { label: "Médiathèque (vue globale)", href: "/mediatheque" },
+      { label: "Médiathèque (vue globale)", href: "/centre-media" },
     ],
   },
   { label: "Paroisses", href: "/paroisses" },
@@ -77,6 +78,7 @@ const CLOSE_DELAY = 180;
 const SearchDialog = lazyWithRetry(() => import("./SearchDialog"));
 
 const Navbar = () => {
+  const menuButton = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [openSub, setOpenSub] = useState<string | null>(null);
   const [openNested, setOpenNested] = useState<string | null>(null);
@@ -88,7 +90,11 @@ const Navbar = () => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         if (!event.repeat) setSearchOpen((value) => !value);
-      } else if (event.key === "Escape") { setSearchOpen(false); setOpen(false); }
+      } else if (event.key === "Escape") {
+        setSearchOpen(false);
+        setOpen(false);
+        if (menuButton.current?.getAttribute("aria-expanded") === "true") menuButton.current.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -114,7 +120,7 @@ const Navbar = () => {
 
   const utilityBar = (
     <div className="bg-navy-dark text-primary-foreground/90 text-xs">
-          <div className="max-w-7xl mx-auto px-4 h-9 flex items-center justify-between gap-4">
+          <div className="max-w-7xl mx-auto px-4 h-11 lg:h-9 flex items-center justify-between gap-2">
             <div className="flex items-center gap-3 md:gap-5">
               <Link to="/contact" aria-label="Nous joindre" className="inline-flex items-center gap-1.5 hover:text-gold-light transition-colors">
                 <Mail className="w-3.5 h-3.5" /> <span className="hidden sm:inline">Nous joindre</span>
@@ -122,21 +128,11 @@ const Navbar = () => {
               <a href="tel:+22822212272" className="hidden md:inline-flex items-center gap-1.5 hover:text-gold-light transition-colors">
                 <Phone className="w-3.5 h-3.5" /> +228 22 21 22 72
               </a>
-              <Link to="/#medias" className="inline-flex items-center gap-1.5 hover:text-gold-light transition-colors">
+              <Link to="/centre-media" className="inline-flex items-center gap-1.5 hover:text-gold-light transition-colors">
                 Médias
               </Link>
             </div>
-            <div className="flex items-center gap-1.5">
-              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-7 h-7 inline-flex items-center justify-center rounded-full hover:text-gold-light hover:bg-primary-foreground/10 transition-colors">
-                <Facebook className="w-3.5 h-3.5" />
-              </a>
-              <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="w-7 h-7 inline-flex items-center justify-center rounded-full hover:text-gold-light hover:bg-primary-foreground/10 transition-colors">
-                <Youtube className="w-3.5 h-3.5" />
-              </a>
-              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-7 h-7 inline-flex items-center justify-center rounded-full hover:text-gold-light hover:bg-primary-foreground/10 transition-colors">
-                <Instagram className="w-3.5 h-3.5" />
-              </a>
-            </div>
+            <SocialLinks compact />
           </div>
         </div>
   );
@@ -312,21 +308,21 @@ const Navbar = () => {
             <button
               onClick={() => setSearchOpen(true)}
               aria-label="Rechercher"
-              className="w-10 h-10 inline-flex items-center justify-center rounded-full text-navy-dark/75 hover:text-gold-dark hover:bg-gold/10 transition-colors"
+              className="w-11 h-11 inline-flex items-center justify-center rounded-full text-navy-dark/75 hover:text-gold-dark hover:bg-gold/10 transition-colors"
             >
               <Search className="w-5 h-5" />
             </button>
             <button
-              onClick={() => setOpen(!open)}
-              className="lg:hidden shrink-0 px-2 h-10 inline-flex gap-1 items-center justify-center rounded-lg bg-navy-dark text-white font-semibold text-xs hover:text-gold-dark hover:bg-gold/10 transition-colors"
-              aria-label="Menu" aria-expanded={open}
+              onClick={() => { setOpen(!open); setMobileSub(null); setMobileNested(null); }}
+              className="lg:hidden shrink-0 px-2 h-11 inline-flex gap-1 items-center justify-center rounded-lg bg-navy-dark text-white font-semibold text-xs hover:text-gold-light hover:bg-navy transition-colors"
+              ref={menuButton} aria-label="Menu" aria-expanded={open} aria-controls={open ? "navigation-mobile" : undefined}
             >
               {open ? <X size={17} /> : <Menu size={17} />} Menu
             </button>
           </div>
         </div>
 
-        <div className="lg:hidden flex h-9 items-stretch justify-evenly bg-navy-dark text-white text-xs sm:text-sm font-medium">
+        <div className="lg:hidden flex h-11 items-stretch justify-evenly bg-navy-dark text-white text-xs sm:text-sm font-medium">
           {menuItems.filter(item => !item.highlight).map(item => (
             <Link key={item.href} to={item.href} onClick={() => setOpen(false)}
               className={`items-center px-1 hover:text-gold-light focus-visible:text-gold-light ${["Accueil", "Ressources"].includes(item.label) ? "hidden sm:flex" : "flex"}`}>
@@ -336,7 +332,7 @@ const Navbar = () => {
         </div>
         {/* Mobile menu */}
         {open && (
-          <div className="lg:hidden bg-ivory border-t border-gold-light/30 animate-fade-in max-h-[calc(100vh-7rem)] overflow-y-auto">
+          <div id="navigation-mobile" className="lg:hidden overscroll-contain bg-ivory border-t border-gold-light/30 animate-fade-in max-h-[calc(100dvh-7.5rem)] overflow-y-auto">
             {utilityBar}
             <ul className="px-4 py-4 space-y-1">
               {menuItems.map((item) => {
@@ -356,9 +352,9 @@ const Navbar = () => {
                       </Link>
                       {hasChildren && (
                         <button
-                          aria-expanded={subOpen} aria-label={subOpen ? "Fermer" : "Ouvrir"}
+                          aria-expanded={subOpen} aria-label={(subOpen ? "Fermer " : "Ouvrir ") + item.label}
                           onClick={() => setMobileSub(subOpen ? null : item.label)}
-                          className="w-10 h-10 inline-flex items-center justify-center rounded-full text-navy-dark/70 hover:text-gold-dark hover:bg-gold/10 transition-colors"
+                          className="w-11 h-11 inline-flex items-center justify-center rounded-full text-navy-dark/70 hover:text-gold-dark hover:bg-gold/10 transition-colors"
                         >
                           <ChevronDown className={`w-4 h-4 transition-transform ${subOpen ? "rotate-180" : ""}`} />
                         </button>
@@ -381,9 +377,9 @@ const Navbar = () => {
                                 </Link>
                                 {hasNested && (
                                   <button
-                                    aria-expanded={nestedOpen} aria-label={nestedOpen ? "Fermer" : "Ouvrir"}
+                                    aria-expanded={nestedOpen} aria-label={(nestedOpen ? "Fermer " : "Ouvrir ") + child.label}
                                     onClick={() => setMobileNested(nestedOpen ? null : child.label)}
-                                    className="w-9 h-9 inline-flex items-center justify-center rounded-full text-navy-dark/60 hover:text-gold-dark hover:bg-gold/10 transition-colors"
+                                    className="w-11 h-11 inline-flex items-center justify-center rounded-full text-navy-dark/60 hover:text-gold-dark hover:bg-gold/10 transition-colors"
                                   >
                                     <ChevronDown className={`w-3.5 h-3.5 transition-transform ${nestedOpen ? "rotate-180" : ""}`} />
                                   </button>

@@ -49,7 +49,7 @@ const Index = () => {
             { label: "Sacrements", Icon: BookOpen, to: "/sacrements" },
             { label: "Annuaire", Icon: Users, to: "/organisation/annuaire" },
             { label: "Agenda", Icon: CalendarDays, to: "/#agenda" },
-            { label: "Médias", Icon: Radio, to: "/#medias" },
+            { label: "Médias", Icon: Radio, to: "/centre-media" },
             { label: "Contact", Icon: Mail, to: "/contact" },
           ].map(({ label, Icon, to }) => (
             <Link key={to} to={to}>

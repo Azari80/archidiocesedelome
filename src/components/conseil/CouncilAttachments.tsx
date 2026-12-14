@@ -18,7 +18,7 @@ const StatusChip = ({ structure }: { structure: CouncilStructure }) => {
   );
 };
 
-const AttachmentBlock = ({ structure, admin, hideKind, decreeFunction }: { structure: CouncilStructure; admin: boolean; hideKind: boolean; decreeFunction?: string | null }) => {
+const AttachmentBlock = ({ structure, admin, hideKind, publicView, decreeFunction }: { structure: CouncilStructure; admin: boolean; hideKind: boolean; publicView: boolean; decreeFunction?: string | null }) => {
   const role = pastoralRoleLabel(structure.pastoral_role);
   const repeated = !admin && duplicatesText(role, decreeFunction);
   return (
@@ -27,7 +27,7 @@ const AttachmentBlock = ({ structure, admin, hideKind, decreeFunction }: { struc
       {structure.doyenne && <p className="text-xs text-muted-foreground">{structure.doyenne}</p>}
       <p className="font-serif text-base leading-snug text-primary">{structure.label}</p>
       {role && !repeated && <p className="text-sm text-muted-foreground">{role}</p>}
-      {structure.validity_label && <p className="text-xs text-muted-foreground">Période attestée : {structure.validity_label}</p>}
+      {structure.validity_label && <p className="text-xs text-muted-foreground">{(admin || !publicView) && 'Période attestée : '}{structure.validity_label}</p>}
       {admin && (
         <div className="flex flex-wrap items-center gap-2 pt-1">
           <StatusChip structure={structure} />
@@ -54,6 +54,10 @@ export function CouncilAttachments({
   decreeFunction?: string | null;
 }) {
   const attachments = memberStructures(rows, participationId);
+  if (!admin && omitParishLabel) {
+    const priority = (s: CouncilStructure) => s.kind === 'paroisse' && s.pastoral_role === 'Curé doyen' ? 0 : 1;
+    attachments.sort((a, b) => priority(a) - priority(b));
+  }
   if (!attachments.length) return null;
   const [primary, ...rest] = attachments;
   // Le titre du groupe annonce déjà la communauté : la nature n'est pas répétée
@@ -62,16 +66,17 @@ export function CouncilAttachments({
   const hideKind = (s: CouncilStructure) => !admin && (community || (omitParishLabel && s.kind === 'paroisse'));
   return (
     <div className="space-y-3">
-      <AttachmentBlock structure={primary} admin={admin} hideKind={hideKind(primary)} decreeFunction={decreeFunction} />
+      <AttachmentBlock publicView={omitParishLabel} structure={primary} admin={admin} hideKind={hideKind(primary)} decreeFunction={decreeFunction} />
       {rest.length > 0 && (
         <details className="group border-t border-border pt-2">
           <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-xs font-semibold text-gold-dark">
             <ChevronDown className="h-3 w-3 transition-transform group-open:rotate-180" />
-            Voir {rest.length} {rest.length > 1 ? 'autres rattachements' : 'autre rattachement'}
+            {omitParishLabel && !admin ? 'Autres responsabilités et affiliations' :
+              <>Voir {rest.length} {rest.length > 1 ? 'autres rattachements' : 'autre rattachement'}</>}
           </summary>
           <div className="mt-3 space-y-3 border-l border-gold-light pl-3">
             {rest.map(s => (
-              <AttachmentBlock key={s.id} structure={s} admin={admin} hideKind={hideKind(s)} decreeFunction={decreeFunction} />
+              <AttachmentBlock publicView={omitParishLabel} key={s.id} structure={s} admin={admin} hideKind={hideKind(s)} decreeFunction={decreeFunction} />
             ))}
           </div>
         </details>

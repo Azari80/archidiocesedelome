@@ -17,11 +17,11 @@ const ContactPage = () => {
           mainEntity: {
             "@type": "Organization",
             name: "Archidiocèse de Lomé",
-            telephone: "+228 22 21 22 02",
-            email: "contact@archidiocesedelome.tg",
+            telephone: "+228 22 21 22 72",
+            email: "archlom@yahoo.fr",
             address: {
               "@type": "PostalAddress",
-              streetAddress: "Archevêché de Lomé, BP 348",
+              streetAddress: "561 rue Aniko Palako, 1 BP 348",
               addressLocality: "Lomé",
               addressCountry: "TG",
             },
@@ -42,20 +42,23 @@ const ContactPage = () => {
       </section>
 
       <section className="py-16 md:py-24 px-4 bg-ivory">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-6">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
           {[
-            { icon: MapPin, title: "Adresse", value: "Archevêché de Lomé, BP 348, Lomé — Togo" },
-            { icon: Phone, title: "Téléphone", value: "+228 22 21 22 02" },
-            { icon: Mail, title: "Courriel", value: "contact@archidiocesedelome.tg" },
-            { icon: Clock, title: "Horaires", value: "Lundi – Vendredi : 8h00 – 17h00" },
+            { icon: MapPin, title: "Adresse", value: "561 rue Aniko Palako, 1 BP 348, Lomé — Togo" },
+            { icon: Phone, title: "Téléphone", value: "+228 22 21 22 72" },
+            { icon: Mail, title: "Courriel", value: "archlom@yahoo.fr" },
+            { icon: Clock, title: "Horaires", value: "Du lundi au vendredi, de 8 h à 12 h et de 15 h à 17 h" },
           ].map(({ icon: Icon, title, value }) => (
-            <div key={title} className="p-6 md:p-7 rounded-2xl bg-card border border-border card-hover flex gap-4">
+            <div key={title} className="p-4 sm:p-6 md:p-7 rounded-2xl bg-card border border-border card-hover flex gap-4">
               <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center">
                 <Icon className="w-5 h-5 text-gold-dark" />
               </div>
-              <div>
-                <h3 className="font-serif font-semibold text-foreground mb-1">{title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{value}</p>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
+                <h2 className="font-serif font-semibold text-foreground mb-1">{title}</h2>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  {title === "Téléphone" ? <a className="underline" href={`tel:${value.split(" ").join("")}`}>{value}</a> :
+                    title === "Courriel" ? <a className="underline" href={`mailto:${value}`}>{value}</a> : value}
+                </p>
               </div>
             </div>
           ))}
@@ -63,7 +66,7 @@ const ContactPage = () => {
 
         <div className="max-w-3xl mx-auto mt-12 text-center">
           <a
-            href="mailto:contact@archidiocesedelome.tg"
+            href="mailto:archlom@yahoo.fr"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-lg gold-gradient text-navy-dark font-semibold text-sm hover:opacity-90 transition-opacity"
           >
             <Mail className="w-4 h-4" />

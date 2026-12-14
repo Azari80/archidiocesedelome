@@ -222,7 +222,7 @@ const ParoissesPage = () => {
                 <h3 className="font-serif text-base font-bold text-foreground mb-3">Équipe pastorale</h3>
                 <div className="space-y-2">
                   {loadingTeam ? "Chargement…" : clergy.length === 0 ? (
-                    <p className="text-sm text-muted-foreground italic">Équipe à confirmer</p>
+                    <p className="text-sm text-muted-foreground italic">Les noms des membres de l’équipe pastorale ne sont pas encore publiés.</p>
                   ) : (
                     clergy.map((c) => (
                       <div key={c.id} className="flex items-center gap-3 p-3 rounded-lg bg-card border border-border">
@@ -265,10 +265,18 @@ const ParoissesPage = () => {
               )}
 
               {/* Horaires des messes */}
-              {!hasMassSchedule && <p className="text-sm">Horaires des messes à confirmer auprès de la communauté.</p>}
+              {!hasMassSchedule && <section className="rounded-xl border border-gold-light bg-ivory p-4 text-sm">
+                <h3 className="font-serif font-bold text-base mb-1">Horaires des messes</h3>
+                <p>Les horaires ne sont pas encore publiés. Avant de vous déplacer, renseignez-vous auprès de la communauté.</p>
+                <div className="mt-2 font-semibold text-primary underline underline-offset-4">
+                  {selected.phone ? <a href={`tel:${selected.phone}`}>Appeler la communauté</a> :
+                   selected.email ? <a href={`mailto:${selected.email}`}>Écrire à la communauté</a> :
+                   <Link to="/contact">Contacter l’archevêché</Link>}
+                </div>
+              </section>}
               {(hasMassSchedule || selected.langues_messes) && (
                 <section>
-                  <h3 className="font-serif text-base font-bold text-foreground mb-3">Horaires des messes</h3>
+                  {hasMassSchedule && <h3 className="font-serif text-base font-bold text-foreground mb-3">Horaires des messes</h3>}
                   <div className="rounded-lg border border-border overflow-hidden">
                     {selected.messes_semaine && (
                       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4 px-4 py-3 odd:bg-card even:bg-ivory border-b last:border-b-0 border-border">
