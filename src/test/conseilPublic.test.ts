@@ -3,6 +3,7 @@ import { matchesCouncil, publicRoles } from '@/lib/conseilPublic';
 import type { CouncilMember, CouncilStructure } from '@/lib/conseil';
 
 it('retrouve les variantes du mandat en cours sans renommer le membre', () => {
+  expect(matchesCouncil('RP Denis Alain AHIANDZIPE', 'RP Denis Alain AHIANDZIPE', 'Denis-Alain AHIADZIPE', true)).toBe(true);
   const name = 'RP Pierre AZIADOME';
   expect(matchesCouncil(name, name, 'aziadomey', true)).toBe(true);
   expect(matchesCouncil(name, name, 'aziadomey', false)).toBe(false);

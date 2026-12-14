@@ -3,6 +3,7 @@ import { normalizeCouncil, type CouncilMember, type CouncilStructure } from './c
 // Correspondances de l’annuaire 2026–2027, limitées au décret 341.
 // Conserver les graphies du décret dans les titres et dans l’administration.
 const variants: Record<string, string> = {
+  'RP Denis Alain AHIANDZIPE': 'Denis-Alain AHIADZIPE',
   'RP Pierre AZIADOME': 'Pierre AZIADOMEY',
   'RP Désiré KPODAR': 'Désiré Arsène KPODAR Arsène Désiré KPODAR',
   'RP Sylvestre Eloge AGBELEKPO': 'Sylvestre Éloge AGBELEKPO-FIADZE',

@@ -1,3 +1,4 @@
+import SocialLinks from "@/components/SocialLinks";
 import { Link } from "react-router-dom";
 import { MapPin, Phone, Mail, Globe, Clock, ArrowRight } from "lucide-react";
 
@@ -86,6 +87,7 @@ const Footer = () => {
             </div>
           </div>
 
+          <SocialLinks />
           <div className="rounded-xl overflow-hidden border border-primary-foreground/10 shadow-lg">
             <iframe
               title="Localisation Archevêché de Lomé"

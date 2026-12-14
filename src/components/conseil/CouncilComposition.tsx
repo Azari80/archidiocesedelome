@@ -42,6 +42,8 @@ const ministries = [
   [37,"RP Jean Prosper AGBAGNON, SVD","Recteur","IPR Saint Paul",3],
   [39,"RP Thomas HENYO","Secrétaire du Conseil diocésain du développement humain intégral","OCDI-Caritas",3],
   [40,"RP Martin APETOH","Directeur diocésain","Enseignement religieux",3],
+  [41,"RP Denis Alain AHIANDZIPE","Directeur","Centre catéchétique « Parole et Vie »",3],
+  [41,"RP Denis Alain AHIANDZIPE","Secrétaire","Conseil diocésain pour la promotion de la nouvelle évangélisation et la catéchèse",4],
   [42,"RP Magloire SOWAH","Aumônier","Forces armées togolaises",4],
   [45,"RP René TETEGAN-BENISSAN","Formateur","Grand Séminaire interdiocésain Saint Jean-Paul II · Lomé",16],
   [48,"RP David GBLAGODO","Aumônier diocésain","Renouveau charismatique",4],

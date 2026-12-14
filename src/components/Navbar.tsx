@@ -1,3 +1,4 @@
+import SocialLinks from "@/components/SocialLinks";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ChevronDown, ChevronRight, Search, Mail, Phone, Heart } from "lucide-react";
@@ -119,7 +120,7 @@ const Navbar = () => {
 
   const utilityBar = (
     <div className="bg-navy-dark text-primary-foreground/90 text-xs">
-          <div className="max-w-7xl mx-auto px-4 h-9 flex items-center justify-between gap-4">
+          <div className="max-w-7xl mx-auto px-4 h-11 lg:h-9 flex items-center justify-between gap-2">
             <div className="flex items-center gap-3 md:gap-5">
               <Link to="/contact" aria-label="Nous joindre" className="inline-flex items-center gap-1.5 hover:text-gold-light transition-colors">
                 <Mail className="w-3.5 h-3.5" /> <span className="hidden sm:inline">Nous joindre</span>
@@ -131,6 +132,7 @@ const Navbar = () => {
                 Médias
               </Link>
             </div>
+            <SocialLinks compact />
           </div>
         </div>
   );
