@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Seo from "@/components/Seo";
 import armoiries from "@/assets/armoiries-mgr-gaglo.webp";
+import portrait from "@/assets/mgr-gaglo-officiel.webp";
 import galleryCathedral from "@/assets/gallery-cathedral.webp";
 import galleryInterior from "@/assets/gallery-interior.webp";
 import galleryCathedralPalm from "@/assets/gallery-cathedral-palm.webp";
@@ -50,11 +51,11 @@ const ArchbishopPage = () => {
           <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16">
             <div className="relative w-64 md:w-80 flex-shrink-0">
               <div className="absolute -inset-3 rounded-2xl gold-gradient opacity-20 blur-sm" />
-              <div className="relative w-full rounded-2xl shadow-xl bg-ivory border border-gold-light/30 aspect-[3/4] flex items-center justify-center p-5">
+              <div className="relative w-full rounded-2xl shadow-xl bg-ivory border border-gold-light/30 flex items-center justify-center p-2">
                   <img
-                    src={armoiries}
-                    alt="Armoiries épiscopales de Mgr Isaac Jogues Kodjo Agbéménya Gaglo — In finem dilexit eos"
-                    className="w-full h-full object-contain"
+                    src={portrait}
+                    alt="Portrait officiel de Mgr Isaac Jogues Kodjo Agbéménya Gaglo"
+                    className="w-full h-auto object-contain rounded-xl"
                     loading="eager"
                     decoding="async"
                   />
