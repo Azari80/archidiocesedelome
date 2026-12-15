@@ -1,3 +1,4 @@
+import { publicSearch } from "@/lib/publicSearch";
 import { matchesCouncil } from '@/lib/conseilPublic';
 import { useDialogFocus } from "@/hooks/useDialogFocus";
 import records from "@/data/decret249a.json";
@@ -18,9 +19,17 @@ import { useConseilPresbyteral } from '@/hooks/useConseilPresbyteral';
 
 type StaticEntry = { label: string; href: string; section: string };
 type PersonEntry = { name: string; role: string; href: string; section: string };
-type ParoisseEntry = { nom: string; team: string; doyenne: string; href: string };
+type ParoisseEntry = { nom: string; team: string[]; doyenne: string; href: string };
 
 const STATIC_PAGES: StaticEntry[] = [
+  { label: "Actualités", href: "/actualites", section: "Centre média" },
+  { label: "Agenda", href: "/#agenda", section: "Site" },
+  { label: "Médiathèque", href: "/mediatheque", section: "Centre média" },
+  { label: "Galerie photos", href: "/galerie", section: "Centre média" },
+  { label: "Vidéos", href: "/videos", section: "Centre média" },
+  { label: "Ressources", href: "/ressources", section: "Site" },
+  { label: "Secrétariats généraux et institutions", href: "/services/secretariats", section: "Services" },
+  { label: "Contribuer à la mission", href: "/contribuer", section: "Site" },
   { label: "Accueil", href: "/", section: "Site" },
   { label: "Archevêque de Lomé", href: "/archeveque-de-lome", section: "Archidiocèse" },
   { label: "Coin de l'Archevêque", href: "/archeveque/coin", section: "Archidiocèse" },
@@ -122,7 +131,7 @@ const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
       .then(({ data }) => {
         if (!cancelled) setParishes((data ?? []).map(p => ({
           nom: p.name, doyenne: p.doyennes?.name ?? "",
-          team: publishedTeam(p.paroisse_clergy).map(c => c.full_name).join(" · "),
+          team: publishedTeam(p.paroisse_clergy).map(c => c.full_name),
           href: "/paroisses/" + encodeURIComponent(p.slug),
         })));
       });
@@ -137,13 +146,12 @@ const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
       .from("articles")
       .select("title,slug,excerpt")
       .eq("status", "published")
+      .lte("published_at", new Date().toISOString())
       .order("published_at", { ascending: false })
       .limit(100)
       .then(({ data }) => setArticles(data ?? []));
   }, [open]);
 
-  const norm = (s: string) =>
-    s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
   const results = useMemo(() => {
     if (!q.trim())
@@ -154,7 +162,7 @@ const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
         oeuvres: [] as StaticEntry[],
         arts: articles.slice(0, 4),
       };
-    const nq = norm(q);
+    const matches = publicSearch(q);
     const council = publishedCouncil.data;
     const destination = { href: "/organisation/conseil-presbyteral", section: "Conseil presbytéral" };
     const representatives: PersonEntry[] = council ? [
@@ -166,17 +174,17 @@ const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
     ] : [];
     const current = council?.term.decree === "341/2026/IJKAG" && !council.term.historical;
     return {
-      pages: STATIC_PAGES.filter((p) => norm(p.label).includes(nq) || norm(p.section).includes(nq)).slice(0, 8),
+      pages: STATIC_PAGES.filter((p) => matches(p.label, p.section)).slice(0, 8),
       people: [
         ...representatives.filter(p => matchesCouncil(p.name + " " + p.role, p.name, q, current)),
-        ...PEOPLE.filter(p => norm(p.name).includes(nq) || norm(p.role).includes(nq)),
+        ...PEOPLE.filter(p => matches(p.name, p.role)),
       ].slice(0, 10),
       paroisses: parishes.filter(
-        (p) => norm(p.nom).includes(nq) || norm(p.team).includes(nq) || norm(p.doyenne).includes(nq),
+        (p) => matches(p.nom, p.doyenne) || p.team.some(name => matches(name, p.nom, p.doyenne)),
       ).slice(0, 10),
-      oeuvres: OEUVRES_ITEMS.filter((o) => norm(o.label).includes(nq)).slice(0, 8),
+      oeuvres: OEUVRES_ITEMS.filter((o) => matches(o.label, o.section)).slice(0, 8),
       arts: articles
-        .filter((a) => norm(a.title).includes(nq) || norm(a.excerpt ?? "").includes(nq))
+        .filter((a) => matches(a.title, a.excerpt))
         .slice(0, 6),
     };
   }, [q, parishes, articles,publishedCouncil.data]);
@@ -208,6 +216,7 @@ const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
           </button>
         </div>
 
+        <p role="status" className="sr-only">{totalCount} résultat(s) affiché(s)</p>
         <div className="max-h-[60vh] overflow-y-auto p-2">
           {results.pages.length > 0 && (
             <div className="px-3 py-2">
@@ -272,7 +281,7 @@ const SearchDialog = ({ open, onOpenChange }: { open: boolean; onOpenChange: (v:
                       <Church className="w-4 h-4 text-gold-dark shrink-0 mt-0.5" />
                       <span className="min-w-0 flex-1">
                         <span className="block text-sm text-foreground font-medium truncate">{p.nom}</span>
-                        <span className="block text-xs text-muted-foreground truncate">{p.team}</span>
+                        <span className="block text-xs text-muted-foreground truncate">{p.team.join(" · ")}</span>
                       </span>
                       <span className="text-[10px] text-muted-foreground uppercase tracking-wider hidden sm:inline whitespace-nowrap">{p.doyenne.replace(/^[IVX]+\.\s*/, "")}</span>
                     </Link>
