@@ -1,3 +1,4 @@
+import { publicSearch } from "@/lib/publicSearch";
 import { useDialogFocus } from "@/hooks/useDialogFocus";
 import { aliases, publishedTeam } from "@/data/annuaire2026";
 import { useEffect, useMemo, useState } from "react";
@@ -9,8 +10,6 @@ import { useParoissesData, useParoisseDetail } from "@/hooks/useParoisses";
 
 import { Link, useNavigate, useParams } from "react-router-dom";
 
-const normalize = (value: string) => value.toLowerCase().normalize("NFD")
-  .replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/[^a-z0-9]+/g, " ").trim();
 const types: Record<string,string> = {
   paroisse: "Paroisse", "quasi-paroisse": "Quasi-paroisse", communaute: "Communauté",
 };
@@ -57,8 +56,8 @@ const ParoissesPage = () => {
     if (activeDoyenne) list = list.filter((p) => p.doyenne_name === activeDoyenne);
     if (kind) list = list.filter(p => p.type === kind);
     if (search.trim()) {
-      const q = normalize(search);
-      list = list.filter((p) => normalize([p.name,p.doyenne_name,p.city,p.address,p.patron,p.slug].join(" ")).includes(q));
+      const matches = publicSearch(search);
+      list = list.filter((p) => matches(p.name, p.doyenne_name, p.city, p.address, p.patron, p.slug));
     }
     return list;
   }, [search, kind, activeDoyenne, paroisses]);
