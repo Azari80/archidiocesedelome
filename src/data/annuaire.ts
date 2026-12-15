@@ -1,3 +1,4 @@
+import { publicSearch } from "@/lib/publicSearch";
 import records from "./decret249a.json";
 import { curieDiocesaine, officeLiturgie } from "./diocese";
 
@@ -28,14 +29,11 @@ export function localEntries(rows: Parish[]): Entry[] {
   })));
 }
 
-const normalize = (value:string) => value.normalize("NFD").replace(/\p{M}/gu,"")
-  .toLowerCase().replace(/œ/g,"oe").replace(/[^a-z0-9]+/g," ").trim();
 export function searchEntries(entries:Entry[], query:string, category:string) {
-  const words = normalize(query).split(" ");
+  const matches = publicSearch(query);
   return entries.filter(e => {
     if (category && e.category !== category) return false;
-    const text = normalize([e.name,e.role,e.place,e.category].join(" "));
-    return words.every(word => text.includes(word));
+    return matches(e.name, e.role, e.place, e.category);
   }).sort((a,b) => a.name.replace(/^(T\.R\.P\.|R\.P\.|Abbé|Mgr) /,"")
     .localeCompare(b.name.replace(/^(T\.R\.P\.|R\.P\.|Abbé|Mgr) /,""),"fr"));
 }
