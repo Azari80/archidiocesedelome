@@ -77,7 +77,7 @@ const sectionTitles: Record<SectionKey, string> = {
 };
 
 const AdminPage = () => {
-  const { user, isEditor, isAdmin, loading, signOut } = useAuth();
+  const { user, isEditor, isAdmin, loading, signOut, rolesError, retryRoles } = useAuth();
   const [active, setActive] = useState<SectionKey>("dashboard");
 
   if (loading) {
@@ -89,6 +89,7 @@ const AdminPage = () => {
   }
   if (!user) return <Navigate to="/auth" replace />;
 
+  if (rolesError) return <div className="min-h-screen flex items-center justify-center p-6"><section role="alert" className="max-w-md rounded-lg border p-6 space-y-4"><h1 className="font-serif text-xl font-bold">Vérification des accès indisponible</h1><p>Impossible de vérifier vos permissions. Votre compte n’a pas été modifié.</p><Button onClick={retryRoles}>Réessayer</Button><Button variant="outline" onClick={signOut}>Se déconnecter</Button></section></div>;
   if (!isEditor) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center px-4">
