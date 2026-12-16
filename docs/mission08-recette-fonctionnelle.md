@@ -64,3 +64,12 @@ L'accès interactif au preview est passé par la protection Vercel et le navigat
 - Avant toute mise en production : présenter et faire approuver le correctif de RLS, établir la recette d'intégration, et réserver une validation du déploiement séparée.
 
 **Conclusion :** GO technique (98 tests locaux, compilation Vercel READY de la version contrôlée) ; recette fonctionnelle réelle et garantie de confidentialité des publications programmées encore non validées. Aucun SQL de mutation ou DDL exécuté, aucune donnée modifiée, aucune fusion de main, aucune publication Lovable.
+
+
+## Incident Google Vercel — 16 décembre 2026
+
+Le titulaire du compte diocésain utilise exclusivement Google. Ses captures montrent la page /auth sur le déploiement Vercel protégé puis une page introuvable sur /~oauth/initiate. Le SDK Lovable 1.1.2 utilise ce chemin relatif, sans équivalent dans le routage Vercel. Le parcours de production Lovable reste inchangé.
+
+Le correctif sélectionne Supabase Auth natif uniquement sur l'alias vérifié de la branche Mission 08, ou son URL de déploiement immuable si les métadonnées Vercel confirment la branche et le target preview. L'appel utilise le même client Supabase et la destination /admin de l'origine courante; aucune intervention sur OAuth côté serveur, aucun changement de compte, de mot de passe, de privilège, de variable d'environnement ni de production. Les erreurs sont affichées sans accorder d'accès.
+
+Résultats locaux : 112/112 tests, TypeScript et build Vite réussis, ESLint ciblé sans erreur ni avertissement. Les services d'authentification sont simulés dans ces tests. La disponibilité du fournisseur Google natif sur Lovable Cloud et l'autorisation du callback de préproduction restent à confirmer par la connexion réelle du titulaire. Un éventuel refus du fournisseur ou de l'URL de retour nécessitera une décision distincte; ne pas modifier la configuration partagée de production sans accord.

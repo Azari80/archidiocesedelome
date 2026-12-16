@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
+import { isMission08GooglePreview } from "@/lib/mission08GooglePreview";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -62,13 +63,27 @@ const AuthPage = () => {
 
   const onGoogle = async () => {
     setBusy(true);
-    const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: `${window.location.origin}/admin` });
-    if (result.error) {
+    try {
+      const redirectTo = `${window.location.origin}/admin`;
+      if (isMission08GooglePreview()) {
+        // Standard OAuth through the existing backend; never use the missing
+        // /~oauth/initiate route on this Vercel preview. Do not change accounts.
+        const { data, error } = await supabase.auth.signInWithOAuth({
+          provider: "google",
+          options: { redirectTo },
+        });
+        if (error) throw error;
+        if (!data.url) throw new Error("Aucune redirection Google reçue.");
+        return; // Supabase initiates the external redirect; never assume a session.
+      }
+      const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: redirectTo });
+      if (result.error) throw result.error;
+      if (result.redirected) return;
+      navigate("/admin");
+    } catch (error) {
       setBusy(false);
-      return toast({ title: "Google indisponible", description: result.error.message ?? "Réessayez.", variant: "destructive" });
+      toast({ title: "Google indisponible", description: error instanceof Error ? error.message : "Réessayez.", variant: "destructive" });
     }
-    if (result.redirected) return;
-    navigate("/admin");
   };
 
   return (

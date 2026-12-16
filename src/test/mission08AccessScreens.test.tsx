@@ -4,11 +4,12 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import AuthPage from "@/pages/AuthPage";
 import AdminPage from "@/pages/AdminPage";
 
-const { password, google, reset, getSession, localSignOut, toast, retryRoles, auth } = vi.hoisted(() => ({
-  password: vi.fn(), google: vi.fn(), reset: vi.fn(), getSession: vi.fn(), localSignOut: vi.fn(), toast: vi.fn(), retryRoles: vi.fn(),
+const { password, google, nativeGoogle, isPreview, reset, getSession, localSignOut, toast, retryRoles, auth } = vi.hoisted(() => ({
+  password: vi.fn(), google: vi.fn(), nativeGoogle: vi.fn(), isPreview: vi.fn(), reset: vi.fn(), getSession: vi.fn(), localSignOut: vi.fn(), toast: vi.fn(), retryRoles: vi.fn(),
   auth: { user: { id: "local", email: "local@example.invalid" } as { id: string; email: string } | null, isAdmin: false, isEditor: false, loading: false, rolesError: false },
 }));
-vi.mock("@/integrations/supabase/client", () => ({ supabase: { auth: { getSession, signInWithPassword: password, resetPasswordForEmail: reset, signOut: localSignOut }, from: () => { throw new Error("Aucun appel base autorisé dans ces tests"); } } }));
+vi.mock("@/integrations/supabase/client", () => ({ supabase: { auth: { getSession, signInWithPassword: password, signInWithOAuth: nativeGoogle, resetPasswordForEmail: reset, signOut: localSignOut }, from: () => { throw new Error("Aucun appel base autorisé dans ces tests"); } } }));
+vi.mock("@/lib/mission08GooglePreview", () => ({ isMission08GooglePreview: isPreview }));
 vi.mock("@/integrations/lovable/index", () => ({ lovable: { auth: { signInWithOAuth: google } } }));
 vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ ...auth, retryRoles, signOut: localSignOut }) }));
 vi.mock("@/hooks/use-toast", () => ({ toast, useToast: () => ({ toast }) }));
@@ -20,6 +21,8 @@ beforeEach(() => {
   getSession.mockResolvedValue({ data: { session: null } });
   password.mockResolvedValue({ error: null });
   google.mockResolvedValue({ error: null, redirected: false });
+  nativeGoogle.mockResolvedValue({ data: { url: "https://accounts.google.com/fake-test" }, error: null });
+  isPreview.mockReturnValue(false);
   reset.mockResolvedValue({ error: null });
   localSignOut.mockResolvedValue({ error: null });
 });
@@ -73,6 +76,32 @@ describe("Mission 08 — écrans et continuité des parcours, services simulés"
     fireEvent.click(screen.getByRole("button", { name: "Continuer avec Google" }));
     await waitFor(() => expect(google).toHaveBeenCalledWith("google", { redirect_uri: window.location.origin + "/admin" }));
     expect(await screen.findByText("Destination admin simulée")).toBeInTheDocument();
+  });
+  it("utilise Supabase natif sur la préproduction sans appeler le courtier Lovable", async () => {
+    isPreview.mockReturnValue(true);
+    authScreen();
+    fireEvent.click(screen.getByRole("button", { name: "Continuer avec Google" }));
+    await waitFor(() => expect(nativeGoogle).toHaveBeenCalledWith({ provider: "google", options: { redirectTo: window.location.origin + "/admin" } }));
+    expect(google).not.toHaveBeenCalled();
+    expect(screen.queryByText("Destination admin simulée")).not.toBeInTheDocument();
+  });
+  it("ne donne pas accès à l'administration si le fournisseur natif échoue", async () => {
+    isPreview.mockReturnValue(true);
+    nativeGoogle.mockResolvedValue({ data: { url: null }, error: new Error("Provider not enabled") });
+    authScreen();
+    fireEvent.click(screen.getByRole("button", { name: "Continuer avec Google" }));
+    await waitFor(() => expect(toast).toHaveBeenCalledWith(expect.objectContaining({ title: "Google indisponible" })));
+    expect(screen.getByRole("button", { name: "Continuer avec Google" })).toBeEnabled();
+    expect(google).not.toHaveBeenCalled();
+    expect(screen.queryByText("Destination admin simulée")).not.toBeInTheDocument();
+  });
+  it("réactive le parcours Google en cas d'erreur réseau", async () => {
+    isPreview.mockReturnValue(true);
+    nativeGoogle.mockRejectedValue(new Error("Réseau indisponible"));
+    authScreen();
+    fireEvent.click(screen.getByRole("button", { name: "Continuer avec Google" }));
+    await waitFor(() => expect(toast).toHaveBeenCalled());
+    expect(screen.getByRole("button", { name: "Continuer avec Google" })).toBeEnabled();
   });
   it("conserve le lien officiel de récupération sans envoyer de vrai email", async () => {
     authScreen();
