@@ -1,3 +1,5 @@
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "@/hooks/use-toast";
 import { useState } from "react";
 import { Navigate, Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
@@ -35,7 +37,7 @@ import { FeaturedAdmin } from "@/components/admin/FeaturedAdmin";
 import { CategoriesAdmin } from "@/components/admin/CategoriesAdmin";
 import { ConseilPresbyteralAdmin } from "@/components/admin/ConseilPresbyteralAdmin";
 
-type SectionKey = "conseil" | "articles" | "featured" | "categories" | "events" | "archbishop" | "nominations" | "gallery" | "tempsforts" | "media" | "live" | "paroisses" | "resources" | "photos" | "users";
+type SectionKey = "dashboard" | "conseil" | "articles" | "featured" | "categories" | "events" | "archbishop" | "nominations" | "gallery" | "tempsforts" | "media" | "live" | "paroisses" | "resources" | "photos" | "users";
 
 const sections: { key: SectionKey; label: string; icon: typeof Newspaper; adminOnly?: boolean }[] = [
   { key: "conseil", label: "Conseil presbytéral", icon: Users },
@@ -56,6 +58,7 @@ const sections: { key: SectionKey; label: string; icon: typeof Newspaper; adminO
 ];
 
 const sectionTitles: Record<SectionKey, string> = {
+  dashboard: "Tableau de bord",
   conseil: "Conseil presbytéral",
   articles: "Actualités",
   featured: "À la Une de l'accueil",
@@ -75,7 +78,7 @@ const sectionTitles: Record<SectionKey, string> = {
 
 const AdminPage = () => {
   const { user, isEditor, isAdmin, loading, signOut } = useAuth();
-  const [active, setActive] = useState<SectionKey>("articles");
+  const [active, setActive] = useState<SectionKey>("dashboard");
 
   if (loading) {
     return (
@@ -95,6 +98,7 @@ const AdminPage = () => {
             Votre compte ({user.email}) ne dispose pas encore des permissions d'édition.
             Veuillez contacter un administrateur de l'Archidiocèse.
           </p>
+          <Button className="mt-6 mr-2" onClick={async () => { const { error } = await supabase.auth.signOut({ scope: "local" }); if (error) toast({ title: "Déconnexion impossible", variant: "destructive" }); }}>Changer de compte</Button>
           <Button asChild variant="outline" className="mt-6">
             <Link to="/"><Home className="w-4 h-4 mr-2" /> Retour au site</Link>
           </Button>
@@ -105,6 +109,7 @@ const AdminPage = () => {
 
   const renderSection = () => {
     switch (active) {
+      case "dashboard": return <div className="space-y-6"><section className="rounded-xl bg-navy-dark text-white p-6"><p className="text-sm opacity-80">Administration diocésaine</p><h2 className="font-serif text-2xl font-bold mt-2">Bienvenue dans votre espace</h2><p className="mt-2 text-sm break-all">{user.email}</p></section><h2 className="font-serif text-xl font-semibold">Accès rapides</h2><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{sections.filter(s => !s.adminOnly || isAdmin).map(({key,label,icon:Icon}) => <Button key={key} variant="outline" className="h-auto min-h-16 justify-start whitespace-normal text-left gap-3" onClick={() => setActive(key)}><Icon className="w-5 h-5 shrink-0"/>{label}</Button>)}</div></div>;
       case "conseil": return <ConseilPresbyteralAdmin />;
       case "articles": return <ArticlesAdmin />;
       case "featured": return <FeaturedAdmin />;
@@ -124,6 +129,7 @@ const AdminPage = () => {
   };
 
   const visible = sections.filter((s) => !s.adminOnly || isAdmin);
+  const groups = [{ label: "Accueil", keys: ["dashboard"] }, { label: "Communication", keys: ["articles","featured","categories","events","archbishop"] }, { label: "Organisation diocésaine", keys: ["conseil","nominations","paroisses"] }, { label: "Médiathèque", keys: ["gallery","tempsforts","media","live","resources","photos"] }, { label: "Administration", keys: ["users"] }];
 
   return (
     <SidebarProvider>
@@ -140,13 +146,13 @@ const AdminPage = () => {
           </SidebarHeader>
 
           <SidebarContent className="bg-ivory">
-            <SidebarGroup>
+            {groups.map(group => { const items = group.keys.flatMap(key => key === "dashboard" ? [{key: "dashboard" as SectionKey,label:"Tableau de bord",icon:Home}] : visible.filter(s => s.key === key)); return items.length ? <SidebarGroup key={group.label}>
               <SidebarGroupLabel className="text-navy-dark/60 uppercase tracking-wider text-[0.65rem] font-semibold">
-                Contenu
+                {group.label}
               </SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
-                  {visible.map(({ key, label, icon: Icon }) => (
+                  {items.map(({ key, label, icon: Icon }) => (
                     <SidebarMenuItem key={key}>
                       <SidebarMenuButton
                         isActive={active === key}
@@ -165,7 +171,7 @@ const AdminPage = () => {
                   ))}
                 </SidebarMenu>
               </SidebarGroupContent>
-            </SidebarGroup>
+            </SidebarGroup> : null; })}
           </SidebarContent>
 
           <SidebarFooter className="border-t border-gold-light/20 bg-ivory">
@@ -188,13 +194,13 @@ const AdminPage = () => {
           </SidebarFooter>
         </Sidebar>
 
-        <SidebarInset>
+        <SidebarInset className="min-w-0">
           <header className="h-14 border-b border-border bg-card sticky top-0 z-40 flex items-center gap-3 px-4">
             <SidebarTrigger />
             <div className="h-6 w-px bg-border" />
-            <h1 className="font-serif text-lg font-bold text-navy-dark">{sectionTitles[active]}</h1>
+            <h1 className="font-serif text-lg font-bold text-navy-dark">{sectionTitles[active]}</h1><span className="ml-auto text-xs font-medium rounded-full bg-navy-dark text-white px-3 py-1">{isAdmin ? "Administrateur" : "Éditeur"}</span>
           </header>
-          <main className="p-4 md:p-6 max-w-6xl mx-auto w-full">
+          <main key={user.id} className="p-4 md:p-6 max-w-6xl mx-auto w-full">
             {renderSection()}
           </main>
         </SidebarInset>
