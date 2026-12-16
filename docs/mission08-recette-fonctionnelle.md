@@ -44,7 +44,13 @@ Une publication ancienne sans date reste visible par compatibilité avec la règ
 
 ### Vérification du prédicat SQL (SELECT sur valeurs fictives)
 
-8/8 cas réussis dans PostgreSQL : visiteur/brouillon refusé; publication passée, immédiate et historique sans date autorisées; publication future refusée; éditeur/brouillon et éditeur/publication future autorisés; autre statut refusé. Cela confirme le prédicat logique, pas le déploiement effectif des politiques ni un test d'intégration end-to-end par API. D'après les décomptes de l'instant, aucune ligne publiée ne serait masquée.
+Première vérification : 8/8 cas réussis dans PostgreSQL : visiteur/brouillon refusé; publication passée, immédiate et historique sans date autorisées; publication future refusée; éditeur/brouillon et éditeur/publication future autorisés; autre statut refusé. Cela confirme le prédicat logique, pas le déploiement effectif des politiques ni un test d'intégration end-to-end par API. D'après les décomptes de l'instant, aucune ligne publiée ne serait masquée.
+
+Seconde vérification en lecture seule, le 16 décembre 2026 : 32/32 cas réussis (8 scénarios pour chacun des profils visiteur, lecteur authentifié sans droit d'édition, éditeur et administrateur). Les identités des scénarios sont fictives, le droit d'édition est simulé par un booléen ; ce n'est pas un test de session réelle. La comparaison des décomptes en base confirme que les 59 contenus publiés (54 articles, 3 contenus de l'archevêque, 2 nominations) restent visibles selon le prédicat proposé. Aucun contenu daté du 19 décembre UTC dans ces trois tables lors du contrôle.
+
+Le script `security/mission08-embargo-recette.sql` fournit une recette PostgreSQL RLS synthétique : base vide dédiée obligatoirement nommée mission08_embargo_test, rôles et identités fictifs, reproduction de la fuite initiale, application des deux politiques candidates, vérifications des quatre profils sur trois tables, ROLLBACK. Il est hors migrations automatiques. Le script n'a pas été exécuté : aucun serveur PostgreSQL local isolé disponible. Il devra être exécuté sur une base jetable (puis une recette sur clone Supabase avec fonctions et sessions réelles), jamais sur la production. 
+
+Les 98 tests front-end (16 fichiers) ont été relancés avec succès. Avertissements non bloquants : descriptions de dialogues (accessibilité), Fast Refresh ciblé et chunk Vite supérieur à 500 kB. Aucun changement fonctionnel du code depuis la version contrôlée.
 
 Référence : [RLS Supabase](https://supabase.com/docs/guides/database/postgres/row-level-security).
 
@@ -52,7 +58,7 @@ Référence : [RLS Supabase](https://supabase.com/docs/guides/database/postgres/
 
 L'accès interactif au preview est passé par la protection Vercel et le navigateur n'a pas autorisé l'écran d'authentification Vercel. Aucun contournement de protection, changement de compte, ni nouvelle autorisation de partage n'a été réalisé. L'administrateur doit ouvrir le preview avec son accès Vercel existant, puis vérifier la connexion diocésaine. L'isolation de la base de preview n'étant pas certifiée, s'en tenir à la consultation sans sauvegarde ni suppression de données.
 
-- Vérifier une session autorisée réélle (Google ou identifiant/mot de passe existants), chargement du tableau de bord, module utilisateurs, navigation et déconnexion locale.
+- Vérifier une session autorisée réelle (Google ou identifiant/mot de passe existants), chargement du tableau de bord, module utilisateurs, navigation et déconnexion locale.
 - Vérifier un compte éditeur existant si disponible et l'absence du module réservé aux admins, uniquement en lecture.
 - Vérifier la recette des écritures, les droits anonymes/éditoriaux et les médias sur une base de test isolée.
 - Avant toute mise en production : présenter et faire approuver le correctif de RLS, établir la recette d'intégration, et réserver une validation du déploiement séparée.
