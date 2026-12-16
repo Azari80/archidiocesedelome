@@ -11,6 +11,8 @@ type AuthCtx = {
   isAdmin: boolean;
   isEditor: boolean;
   loading: boolean;
+  rolesError: boolean;
+  retryRoles: () => void;
   signOut: () => Promise<void>;
 };
 
@@ -22,6 +24,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [roles, setRoles] = useState<AppRole[]>([]);
   const [loading, setLoading] = useState(true);
 
+  const [rolesError, setRolesError] = useState(false);
+  const [retry, setRetry] = useState(0);
+  const retryRoles = () => setRetry(n => n + 1);
   useEffect(() => {
     let version = 0;
     let currentId: string | undefined;
@@ -30,6 +35,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       const request = ++version;
       clearTimeout(timer);
       const id = next?.user?.id;
+      setRolesError(false);
       setSession(next);
       setUser(next?.user ?? null);
       if (!id || currentId !== id) {
@@ -42,9 +48,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       timer = setTimeout(async () => {
         try {
           const { data, error } = await supabase.from("user_roles").select("role").eq("user_id", id);
-          if (request === version) setRoles(error ? [] : (data ?? []).map(row => row.role));
+          if (request === version) { setRoles(error ? [] : (data ?? []).map(row => row.role)); setRolesError(Boolean(error)); }
         } catch {
-          if (request === version) setRoles([]);
+          if (request === version) { setRoles([]); setRolesError(true); }
         } finally {
           if (request === version) setLoading(false);
         }
@@ -55,7 +61,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       clearTimeout(timer);
       sub.subscription.unsubscribe();
     };
-  }, []);
+  }, [retry]);
 
   const signOut = async () => {
     await supabase.auth.signOut();
@@ -70,6 +76,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         isAdmin: roles.includes("admin"),
         isEditor: roles.includes("admin") || roles.includes("editor"),
         loading,
+        rolesError,
+        retryRoles,
         signOut,
       }}
     >
