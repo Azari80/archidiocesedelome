@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { AdminSection } from "./AdminSection";
 import { ImageUploader } from "./ImageUploader";
@@ -11,6 +11,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
+import { resolveArticlePublication } from "@/lib/articlePublication";
+import { useAuth } from "@/hooks/useAuth";
 import { useCategories } from "@/hooks/useCategories";
 import { Plus, Pencil, Trash2, X } from "lucide-react";
 
@@ -63,9 +65,13 @@ const toLocalInput = (iso: string | null) => {
 
 export const ArticlesAdmin = () => {
   const { toast } = useToast();
+  const { isAdmin } = useAuth();
   const { categories } = useCategories();
   const [items, setItems] = useState<Article[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const mutationPending = useRef(false);
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Article | null>(null);
   const [preview, setPreview] = useState(false);
@@ -79,9 +85,17 @@ export const ArticlesAdmin = () => {
 
   const load = async () => {
     setLoading(true);
-    const { data } = await supabase.from("articles").select("*").order("created_at", { ascending: false });
-    setItems((data ?? []) as Article[]);
-    setLoading(false);
+    setLoadError(false);
+    try {
+      const { data, error } = await supabase.from("articles").select("*").order("created_at", { ascending: false });
+      if (error) throw error;
+      setItems((data ?? []) as Article[]);
+    } catch {
+      setItems([]);
+      setLoadError(true);
+    } finally {
+      setLoading(false);
+    }
   };
   useEffect(() => { load(); }, []);
 
@@ -115,27 +129,29 @@ export const ArticlesAdmin = () => {
   };
 
   const save = async () => {
-    let { status, published_at } = form;
-    let publishedIso: string | null = null;
-
-    if (published_at) {
-      const d = new Date(published_at);
-      publishedIso = d.toISOString();
-      // Toujours "published" : la visibilité publique sera contrôlée par la date
-      status = "published";
-    } else if (status === "published") {
-      publishedIso = editing?.published_at ?? new Date().toISOString();
+    if (mutationPending.current || loading || loadError) return;
+    const title = form.title.trim();
+    const slug = form.slug.trim() || slugify(title);
+    if (!title || !slug) {
+      toast({ title: "Titre ou lien manquant", description: "Renseignez le titre et un slug valide.", variant: "destructive" });
+      return;
+    }
+    let publication: ReturnType<typeof resolveArticlePublication>;
+    try {
+      publication = resolveArticlePublication(form.status, form.published_at, editing);
+    } catch (error) {
+      toast({ title: "Publication invalide", description: error instanceof Error ? error.message : undefined, variant: "destructive" });
+      return;
     }
 
     const payload = {
-      title: form.title,
-      slug: form.slug || slugify(form.title),
+      title,
+      slug,
       excerpt: form.excerpt,
       content: form.content,
       category: form.category,
       cover_image_url: form.cover_image_url || null,
-      status,
-      published_at: publishedIso,
+      ...publication,
       show_in_slider: form.show_in_slider,
       slider_order: Number(form.slider_order) || 0,
       article_type: form.article_type || null,
@@ -148,20 +164,40 @@ export const ArticlesAdmin = () => {
         ? form.slider_position_custom.trim() || null
         : form.slider_position) || null,
     };
-    const { error } = editing
-      ? await supabase.from("articles").update(payload).eq("id", editing.id)
-      : await supabase.from("articles").insert(payload);
-    if (error) return toast({ title: "Erreur", description: error.message, variant: "destructive" });
-    toast({ title: editing ? "Article modifié" : "Article créé" });
-    setOpen(false); reset(); load();
+    mutationPending.current = true;
+    setSaving(true);
+    try {
+      const { error } = editing
+        ? await supabase.from("articles").update(payload).eq("id", editing.id).select("id").single()
+        : await supabase.from("articles").insert(payload).select("id").single();
+      if (error) throw error;
+      toast({ title: editing ? "Article modifié" : "Article créé" });
+      setOpen(false);
+      reset();
+      await load();
+    } catch {
+      toast({ title: "Enregistrement impossible", description: "Vérifiez vos droits et le lien de l’article, puis réessayez. Votre saisie est conservée.", variant: "destructive" });
+    } finally {
+      mutationPending.current = false;
+      setSaving(false);
+    }
   };
 
-
   const remove = async (id: string) => {
-    if (!confirm("Supprimer cet article ?")) return;
-    const { error } = await supabase.from("articles").delete().eq("id", id);
-    if (error) return toast({ title: "Erreur", description: error.message, variant: "destructive" });
-    load();
+    if (!isAdmin || mutationPending.current || loading || loadError || !confirm("Supprimer cet article ?")) return;
+    mutationPending.current = true;
+    setSaving(true);
+    try {
+      const { error } = await supabase.from("articles").delete().eq("id", id).select("id").single();
+      if (error) throw error;
+      toast({ title: "Article supprimé" });
+      await load();
+    } catch {
+      toast({ title: "Suppression impossible", description: "Vérifiez vos droits, puis réessayez.", variant: "destructive" });
+    } finally {
+      mutationPending.current = false;
+      setSaving(false);
+    }
   };
 
   return (
@@ -170,14 +206,14 @@ export const ArticlesAdmin = () => {
       description="Articles publiés sur le site (avec programmation possible)"
       loading={loading}
       action={
-        <Dialog open={open} onOpenChange={(v) => { setOpen(v); if (!v) reset(); }}>
-          <DialogTrigger asChild><Button size="sm"><Plus className="w-4 h-4 mr-1" /> Nouvel article</Button></DialogTrigger>
+        <Dialog open={open} onOpenChange={(v) => { if (mutationPending.current) return; setOpen(v); if (!v) reset(); }}>
+          <DialogTrigger asChild><Button size="sm" disabled={loading || loadError || saving}><Plus className="w-4 h-4 mr-1" /> Nouvel article</Button></DialogTrigger>
           <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
             <DialogHeader><DialogTitle>{editing ? "Modifier" : "Nouvel"} article</DialogTitle></DialogHeader>
-            <div className="space-y-3">
+            <fieldset disabled={saving} className="space-y-3">
               <ImageUploader label="Image de couverture" value={form.cover_image_url} onChange={(u) => setForm({ ...form, cover_image_url: u })} />
               <div><Label>Légende de l'image</Label><Input value={form.caption} onChange={(e) => setForm({ ...form, caption: e.target.value })} placeholder="Crédit ou description courte" /></div>
-              <div><Label>Titre</Label><Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></div>
+              <div><Label htmlFor="publication-title">Titre</Label><Input id="publication-title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></div>
               <div><Label>Slug (auto si vide)</Label><Input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} /></div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
@@ -248,24 +284,29 @@ export const ArticlesAdmin = () => {
               </div>
 
               <div>
-                <Label>Date / heure de publication (optionnel — programmation)</Label>
-                <Input type="datetime-local" value={form.published_at} onChange={(e) => setForm({ ...form, published_at: e.target.value })} />
-                <p className="text-xs text-muted-foreground mt-1">Si dans le futur, l'article sera publié automatiquement à cette date.</p>
+                <Label htmlFor="publication-date">Date / heure de publication (optionnel — programmation)</Label>
+                <Input id="publication-date" type="datetime-local" value={form.published_at} onChange={(e) => setForm({ ...form, published_at: e.target.value })} />
+                <p className="text-xs text-muted-foreground mt-1">Une date future programme la publication uniquement si le statut « Publié » est choisi. En brouillon, la date de publication n’est pas conservée. Heure locale de votre appareil.</p>
               </div>
               <div>
-                <Label>Statut</Label>
-                <select className="w-full h-10 rounded-md border border-input bg-background px-3" value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
+                <Label htmlFor="publication-status">Statut</Label>
+                <select id="publication-status" className="w-full h-10 rounded-md border border-input bg-background px-3" value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
                   <option value="draft">Brouillon</option>
                   <option value="published">Publié</option>
                 </select>
               </div>
-              <Button className="w-full" onClick={save}>Enregistrer</Button>
-            </div>
+              <Button className="w-full" onClick={save} disabled={saving}>{saving ? "Enregistrement…" : "Enregistrer"}</Button>
+            </fieldset>
           </DialogContent>
         </Dialog>
       }
     >
-      {items.length === 0 ? (
+      {loadError ? (
+        <div role="alert" className="space-y-3 py-4">
+          <p>Impossible de charger les actualités. Aucune modification n’est possible pour le moment.</p>
+          <Button onClick={load} variant="outline">Réessayer</Button>
+        </div>
+      ) : items.length === 0 ? (
         <p className="text-sm text-muted-foreground text-center py-6">Aucun article. Créez le premier.</p>
       ) : (
         <div className="divide-y divide-border">
@@ -286,8 +327,8 @@ export const ArticlesAdmin = () => {
                   <Badge variant={scheduled ? "outline" : a.status === "published" ? "default" : "secondary"}>
                     {scheduled ? "Programmé" : a.status}
                   </Badge>
-                  <Button size="icon" variant="ghost" onClick={() => openEdit(a)}><Pencil className="w-4 h-4" /></Button>
-                  <Button size="icon" variant="ghost" onClick={() => remove(a.id)}><Trash2 className="w-4 h-4 text-destructive" /></Button>
+                  <Button size="icon" variant="ghost" disabled={saving} aria-label="Modifier l’article" onClick={() => openEdit(a)}><Pencil className="w-4 h-4" /></Button>
+                  {isAdmin && <Button size="icon" variant="ghost" disabled={saving} aria-label="Supprimer l’article" onClick={() => remove(a.id)}><Trash2 className="w-4 h-4 text-destructive" /></Button>}
                 </div>
               </div>
             );

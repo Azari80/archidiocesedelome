@@ -80,6 +80,15 @@ const AdminPage = () => {
   const { user, isEditor, isAdmin, loading, signOut, rolesError, retryRoles } = useAuth();
   const [active, setActive] = useState<SectionKey>("dashboard");
 
+  const changeAccount = async () => {
+    try {
+      const { error } = await supabase.auth.signOut({ scope: "local" });
+      if (error) throw error;
+    } catch {
+      toast({ title: "Déconnexion impossible", description: "Veuillez réessayer.", variant: "destructive" });
+    }
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -89,7 +98,19 @@ const AdminPage = () => {
   }
   if (!user) return <Navigate to="/auth" replace />;
 
-  if (rolesError) return <div className="min-h-screen flex items-center justify-center p-6"><section role="alert" className="max-w-md rounded-lg border p-6 space-y-4"><h1 className="font-serif text-xl font-bold">Vérification des accès indisponible</h1><p>Impossible de vérifier vos permissions. Votre compte n’a pas été modifié.</p><Button onClick={retryRoles}>Réessayer</Button><Button variant="outline" onClick={signOut}>Se déconnecter</Button></section></div>;
+  if (rolesError) return (
+    <div className="min-h-screen bg-background flex items-center justify-center p-6">
+      <section role="alert" className="bg-card max-w-md rounded-lg border p-6 space-y-4">
+        <h1 className="font-serif text-xl font-bold">Vérification des accès indisponible</h1>
+        <p>Impossible de vérifier vos permissions. Votre compte n’a pas été modifié.</p>
+        <div className="flex flex-wrap gap-2">
+          <Button onClick={retryRoles}>Réessayer</Button>
+          <Button variant="outline" onClick={changeAccount}>Changer de compte</Button>
+          <Button asChild variant="outline"><Link to="/">Retour au site</Link></Button>
+        </div>
+      </section>
+    </div>
+  );
   if (!isEditor) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center px-4">
@@ -99,7 +120,8 @@ const AdminPage = () => {
             Votre compte ({user.email}) ne dispose pas encore des permissions d'édition.
             Veuillez contacter un administrateur de l'Archidiocèse.
           </p>
-          <Button className="mt-6 mr-2" onClick={async () => { const { error } = await supabase.auth.signOut({ scope: "local" }); if (error) toast({ title: "Déconnexion impossible", variant: "destructive" }); }}>Changer de compte</Button>
+          <Button className="mt-6 mr-2" onClick={changeAccount}>Changer de compte</Button>
+          <Button variant="outline" className="mt-6 mr-2" onClick={retryRoles}>Réessayer</Button>
           <Button asChild variant="outline" className="mt-6">
             <Link to="/"><Home className="w-4 h-4 mr-2" /> Retour au site</Link>
           </Button>
@@ -108,8 +130,9 @@ const AdminPage = () => {
     );
   }
 
+  const visibleActive = active === "users" && !isAdmin ? "dashboard" : active;
   const renderSection = () => {
-    switch (active) {
+    switch (visibleActive) {
       case "dashboard": return <div className="space-y-6"><section className="rounded-xl bg-navy-dark text-white p-6"><p className="text-sm opacity-80">Administration diocésaine</p><h2 className="font-serif text-2xl font-bold mt-2">Bienvenue dans votre espace</h2><p className="mt-2 text-sm break-all">{user.email}</p></section><h2 className="font-serif text-xl font-semibold">Accès rapides</h2><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{sections.filter(s => !s.adminOnly || isAdmin).map(({key,label,icon:Icon}) => <Button key={key} variant="outline" className="h-auto min-h-16 justify-start whitespace-normal text-left gap-3" onClick={() => setActive(key)}><Icon className="w-5 h-5 shrink-0"/>{label}</Button>)}</div></div>;
       case "conseil": return <ConseilPresbyteralAdmin />;
       case "articles": return <ArticlesAdmin />;
@@ -156,11 +179,11 @@ const AdminPage = () => {
                   {items.map(({ key, label, icon: Icon }) => (
                     <SidebarMenuItem key={key}>
                       <SidebarMenuButton
-                        isActive={active === key}
+                        isActive={visibleActive === key}
                         onClick={() => setActive(key)}
                         tooltip={label}
                         className={`transition-colors ${
-                          active === key
+                          visibleActive === key
                             ? "bg-gold/15 text-gold-dark font-semibold hover:bg-gold/20"
                             : "text-navy-dark/80 hover:bg-gold/10 hover:text-gold-dark"
                         }`}
@@ -199,11 +222,11 @@ const AdminPage = () => {
           <header className="h-14 border-b border-border bg-card sticky top-0 z-40 flex items-center gap-3 px-4">
             <SidebarTrigger />
             <div className="h-6 w-px bg-border" />
-            <h1 className="font-serif text-lg font-bold text-navy-dark">{sectionTitles[active]}</h1><span className="ml-auto text-xs font-medium rounded-full bg-navy-dark text-white px-3 py-1">{isAdmin ? "Administrateur" : "Éditeur"}</span>
+            <h1 className="font-serif text-lg font-bold text-navy-dark">{sectionTitles[visibleActive]}</h1><span className="ml-auto text-xs font-medium rounded-full bg-navy-dark text-white px-3 py-1">{isAdmin ? "Administrateur" : "Éditeur"}</span>
           </header>
-          <main key={user.id} className="p-4 md:p-6 max-w-6xl mx-auto w-full">
+          <section key={user.id} aria-label="Contenu de l’administration" className="p-4 md:p-6 max-w-6xl mx-auto w-full">
             {renderSection()}
-          </main>
+          </section>
         </SidebarInset>
       </div>
     </SidebarProvider>

@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, useRef, ReactNode } from "react";
 import { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -25,43 +25,67 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [loading, setLoading] = useState(true);
 
   const [rolesError, setRolesError] = useState(false);
-  const [retry, setRetry] = useState(0);
-  const retryRoles = () => setRetry(n => n + 1);
+  const retryRef = useRef<() => void>(() => {});
+  const retryRoles = () => retryRef.current();
+
   useEffect(() => {
     let version = 0;
     let currentId: string | undefined;
     let timer: ReturnType<typeof setTimeout>;
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, next) => {
+    let disposed = false;
+
+    const checkRoles = (id: string) => {
       const request = ++version;
       clearTimeout(timer);
+      // Ne jamais interroger Supabase à l'intérieur du verrou d'authentification.
+      timer = setTimeout(async () => {
+        try {
+          const { data, error } = await supabase.from("user_roles").select("role").eq("user_id", id);
+          if (disposed || request !== version) return;
+          setRoles(error ? [] : (data ?? []).map(row => row.role));
+          setRolesError(Boolean(error));
+        } catch {
+          if (disposed || request !== version) return;
+          setRoles([]);
+          setRolesError(true);
+        } finally {
+          if (!disposed && request === version) setLoading(false);
+        }
+      }, 0);
+    };
+
+    retryRef.current = () => {
+      if (disposed || !currentId) return;
+      setLoading(true);
+      checkRoles(currentId);
+    };
+
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, next) => {
+      if (disposed) return;
       const id = next?.user?.id;
-      setRolesError(false);
       setSession(next);
       setUser(next?.user ?? null);
       if (!id || currentId !== id) {
         setRoles([]);
+        setRolesError(false);
         setLoading(Boolean(id));
       }
       currentId = id;
-      if (!id) return;
-      // Éviter les appels imbriqués dans le verrou d’authentification.
-      timer = setTimeout(async () => {
-        try {
-          const { data, error } = await supabase.from("user_roles").select("role").eq("user_id", id);
-          if (request === version) { setRoles(error ? [] : (data ?? []).map(row => row.role)); setRolesError(Boolean(error)); }
-        } catch {
-          if (request === version) { setRoles([]); setRolesError(true); }
-        } finally {
-          if (request === version) setLoading(false);
-        }
-      }, 0);
+      if (id) {
+        checkRoles(id);
+      } else {
+        version++;
+        clearTimeout(timer);
+      }
     });
     return () => {
+      disposed = true;
       version++;
       clearTimeout(timer);
+      retryRef.current = () => {};
       sub.subscription.unsubscribe();
     };
-  }, [retry]);
+  }, []);
 
   const signOut = async () => {
     await supabase.auth.signOut();

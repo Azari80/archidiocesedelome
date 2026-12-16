@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
+import { resolveArticlePublication } from "@/lib/articlePublication";
 import { useToast } from "@/hooks/use-toast";
 import { Plus, Pencil, Trash2 } from "lucide-react";
 
@@ -56,7 +57,7 @@ export const ArchbishopPostsAdmin = () => {
 
   const load = async () => {
     setLoading(true);
-    const { data } = await (supabase as any).from("archbishop_posts").select("*").order("created_at", { ascending: false });
+    const { data } = await supabase.from("archbishop_posts").select("*").order("created_at", { ascending: false });
     setItems((data as Post[]) ?? []);
     setLoading(false);
   };
@@ -78,15 +79,13 @@ export const ArchbishopPostsAdmin = () => {
   };
 
   const save = async () => {
-    let { status, published_at } = form;
-    let publishedIso: string | null = null;
-    if (published_at) {
-      publishedIso = new Date(published_at).toISOString();
-      status = "published";
-    } else if (status === "published") {
-      publishedIso = editing?.published_at ?? new Date().toISOString();
+    let publication: ReturnType<typeof resolveArticlePublication>;
+    try {
+      publication = resolveArticlePublication(form.status, form.published_at, editing);
+    } catch (error) {
+      toast({ title: "Publication invalide", description: error instanceof Error ? error.message : undefined, variant: "destructive" });
+      return;
     }
-
     const payload = {
       category: form.category,
       title: form.title,
@@ -95,13 +94,12 @@ export const ArchbishopPostsAdmin = () => {
       content: form.content || null,
       cover_image_url: form.cover_image_url || null,
       display_date: form.display_date ? new Date(form.display_date).toISOString() : null,
-      status,
-      published_at: publishedIso,
+      ...publication,
     };
 
     const { error } = editing
-      ? await (supabase as any).from("archbishop_posts").update(payload).eq("id", editing.id)
-      : await (supabase as any).from("archbishop_posts").insert(payload);
+      ? await supabase.from("archbishop_posts").update(payload).eq("id", editing.id)
+      : await supabase.from("archbishop_posts").insert(payload);
     if (error) return toast({ title: "Erreur", description: error.message, variant: "destructive" });
     toast({ title: editing ? "Contenu modifié" : "Contenu créé" });
     setOpen(false); reset(); load();
@@ -109,7 +107,7 @@ export const ArchbishopPostsAdmin = () => {
 
   const remove = async (id: string) => {
     if (!confirm("Supprimer ce contenu ?")) return;
-    const { error } = await (supabase as any).from("archbishop_posts").delete().eq("id", id);
+    const { error } = await supabase.from("archbishop_posts").delete().eq("id", id);
     if (error) return toast({ title: "Erreur", description: error.message, variant: "destructive" });
     load();
   };
@@ -132,18 +130,19 @@ export const ArchbishopPostsAdmin = () => {
                   {CATEGORIES.map((c) => <option key={c.v} value={c.v}>{c.l}</option>)}
                 </select>
               </div>
-              <div><Label>Titre</Label><Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></div>
+              <div><Label htmlFor="publication-title">Titre</Label><Input id="publication-title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></div>
               <div><Label>Slug (auto si vide)</Label><Input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} /></div>
               <div><Label>Date d'affichage</Label><Input type="datetime-local" value={form.display_date} onChange={(e) => setForm({ ...form, display_date: e.target.value })} /></div>
               <div><Label>Résumé</Label><Textarea rows={2} value={form.excerpt} onChange={(e) => setForm({ ...form, excerpt: e.target.value })} /></div>
               <div><Label>Contenu</Label><Textarea rows={8} value={form.content} onChange={(e) => setForm({ ...form, content: e.target.value })} /></div>
               <div>
-                <Label>Date de publication (optionnel — programmation)</Label>
-                <Input type="datetime-local" value={form.published_at} onChange={(e) => setForm({ ...form, published_at: e.target.value })} />
+                <Label htmlFor="publication-date">Date de publication (optionnel — programmation)</Label>
+                <Input id="publication-date" type="datetime-local" value={form.published_at} onChange={(e) => setForm({ ...form, published_at: e.target.value })} />
+                <p className="text-xs text-muted-foreground mt-1">La date ne programme la publication que si le statut « Publié » est choisi. En brouillon, la date de publication n’est pas conservée. Heure locale de votre appareil.</p>
               </div>
               <div>
-                <Label>Statut</Label>
-                <select className="w-full h-10 rounded-md border border-input bg-background px-3" value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
+                <Label htmlFor="publication-status">Statut</Label>
+                <select id="publication-status" className="w-full h-10 rounded-md border border-input bg-background px-3" value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
                   <option value="draft">Brouillon</option>
                   <option value="published">Publié</option>
                 </select>
