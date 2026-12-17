@@ -54,7 +54,7 @@ Les 98 tests front-end (16 fichiers) ont été relancés avec succès. Avertisse
 
 Référence : [RLS Supabase](https://supabase.com/docs/guides/database/postgres/row-level-security).
 
-## Recette restant à effectuer
+## Recette restant à effectuer au 16 décembre 2026 (état historique)
 
 L'accès interactif au preview est passé par la protection Vercel et le navigateur n'a pas autorisé l'écran d'authentification Vercel. Aucun contournement de protection, changement de compte, ni nouvelle autorisation de partage n'a été réalisé. L'administrateur doit ouvrir le preview avec son accès Vercel existant, puis vérifier la connexion diocésaine. L'isolation de la base de preview n'étant pas certifiée, s'en tenir à la consultation sans sauvegarde ni suppression de données.
 
@@ -63,7 +63,7 @@ L'accès interactif au preview est passé par la protection Vercel et le navigat
 - Vérifier la recette des écritures, les droits anonymes/éditoriaux et les médias sur une base de test isolée.
 - Avant toute mise en production : présenter et faire approuver le correctif de RLS, établir la recette d'intégration, et réserver une validation du déploiement séparée.
 
-**Conclusion :** GO technique (98 tests locaux, compilation Vercel READY de la version contrôlée) ; recette fonctionnelle réelle et garantie de confidentialité des publications programmées encore non validées. Aucun SQL de mutation ou DDL exécuté, aucune donnée modifiée, aucune fusion de main, aucune publication Lovable.
+**Conclusion au 16 décembre (état historique) :** GO technique (98 tests locaux, compilation Vercel READY de la version contrôlée) ; recette fonctionnelle réelle et garantie de confidentialité des publications programmées alors non validées. Aucun SQL de mutation ou DDL exécuté, aucune donnée modifiée, aucune fusion de main, aucune publication Lovable.
 
 
 ## Incident Google Vercel — 16 décembre 2026
@@ -73,3 +73,14 @@ Le titulaire du compte diocésain utilise exclusivement Google. Ses captures mon
 Le correctif sélectionne Supabase Auth natif uniquement sur l'alias vérifié de la branche Mission 08, ou son URL de déploiement immuable si les métadonnées Vercel confirment la branche et le target preview. L'appel utilise le même client Supabase et la destination /admin de l'origine courante; aucune intervention sur OAuth côté serveur, aucun changement de compte, de mot de passe, de privilège, de variable d'environnement ni de production. Les erreurs sont affichées sans accorder d'accès.
 
 Résultats locaux : 112/112 tests, TypeScript et build Vite réussis, ESLint ciblé sans erreur ni avertissement. Les services d'authentification sont simulés dans ces tests. La disponibilité du fournisseur Google natif sur Lovable Cloud et l'autorisation du callback de préproduction restent à confirmer par la connexion réelle du titulaire. Un éventuel refus du fournisseur ou de l'URL de retour nécessitera une décision distincte; ne pas modifier la configuration partagée de production sans accord.
+
+
+## Recette de connexion réelle — 17 décembre 2026
+
+Version testée : commit `8233f2c2728af93f08fb3356092f6f5d78334d91`, déploiement Vercel preview READY `dpl_GkMmJQvExWw7unduzT1JYDNe6tXo`.
+
+Le titulaire a ajouté dans Google Cloud le callback Supabase natif en conservant les quatre callbacks Lovable existants (capture de confirmation d'enregistrement), puis a autorisé la destination /admin de l'alias Vercel de Mission 08 dans Lovable Cloud, sans changer la Site URL ni les méthodes de connexion. Il s'agit de réglages additifs de l'authentification partagée réalisés par le titulaire, pas d'une modification de la branche principale ou des contenus publics. Le résultat observé est la capture du tableau de bord Vercel /admin avec le rôle Administrateur et les 15 accès rapides. Le titulaire confirme ensuite que les tests fonctionnent, notamment la déconnexion et la reconnexion Google. Aucune capture ou information personnelle du titulaire n'est versionnée dans le dépôt.
+
+Contrôle complémentaire agrégé en lecture seule : cinq comptes existants, quatre comptes avec rôle admin et deux avec rôle editor (un cumul déjà constaté), 54 articles, 3 contenus du Coin de l'Archevêque, 2 nominations publiés : décomptes inchangés depuis le contrôle précédent. Ces décomptes ne sont pas une preuve exhaustive de non-modification des lignes. Les 112 tests applicatifs et les 32 contrôles SQL de prédicat sont validés ; la recette réelle de connexion administrateur, déconnexion et reconnexion est validée.
+
+**GO pour le parcours Google de préproduction.** La recette des écritures et des permissions effectives sur une base isolée, le test réel du profil éditeur si disponible, la confidentialité des médias et l'embargo RLS restent à valider. Aucun DDL exécuté ni fusion de main. Ne pas confondre cette validation avec un GO de production global. Les quatre comptes titulaires de droits administrateurs ne sont pas tous testés individuellement.
